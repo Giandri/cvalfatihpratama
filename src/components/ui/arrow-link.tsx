@@ -21,6 +21,7 @@ type ArrowLinkProps = {
   variant?: ArrowLinkVariant;
   external?: boolean;
   active?: boolean;
+  fullWidth?: boolean;
   className?: string;
 };
 
@@ -30,6 +31,7 @@ export function ArrowLink({
   variant = "on-light",
   external = false,
   active = false,
+  fullWidth = false,
   className,
 }: ArrowLinkProps) {
   const styles = variants[variant];
@@ -39,6 +41,7 @@ export function ArrowLink({
       <span
         className={cn(
           "inline-flex h-11 items-center rounded-[var(--radius-control)] px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] transition-colors",
+          fullWidth && "flex-1 justify-center",
           activeOnDark ? "bg-mint text-ink hover:bg-mint/85" : styles.label,
         )}
       >
@@ -57,7 +60,8 @@ export function ArrowLink({
   );
 
   const classes = cn(
-    "group inline-flex w-fit items-center gap-1.5 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue",
+    "group items-center gap-1.5 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue",
+    fullWidth ? "flex w-full" : "inline-flex w-fit",
     className,
   );
 

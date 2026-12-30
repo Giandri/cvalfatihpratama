@@ -230,17 +230,16 @@ export function SiteHeader() {
                     </Link>
                   );
                 })}
-                <Link
-                  href={navCta.href}
-                  aria-current={isActive(navCta.href) ? "page" : undefined}
-                  onClick={() => setOpen(false)}
-                  className={cn(
-                    "mt-3 flex h-11 items-center justify-center rounded-[var(--radius-control)] bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink",
-                    isActive(navCta.href) && "ring-2 ring-white/70 ring-offset-2 ring-offset-ink",
-                  )}
-                >
-                  {navCta.label}
-                </Link>
+                <div className="mt-3">
+                  <ArrowLink
+                    href={navCta.href}
+                    variant="on-dark"
+                    active={isActive(navCta.href)}
+                    fullWidth
+                  >
+                    {navCta.label}
+                  </ArrowLink>
+                </div>
               </nav>
             </motion.div>
           ) : null}
