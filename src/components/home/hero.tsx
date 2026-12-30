@@ -5,7 +5,6 @@ import Image from "next/image";
 import {
   animate,
   motion,
-  useMotionTemplate,
   useMotionValue,
   useScroll,
   useTransform,
@@ -39,10 +38,9 @@ export function Hero() {
   const bgBottom = useTransform([expand, bleedBottom], ([e, b]) => -(b as number) * (e as number));
   const bgRadius = useTransform(expand, [0, 1], [24, 0]);
 
-  // Semakin full, fokus dotted semakin bergeser ke kanan (mask kiri makin lebar).
-  const maskStart = useTransform(expand, [0, 1], [22, 46]);
-  const maskEnd = useTransform(expand, [0, 1], [58, 92]);
-  const dottedMask = useMotionTemplate`linear-gradient(to right, transparent 0%, transparent ${maskStart}%, black ${maskEnd}%)`;
+
+  // Dotted hanya tampil saat Hero sudah menyusut ke ukuran kartu (sembunyi saat full-bleed).
+  const dottedOpacity = useTransform(expand, [0, 1], [1, 0]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -113,14 +111,15 @@ export function Hero() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
         </motion.div>
 
-        {/* Dotted lime: tinggi tetap 52% kartu, menempel bawah latar, fokus bergeser ke kanan saat full */}
+        {/* Dotted lime: tinggi tetap 52% kartu, tampil hanya saat Hero di ukuran kartu (tidak saat full) */}
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[52%] overflow-hidden"
           style={{
             height: dottedHeight ?? undefined,
-            maskImage: dottedMask,
-            WebkitMaskImage: dottedMask,
+            opacity: dottedOpacity,
+            maskImage: "linear-gradient(to right, transparent 0%, transparent 22%, black 58%)",
+            WebkitMaskImage: "linear-gradient(to right, transparent 0%, transparent 22%, black 58%)",
           }}
         >
           <DottedGlowBackground
