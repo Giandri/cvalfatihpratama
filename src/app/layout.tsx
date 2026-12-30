@@ -23,40 +23,33 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const description =
-  "CV Al-Fatih Pratama — perusahaan jasa pertambangan di Pangkalpinang: pengeboran eksplorasi dan geoteknik serta penyusunan dokumen studi pertambangan.";
+const description = "CV Al-Fatih Pratama — perusahaan jasa pertambangan di Pangkalpinang: pengeboran eksplorasi dan geoteknik serta penyusunan dokumen studi pertambangan.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "CV Al-Fatih Pratama — Mitra Jasa Pertambangan",
-    template: "%s — CV Al-Fatih Pratama",
+    default: "CV Al-Fatih Pratama - Mitra Jasa Pertambangan",
+    template: "CV Al-Fatih Pratama - %s",
   },
   description,
   openGraph: {
     type: "website",
     locale: "id_ID",
     siteName: "CV Al-Fatih Pratama",
-    title: "CV Al-Fatih Pratama — Mitra Jasa Pertambangan",
+    title: "CV Al-Fatih Pratama - Mitra Jasa Pertambangan",
     description,
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="id"
-      className={`${outfit.variable} ${plexMono.variable} h-full antialiased`}
-    >
+    <html lang="id" className={`${outfit.variable} ${plexMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-paper text-ink">
         <noscript>
           <style>{`[data-reveal],[data-reveal] *{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <link rel="preload" as="image" href="/assets/brand/logo-icon.png" />
-        <a
-          href="#konten"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
-        >
+        <a href="#konten" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white">
           Lewati ke konten
         </a>
         <MotionProvider>
@@ -67,14 +60,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {children}
             </main>
             <SiteFooter />
-            {process.env.NODE_ENV === "development" ? (
-              <Agentation
-                endpoint={
-                  process.env.NEXT_PUBLIC_AGENTATION_ENDPOINT ?? "http://localhost:4747"
-                }
-                appName="CV Al-Fatih Pratama"
-              />
-            ) : null}
+            {process.env.NODE_ENV === "development" ?
+              <Agentation endpoint={process.env.NEXT_PUBLIC_AGENTATION_ENDPOINT ?? "http://localhost:4747"} appName="CV Al-Fatih Pratama" />
+            : null}
           </PageTransition>
         </MotionProvider>
       </body>

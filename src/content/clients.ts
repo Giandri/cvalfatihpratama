@@ -1,23 +1,50 @@
 export type FeaturedClient = {
   name: string;
-  /** URL root-relative logo ("github" = tampil sebagai wordmark teks). */
+  /** URL root-relative logo (kosong = tampil sebagai wordmark teks). */
   logo?: string;
   /** Logo sudah memuat wordmark; nama tidak ditampilkan lagi di tile. */
   logoOnly?: boolean;
+  /** Tile gelap (untuk logo yang teksnya terang). */
+  logoOnDark?: boolean;
 };
 
-/** 10 klien utama untuk marquee di halaman Klien (pilihan dapat disesuaikan pemilik). */
+/** 10 klien dengan logo resmi yang ditemukan (lihat docs/design-notes.md). */
 export const featuredClients: FeaturedClient[] = [
-  { name: "PT Timah (Persero) Tbk (Mitra Reklamasi)", logo: "/assets/clients/timah.png", logoOnly: true },
-  { name: "PT Timah Investasi Mineral", logo: "/assets/clients/timah-investasi-mineral.svg" },
+  {
+    name: "PT Timah (Persero) Tbk (Mitra Reklamasi)",
+    logo: "/assets/clients/timah.png",
+    logoOnly: true,
+  },
+  {
+    name: "PT Timah Investasi Mineral",
+    logo: "/assets/clients/timah-investasi-mineral.png",
+    logoOnly: true,
+  },
   { name: "PT PP Presisi", logo: "/assets/clients/pp-presisi.png" },
-  { name: "PT Bangka Tin Industry", logo: "/assets/clients/bangka-tin-industry.svg" },
-  { name: "PT Bumi Hero Perkasa", logo: "/assets/clients/bumi-hero-perkasa.svg" },
-  { name: "PT Kaolin Belitung Utama", logo: "/assets/clients/kaolin-belitung-utama.svg" },
-  { name: "PT Prima Zircon Mineral", logo: "/assets/clients/prima-zircon-mineral.svg" },
-  { name: "PT Lautan Sarana Mandiri", logo: "/assets/clients/lautan-sarana-mandiri.svg" },
-  { name: "PT Menara Cipta Mulia", logo: "/assets/clients/menara-cipta-mulia.svg" },
-  { name: "PT Anugrah Mitra Graha", logo: "/assets/clients/anugrah-mitra-graha.svg" },
+  { name: "PT Alter Abadi", logo: "/assets/clients/alter-abadi.png", logoOnly: true },
+  {
+    name: "PT Aneka Kaoline Utama",
+    logo: "/assets/clients/aneka-kaoline.png",
+    logoOnly: true,
+    logoOnDark: true,
+  },
+  {
+    name: "PT Kaolindo Sakti Perkasa",
+    logo: "/assets/clients/kaolindo-sakti-perkasa.png",
+    logoOnly: true,
+  },
+  {
+    name: "PT Kaolin Belitung Utama",
+    logo: "/assets/clients/kaolin-belitung-utama.png",
+    logoOnly: true,
+  },
+  {
+    name: "PT Nippindo Kaolin Abadi",
+    logo: "/assets/clients/nippindo-kaolin-abadi.png",
+    logoOnly: true,
+  },
+  { name: "PT Trimitra Bangka Utama", logo: "/assets/clients/trimitra-bangka-utama.png" },
+  { name: "PT Putera Sarana Shakti", logo: "/assets/clients/putera-sarana-shakti.png" },
 ];
 
 export const clients: string[] = [

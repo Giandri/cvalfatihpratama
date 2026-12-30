@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { featuredClients } from "@/content/clients";
+import { cn } from "@/lib/utils";
 
 function LogoRow({ ariaHidden = false }: { ariaHidden?: boolean }) {
   return (
@@ -10,26 +11,29 @@ function LogoRow({ ariaHidden = false }: { ariaHidden?: boolean }) {
       {featuredClients.map((client) => (
         <li
           key={client.name}
-          className="flex h-20 items-center gap-3 rounded-2xl bg-stone px-5 text-ink"
+          className={cn(
+            "flex h-20 items-center gap-3 rounded-2xl px-5",
+            client.logoOnDark ? "bg-ink ring-1 ring-white/10" : "bg-stone text-ink",
+          )}
         >
           {client.logo ? (
             client.logoOnly ? (
               <Image
                 src={client.logo}
                 alt={ariaHidden ? "" : client.name}
-                width={358}
+                width={305}
                 height={96}
                 unoptimized
-                className="h-10 w-auto max-w-[190px] object-contain"
+                className="h-12 w-auto max-w-[190px] object-contain"
               />
             ) : (
               <Image
                 src={client.logo}
                 alt=""
-                width={64}
-                height={64}
+                width={131}
+                height={96}
                 unoptimized
-                className="size-11 shrink-0"
+                className="h-10 w-auto max-w-[96px] shrink-0 object-contain"
               />
             )
           ) : null}
