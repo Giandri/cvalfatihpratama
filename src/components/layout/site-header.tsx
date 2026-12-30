@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { TransitionLink as Link } from "@/components/layout/transition-link";
-import { motion } from "framer-motion";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,8 +22,26 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const lastScrollY = useRef(0);
+  const { scrollY } = useScroll();
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const last = lastScrollY.current;
+    if (y > 80 && y > last + 3) {
+      setCompact(true);
+    } else if (y < last - 3 || y <= 80) {
+      setCompact(false);
+    }
+    lastScrollY.current = y;
+  });
+
+  useEffect(() => {
+    setCompact(false);
+    lastScrollY.current = 0;
+  }, [pathname]);
 
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-4">
@@ -31,7 +49,12 @@ export function SiteHeader() {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto flex h-16 w-full max-w-[1360px] items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/80 px-4 text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-black/55 sm:px-5 md:h-[68px]"
+        className={cn(
+          "mx-auto flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/80 text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl backdrop-saturate-150 transition-[height,max-width,padding] duration-300 ease-out supports-[backdrop-filter]:bg-black/55",
+          compact
+            ? "h-12 max-w-[1180px] px-3.5 sm:px-4 md:h-[52px]"
+            : "h-16 max-w-[1360px] px-4 sm:px-5 md:h-[68px]",
+        )}
       >
         <Link
           href="/"
@@ -45,9 +68,19 @@ export function SiteHeader() {
             height={512}
             unoptimized
             priority
-            className="size-8 shrink-0 md:size-9"
+            className={cn(
+              "shrink-0 transition-[width,height] duration-300 ease-out",
+              compact ? "size-6 md:size-7" : "size-8 md:size-9",
+            )}
           />
-          <span className="text-[14px] font-medium leading-none tracking-tight sm:text-[15px] md:text-base">
+          <span
+            className={cn(
+              "font-medium leading-none tracking-tight transition-[font-size] duration-300 ease-out",
+              compact
+                ? "text-[13px] md:text-sm"
+                : "text-[14px] sm:text-[15px] md:text-base",
+            )}
+          >
             CV Al-Fatih Pratama
           </span>
         </Link>
@@ -72,8 +105,13 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <div className="hidden sm:block">
-            <ArrowLink href={navCta.href} variant="on-dark" className="origin-right scale-[0.92]">
+          <div
+            className={cn(
+              "hidden origin-right transition-transform duration-300 ease-out sm:block",
+              compact ? "scale-[0.85]" : "scale-[0.92]",
+            )}
+          >
+            <ArrowLink href={navCta.href} variant="on-dark">
               {navCta.label}
             </ArrowLink>
           </div>
