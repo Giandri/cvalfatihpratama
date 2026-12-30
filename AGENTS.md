@@ -63,7 +63,7 @@ Aturan proyek di bagian ini wajib diikuti agen dan **tidak boleh dihapus tanpa i
 ## 3. Batasan teknis
 
 - Next.js 16.5.3 (App Router) + React 19.3.1 + TypeScript strict + Tailwind v4. Baca `node_modules/next/dist/docs/` sebelum memakai API Next yang belum dipahami.
-- `next.config.ts` sudah memakai `cacheComponents: true`, `partialPrefetching: true`, `experimental.agentFeedback: true`, dan loader `@tailwindcss/turbopack`: jangan diubah/dihapus.
+- `next.config.ts` memakai `experimental.agentFeedback: true` dan loader `@tailwindcss/turbopack`: jangan diubah/dihapus. `cacheComponents`/`partialPrefetching` **sengaja nonaktif** karena Cache Components belum didukung penuh di Cloudflare Workers (request bisa hang / error 1101); halaman tetap prerender statis. Jangan tambahkan `'use cache'`/`cacheLife`/`cacheTag` di `src/lib/content-cache.ts`.
 - Jangan pakai `export const runtime`, `dynamic = "force-dynamic"`, atau API server (cookies/headers/searchParams) — semua halaman statis. Data hanya dari modul `src/content/`.
 - Server Component secara default. `"use client"` hanya untuk komponen yang butuh state/efek/animasi (header, provider gerak, primitif motion, drawer, carousel, section beranimasi). `page.tsx` dan `layout.tsx` tetap Server Component.
 - TypeScript strict: tanpa `any`, tanpa `@ts-ignore`; tipe konten di `src/content/` sesuai PRD §12. Path alias `@/*` → `src/*`.

@@ -35,7 +35,7 @@ The frontend is Next.js 16 (App Router) with React 19 and TypeScript. Styling us
 ## Key Capabilities
 
 - **Static and content-driven:** Every section, list, card, and page is rendered from typed modules in `src/content/`. There is no backend, database, CMS, or API route. Content stays in one place and components stay presentational.
-- **Cache Components with `use cache`:** Shared content queries in `src/lib/content-cache.ts` (`getLegalityContent`, `getGalleryContent`, `getServicesContent`, `getExpertsContent`, `getProjectsContent`, `getClientsContent`) are marked with Next.js 16's `use cache`, `cacheLife("max")`, and `cacheTag(...)`. Pages and sections await them, so the derived data is cached and prerendered into the static shell (build output shows `30d`/`1y` cache profiles).
+- **Statically prerendered content:** Every page is prerendered at build time from typed modules in `src/content/` (`○ Static`). Async content getters in `src/lib/content-cache.ts` (`getLegalityContent`, `getGalleryContent`, `getServicesContent`, `getExpertsContent`, `getProjectsContent`, `getClientsContent`) keep call sites uniform. Next.js Cache Components (`cacheComponents`, `partialPrefetching`, `'use cache'`) are intentionally **disabled**: not fully supported on Cloudflare Workers yet (requests could hang with error 1101).
 - **Home plus detail routes:** One-page home with hero, about, vision & mission, expertise, services, experts, legality, and FAQ; detail pages for `/tentang`, `/layanan`, `/klien`, `/project`, `/galeri`, `/legalitas`, and `/kontak`. Legacy `/visi-misi` and `/tenaga-ahli` permanently redirect into `/tentang`.
 - **Lightweight dotted backgrounds:** The Bidang Keahlian section uses a pure CSS radial-gradient dot pattern (masked fade, no canvas or JS). Where animated dotted glow is kept (Hero, PageIntro), `DottedGlowBackground` runs at 30fps on a 1× canvas, replaces per-dot `shadowBlur` with a second halo pass, pauses offscreen or in hidden tabs via `IntersectionObserver`/`visibilitychange`, pauses when hidden by opacity, and skips animation entirely under `prefers-reduced-motion`.
 - **Signature motion system:** Liquid bubble page-transition curtain (two ink panels with goo filter and animated logo), Lenis smooth scroll synchronized on route change, scroll reveals, animated stat counters, and a hero that expands full-bleed on load then shrinks into its card on scroll. Every animation respects `prefers-reduced-motion`, and content stays visible without JavaScript.
@@ -156,7 +156,7 @@ Browser
 Next.js 16 App Router (static pages, React Server Components)
   |
   +-- src/content/*.ts        typed copy and data (single source of truth)
-  +-- src/lib/content-cache.ts  cached queries: 'use cache' + cacheLife('max') + cacheTag
+  +-- src/lib/content-cache.ts  async content getters (prerendered at build)
   +-- public/assets/*         compressed photos, logos, gallery, split legal PDFs
   +-- src/components/layout/  header, footer, page transition, cookie consent
   +-- src/components/home/    home sections
@@ -200,9 +200,10 @@ There are no API routes or server actions. The contact form composes a text mess
 The site is deployed to Cloudflare Workers with OpenNext. `wrangler.jsonc` and `open-next.config.ts` are committed so Workers Builds does not run auto-migration on every build:
 
 - Worker name: `cvalfatihpratama` — must match the Worker name in Cloudflare dashboard. Update the `name` in `wrangler.jsonc` if the Worker is renamed.
-- Build command: `npm run build` (runs `opennextjs-cloudflare build`, which calls `npm run build:next` internally).
-- Deploy command: `npx wrangler deploy` (or `npm run deploy`).
-- Bindings in `wrangler.jsonc`: `ASSETS` for `.open-next/assets` and `IMAGES` for `next/image` optimization. There is **no** `WORKER_SELF_REFERENCE` service binding and no R2 bucket, because every route is static and needs no ISR revalidation — deliberately avoiding Cloudflare error 10143 on first deploy.
+- Build command: `npm run build` (runs `opennextjs-cloudflare build`, which calls `npm run build:next` internally and writes `.open-next/worker.js` + prerendered cache entries in `.open-next/cache`).
+- Deploy command: `npm run deploy` (runs build then `opennextjs-cloudflare deploy`, which copies the prerendered cache into `.open-next/assets/cdn-cgi/_next_cache` and runs `wrangler deploy`). Do not deploy with plain `npx wrangler deploy` alone — the static-assets cache would not be populated and requests would be rendered at runtime (hanging/500 on Workers).
+- `open-next.config.ts` uses `staticAssetsIncrementalCache` so prerendered pages are served from Workers static assets — no R2/KV and no ISR revalidation needed.
+- Bindings in `wrangler.jsonc`: `ASSETS` for `.open-next/assets` and `IMAGES` for `next/image` optimization. There is **no** `WORKER_SELF_REFERENCE` service binding and no R2 bucket, deliberately avoiding Cloudflare error 10143 on first deploy.
 - `public/_headers` adds immutable caching for `/_next/static/*`.
 
 Set `NEXT_PUBLIC_SITE_URL` to the production origin so metadata, `robots.ts`, and `sitemap.ts` use the correct URL. No API, Redis, or database services are required.

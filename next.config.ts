@@ -5,8 +5,9 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  /* Cache Components & Partial Prefetching dinonaktifkan: belum didukung penuh
+     di Cloudflare Workers (request bisa hang/500 di runtime workerd). Halaman
+     tetap prerender statis saat build. */
   turbopack: {
     rules: {
       "*.css": {
