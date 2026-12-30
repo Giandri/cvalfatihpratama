@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
-import { cn } from "@/lib/utils";
 
 type ClientListProps = {
   clients: string[];
@@ -38,22 +36,9 @@ export function ClientList({ clients, initialCount = 10 }: ClientListProps) {
             type="button"
             aria-expanded={expanded}
             onClick={() => setExpanded((value) => !value)}
-            className="group inline-flex w-fit items-center gap-1.5 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
+            className="font-mono text-sm font-medium uppercase tracking-[0.06em] text-ink underline decoration-ink/40 underline-offset-[6px] transition-colors hover:decoration-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
           >
-            <span className="inline-flex h-11 items-center rounded-[var(--radius-control)] bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink transition-colors group-hover:bg-mint/85">
-              {expanded ? "TAMPILKAN LEBIH SEDIKIT" : `LIHAT ${remaining} KLIEN LAINNYA`}
-            </span>
-            <span
-              aria-hidden="true"
-              className="inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] bg-ink text-white transition-transform duration-300 group-hover:translate-x-1"
-            >
-              <ChevronDown
-                className={cn(
-                  "size-4 transition-transform duration-300",
-                  expanded && "rotate-180",
-                )}
-              />
-            </span>
+            {expanded ? "TAMPILKAN LEBIH SEDIKIT" : `LIHAT ${remaining} KLIEN LAINNYA`}
           </button>
         </div>
       ) : null}
