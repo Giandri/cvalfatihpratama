@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, FileText, X } from "lucide-react";
+import { ArrowRight, ExternalLink, FileText, X } from "lucide-react";
 import { useOutsideClick } from "@/hooks/use-outside-click";
 import type { LegalItem } from "@/content/company";
 
@@ -58,7 +58,7 @@ export function LegalCards({ items }: LegalCardsProps) {
 
       <AnimatePresence>
         {active ? (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:overflow-y-auto sm:p-6">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center sm:overflow-y-auto sm:p-6">
             <motion.div
               ref={ref}
               role="dialog"
@@ -66,10 +66,10 @@ export function LegalCards({ items }: LegalCardsProps) {
               aria-labelledby={`legal-modal-title-${id}`}
               layoutId={`legal-card-${active.id}-${id}`}
               transition={transition}
-              className="relative my-auto flex h-[calc(100svh-1rem)] w-full max-w-[960px] flex-col overflow-hidden rounded-2xl bg-white text-ink shadow-2xl sm:h-auto sm:rounded-3xl"
+              className="relative my-auto flex h-dvh w-full max-w-[960px] flex-col overflow-hidden rounded-none bg-white text-ink shadow-2xl sm:h-auto sm:rounded-3xl"
             >
-              <div className="flex shrink-0 items-start justify-between gap-4 border-b border-ink/10 p-4 sm:p-5">
-                <div className="min-w-0">
+              <div className="flex shrink-0 items-center justify-between gap-2 border-b border-ink/10 px-3 py-2 sm:items-start sm:gap-4 sm:p-5">
+                <div className="min-w-0 flex-1">
                   <motion.p
                     layoutId={`legal-label-${active.id}-${id}`}
                     className="font-mono text-eyebrow font-medium uppercase text-ink/55"
@@ -79,19 +79,30 @@ export function LegalCards({ items }: LegalCardsProps) {
                   <motion.h2
                     id={`legal-modal-title-${id}`}
                     layoutId={`legal-title-${active.id}-${id}`}
-                    className="mt-1 text-lg leading-snug tracking-tight break-words sm:text-xl"
+                    className="mt-0.5 truncate text-base leading-snug tracking-tight sm:mt-1 sm:text-xl sm:break-words sm:whitespace-normal"
                   >
                     {active.cardText}
                   </motion.h2>
                 </div>
-                <button
-                  type="button"
-                  aria-label="Tutup pembaca PDF"
-                  onClick={close}
-                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition-colors hover:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
-                >
-                  <X className="size-4" />
-                </button>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <a
+                    href={active.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Buka PDF di tab baru"
+                    className="inline-flex size-11 items-center justify-center rounded-full bg-ink/5 text-ink transition-colors hover:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue sm:hidden"
+                  >
+                    <ExternalLink className="size-4" />
+                  </a>
+                  <button
+                    type="button"
+                    aria-label="Tutup pembaca PDF"
+                    onClick={close}
+                    className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition-colors hover:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
               </div>
 
               <div className="min-h-0 flex-1 bg-stone sm:flex-none">
@@ -102,7 +113,7 @@ export function LegalCards({ items }: LegalCardsProps) {
                 />
               </div>
 
-              <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-ink/10 p-3 sm:px-5 sm:py-4">
+              <div className="hidden shrink-0 flex-wrap items-center justify-between gap-3 border-t border-ink/10 p-3 sm:flex sm:px-5 sm:py-4">
                 <a
                   href={active.pdf}
                   target="_blank"
