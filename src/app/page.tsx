@@ -7,6 +7,7 @@ import { ExpertiseSection } from "@/components/home/expertise-section";
 import { ServicesSection } from "@/components/home/services-section";
 import { ExpertsSection } from "@/components/home/experts-section";
 import { LegalitySection } from "@/components/home/legality-section";
+import { FaqSection } from "@/components/home/faq-section";
 import { company } from "@/content/company";
 import { siteUrl } from "@/lib/site";
 
@@ -47,6 +48,7 @@ export default function HomePage() {
       <ServicesSection />
       <ExpertsSection />
       <LegalitySection />
+      <FaqSection />
     </PageContainer>
   );
 }

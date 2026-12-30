@@ -188,6 +188,21 @@
   }
 }
 
+.faq-progress {
+  animation-name: faq-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes faq-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes liquid-bubble {
   0%,
   100% {
