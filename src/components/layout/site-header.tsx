@@ -8,6 +8,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ArrowLink } from "@/components/ui/arrow-link";
+import { company } from "@/content/company";
 import { navCta, navItems } from "@/content/nav";
 import { cn } from "@/lib/utils";
 
@@ -101,8 +102,13 @@ export function SiteHeader() {
               priority
               className="size-8 shrink-0 md:size-9"
             />
-            <span className="text-[14px] font-medium leading-none tracking-tight sm:text-[15px] md:text-base">
-              CV Al-Fatih Pratama
+            <span className="flex flex-col gap-1">
+              <span className="text-[13px] leading-none font-medium tracking-tight sm:text-sm md:text-[15px]">
+                CV Al-Fatih Pratama
+              </span>
+              <span className="font-mono text-[9px] leading-none tracking-[0.12em] text-white/60 uppercase sm:text-[10px]">
+                {company.tagline}
+              </span>
             </span>
           </Link>
 
