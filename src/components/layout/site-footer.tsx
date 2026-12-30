@@ -1,4 +1,5 @@
 import { TransitionLink as Link } from "@/components/layout/transition-link";
+import { CookieSettingsButton } from "@/components/layout/cookie-settings-button";
 import { company } from "@/content/company";
 import { homeCopy } from "@/content/home";
 
@@ -50,8 +51,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-9 flex items-center border-t border-ink/10 pt-5 font-mono text-xs text-muted-foreground md:mt-16 md:pt-6">
+        <div className="mt-9 flex items-center justify-between gap-4 border-t border-ink/10 pt-5 font-mono text-xs text-muted-foreground md:mt-16 md:pt-6">
           <span>{homeCopy.footer.bottom.copyright}</span>
+          <CookieSettingsButton />
         </div>
       </div>
     </footer>

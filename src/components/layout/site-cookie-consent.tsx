@@ -3,7 +3,7 @@
 import { CookieConsent } from "@/components/kino/cookie-consent/cookie-consent";
 import { createConsent } from "@/lib/consent";
 
-const consent = createConsent({
+export const cookieConsent = createConsent({
   categories: [
     {
       id: "necessary",
@@ -25,7 +25,7 @@ const consent = createConsent({
 export function SiteCookieConsent() {
   return (
     <CookieConsent
-      consent={consent}
+      consent={cookieConsent}
       title="Cookie"
       description="Kami menggunakan cookie agar situs berjalan dengan baik dan, dengan persetujuan Anda, untuk memahami penggunaan situs."
       className="fixed bottom-0 left-0 z-[80] w-full max-w-sm p-3 sm:p-4 md:p-5"
