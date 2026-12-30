@@ -1,5 +1,10 @@
 export const contactCopy = {
-  eyebrow: "GET IN TOUCH",
+  intro: {
+    eyebrow: "KONTAK",
+    title: "Ada yang bisa kami bantu?",
+    body: "Punya pertanyaan tentang layanan dokumen atau keteknikan pertambangan? Sampaikan kebutuhan Anda lewat formulir, WhatsApp, atau email di bawah ini.",
+  },
+  eyebrow: "Hubungi Kami",
   title: "Kirim Pesan",
   body: "Ceritakan kebutuhan dokumentasi atau keteknikan pertambangan Anda. Pesan akan diteruskan melalui WhatsApp atau email.",
   form: {

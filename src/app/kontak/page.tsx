@@ -29,8 +29,11 @@ export default function KontakPage() {
 
   return (
     <PageContainer>
-      <PageIntro eyebrow="KONTAK" title="Siap Menjawab Tantangan">
-        <p>{company.closing.quote}</p>
+      <PageIntro
+        eyebrow={contactCopy.intro.eyebrow}
+        title={contactCopy.intro.title}
+      >
+        <p>{contactCopy.intro.body}</p>
       </PageIntro>
 
       <Section theme="white">
