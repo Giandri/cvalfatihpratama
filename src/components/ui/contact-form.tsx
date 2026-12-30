@@ -6,7 +6,7 @@ import { company } from "@/content/company";
 import { contactCopy } from "@/content/contact";
 
 const fieldClassName =
-  "w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/40 outline-none transition-colors focus:border-ink/40 focus-visible:ring-2 focus-visible:ring-mint";
+  "w-full rounded-[var(--radius-control)] border border-ink/10 bg-white px-4 py-3 text-base text-ink placeholder:text-ink/40 outline-none transition-colors focus:border-ink/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue";
 
 const labelClassName =
   "mb-2 block font-mono text-eyebrow font-medium uppercase text-ink/55";
@@ -43,9 +43,9 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[var(--radius-card)] bg-stone p-5 text-ink sm:p-7 md:p-8"
+      className="flex h-full flex-col rounded-[var(--radius-card)] bg-stone p-5 text-ink sm:p-7 md:p-8"
     >
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid flex-1 gap-5 sm:grid-cols-2 sm:grid-rows-[auto_auto_1fr]">
         <div>
           <label htmlFor="contact-name" className={labelClassName}>
             {contactCopy.form.name.label}
@@ -87,7 +87,7 @@ export function ContactForm() {
             className={fieldClassName}
           />
         </div>
-        <div className="sm:col-span-2">
+        <div className="flex flex-col sm:col-span-2">
           <label htmlFor="contact-message" className={labelClassName}>
             {contactCopy.form.message.label}
           </label>
@@ -95,9 +95,9 @@ export function ContactForm() {
             id="contact-message"
             name="message"
             required
-            rows={5}
+            rows={4}
             placeholder={contactCopy.form.message.placeholder}
-            className={`${fieldClassName} resize-y`}
+            className={`${fieldClassName} min-h-[150px] flex-1 resize-none`}
           />
         </div>
       </div>

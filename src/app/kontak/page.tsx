@@ -51,7 +51,7 @@ export default function KontakPage() {
                 <Reveal
                   key={item.label}
                   delay={Math.min(index * 0.04, 0.2)}
-                  className="border-t border-ink/15 py-4"
+                  className="border-t border-ink/15 py-3.5"
                 >
                   <p className="font-mono text-eyebrow uppercase text-ink/55">{item.label}</p>
                   {item.href ? (
@@ -73,7 +73,7 @@ export default function KontakPage() {
             </div>
           </div>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="h-full">
             <ContactForm />
           </Reveal>
         </div>
