@@ -4,8 +4,8 @@ import { PageContainer } from "@/components/ui/page-container";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { GallerySpreads } from "@/components/ui/gallery-spreads";
-import { galleryPages } from "@/content/gallery";
 import { homeCopy } from "@/content/home";
+import { getGalleryContent } from "@/lib/content-cache";
 
 export const metadata: Metadata = {
   title: "Galeri",
@@ -13,7 +13,9 @@ export const metadata: Metadata = {
     "Galeri dokumentasi kegiatan lapangan CV Al-Fatih Pratama: pengeboran, survey, reklamasi, dan kegiatan tim di lapangan.",
 };
 
-export default function GaleriPage() {
+export default async function GaleriPage() {
+  const galleryPages = await getGalleryContent();
+
   return (
     <PageContainer>
       <PageIntro

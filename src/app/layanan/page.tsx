@@ -7,7 +7,7 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { homeCopy, type ExpertiseIcon } from "@/content/home";
-import { services } from "@/content/services";
+import { getServicesContent } from "@/lib/content-cache";
 
 export const metadata: Metadata = {
   title: "Layanan",
@@ -22,7 +22,9 @@ const icons: Record<ExpertiseIcon, LucideIcon> = {
   survey: Map,
 };
 
-export default function LayananPage() {
+export default async function LayananPage() {
+  const services = await getServicesContent();
+
   return (
     <PageContainer>
       <PageIntro

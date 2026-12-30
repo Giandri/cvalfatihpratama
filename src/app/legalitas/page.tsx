@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { ArrowLink } from "@/components/ui/arrow-link";
-import { LegalCards, type LegalPdfItem } from "@/components/ui/legal-cards";
+import { LegalCards } from "@/components/ui/legal-cards";
 import { PageContainer } from "@/components/ui/page-container";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
-import { company } from "@/content/company";
 import { homeCopy } from "@/content/home";
+import { getLegalityContent } from "@/lib/content-cache";
 
 export const metadata: Metadata = {
   title: "Legalitas",
@@ -13,11 +13,8 @@ export const metadata: Metadata = {
     "Legalitas dan perizinan CV Al-Fatih Pratama: akta pendirian, akta perubahan, NIB, NPWP, dan SIUJP.",
 };
 
-export default function LegalitasPage() {
-  const textItems = company.legality.filter((item) => !item.pdf);
-  const pdfItems = company.legality.filter((item): item is LegalPdfItem =>
-    Boolean(item.pdf),
-  );
+export default async function LegalitasPage() {
+  const { textItems, pdfItems } = await getLegalityContent();
 
   return (
     <PageContainer>

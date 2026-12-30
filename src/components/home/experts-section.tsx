@@ -3,10 +3,12 @@ import { ArrowLink } from "@/components/ui/arrow-link";
 import { ExpertCard } from "@/components/ui/expert-card";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { experts } from "@/content/experts";
 import { homeCopy } from "@/content/home";
+import { getExpertsContent } from "@/lib/content-cache";
 
-export function ExpertsSection() {
+export async function ExpertsSection() {
+  const experts = await getExpertsContent();
+
   return (
     <Section theme="white">
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">

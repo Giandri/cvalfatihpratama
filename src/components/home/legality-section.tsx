@@ -1,15 +1,12 @@
 import { Reveal } from "@/components/motion/reveal";
-import { LegalCards, type LegalPdfItem } from "@/components/ui/legal-cards";
+import { LegalCards } from "@/components/ui/legal-cards";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { company } from "@/content/company";
 import { homeCopy } from "@/content/home";
+import { getLegalityContent } from "@/lib/content-cache";
 
-export function LegalitySection() {
-  const textItems = company.legality.filter((item) => !item.pdf);
-  const pdfItems = company.legality.filter((item): item is LegalPdfItem =>
-    Boolean(item.pdf),
-  );
+export async function LegalitySection() {
+  const { textItems, pdfItems } = await getLegalityContent();
 
   return (
     <Section theme="white">

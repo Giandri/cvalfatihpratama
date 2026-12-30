@@ -8,8 +8,8 @@ import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { company } from "@/content/company";
-import { experts } from "@/content/experts";
 import { homeCopy } from "@/content/home";
+import { getExpertsContent } from "@/lib/content-cache";
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
@@ -17,7 +17,9 @@ export const metadata: Metadata = {
     "CV Al-Fatih Pratama didirikan pada 27 Februari 2018 dan bergerak di bidang jasa pertambangan: pengeboran eksplorasi dan geoteknik, penyusunan dokumen studi pertambangan, serta visi dan misi perusahaan.",
 };
 
-export default function TentangPage() {
+export default async function TentangPage() {
+  const experts = await getExpertsContent();
+
   return (
     <PageContainer>
       <PageIntro

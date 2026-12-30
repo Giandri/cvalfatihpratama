@@ -4,9 +4,11 @@ import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ServiceDrawer } from "@/components/ui/service-drawer";
 import { homeCopy } from "@/content/home";
-import { services } from "@/content/services";
+import { getServicesContent } from "@/lib/content-cache";
 
-export function ServicesSection() {
+export async function ServicesSection() {
+  const services = await getServicesContent();
+
   return (
     <Section theme="white">
       <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">

@@ -5,7 +5,7 @@ import { PageContainer } from "@/components/ui/page-container";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { homeCopy } from "@/content/home";
-import { projects } from "@/content/projects";
+import { getProjectsContent } from "@/lib/content-cache";
 
 export const metadata: Metadata = {
   title: "Project",
@@ -13,7 +13,9 @@ export const metadata: Metadata = {
     "Lingkup pekerjaan dokumen pertambangan dan kegiatan keteknikan yang ditangani CV Al-Fatih Pratama untuk perusahaan pertambangan dan mitra industri.",
 };
 
-export default function ProjectPage() {
+export default async function ProjectPage() {
+  const projects = await getProjectsContent();
+
   return (
     <PageContainer>
       <PageIntro

@@ -35,6 +35,7 @@ The frontend is Next.js 16 (App Router) with React 19 and TypeScript. Styling us
 ## Key Capabilities
 
 - **Static and content-driven:** Every section, list, card, and page is rendered from typed modules in `src/content/`. There is no backend, database, CMS, or API route. Content stays in one place and components stay presentational.
+- **Cache Components with `use cache`:** Shared content queries in `src/lib/content-cache.ts` (`getLegalityContent`, `getGalleryContent`, `getServicesContent`, `getExpertsContent`, `getProjectsContent`, `getClientsContent`) are marked with Next.js 16's `use cache`, `cacheLife("max")`, and `cacheTag(...)`. Pages and sections await them, so the derived data is cached and prerendered into the static shell (build output shows `30d`/`1y` cache profiles).
 - **Home plus detail routes:** One-page home with hero, about, vision & mission, expertise, services, experts, legality, and FAQ; detail pages for `/tentang`, `/layanan`, `/klien`, `/project`, `/galeri`, `/legalitas`, and `/kontak`. Legacy `/visi-misi` and `/tenaga-ahli` permanently redirect into `/tentang`.
 - **Signature motion system:** Liquid bubble page-transition curtain (two ink panels with goo filter and animated logo), Lenis smooth scroll synchronized on route change, scroll reveals, animated stat counters, and a hero that expands full-bleed on load then shrinks into its card on scroll. Every animation respects `prefers-reduced-motion`, and content stays visible without JavaScript.
 - **Services with clear tabs:** On the home page, two service categories (Dokumen Pertambangan — 11 services; Kegiatan Keteknikan — 9 services) switch through keyboard-accessible tabs with an active image and item cards. Mobile shows the tabs as a two-column grid.
@@ -154,6 +155,7 @@ Browser
 Next.js 16 App Router (static pages, React Server Components)
   |
   +-- src/content/*.ts        typed copy and data (single source of truth)
+  +-- src/lib/content-cache.ts  cached queries: 'use cache' + cacheLife('max') + cacheTag
   +-- public/assets/*         compressed photos, logos, gallery, split legal PDFs
   +-- src/components/layout/  header, footer, page transition, cookie consent
   +-- src/components/home/    home sections

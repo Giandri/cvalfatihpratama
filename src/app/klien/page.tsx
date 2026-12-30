@@ -6,8 +6,8 @@ import { ClientsMarquee } from "@/components/ui/clients-marquee";
 import { PageContainer } from "@/components/ui/page-container";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
-import { clients } from "@/content/clients";
 import { homeCopy } from "@/content/home";
+import { getClientsContent } from "@/lib/content-cache";
 
 export const metadata: Metadata = {
   title: "Klien",
@@ -15,7 +15,9 @@ export const metadata: Metadata = {
     "Dipercaya oleh 64+ perusahaan pertambangan dan mitra industri di Indonesia.",
 };
 
-export default function KlienPage() {
+export default async function KlienPage() {
+  const clients = await getClientsContent();
+
   return (
     <PageContainer>
       <PageIntro
