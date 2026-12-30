@@ -2,8 +2,6 @@ export type FeaturedClient = {
   name: string;
   /** URL root-relative logo (kosong = tampil sebagai wordmark teks). */
   logo?: string;
-  /** Logo sudah memuat wordmark; nama tidak ditampilkan lagi di tile. */
-  logoOnly?: boolean;
   /** Kelas blend/filter agar logo menyatu dengan latar navy (tanpa kartu). */
   logoClassName?: string;
 };
@@ -17,13 +15,11 @@ export const featuredClients: FeaturedClient[] = [
   {
     name: "PT Timah (Persero) Tbk (Mitra Reklamasi)",
     logo: "/assets/clients/timah.png",
-    logoOnly: true,
     logoClassName: "mix-blend-screen brightness-150 saturate-150",
   },
   {
     name: "PT Timah Investasi Mineral",
     logo: "/assets/clients/timah-investasi-mineral.png",
-    logoOnly: true,
     logoClassName: "mix-blend-screen brightness-150 saturate-150",
   },
   {
@@ -34,31 +30,26 @@ export const featuredClients: FeaturedClient[] = [
   {
     name: "PT Alter Abadi",
     logo: "/assets/clients/alter-abadi.png",
-    logoOnly: true,
     logoClassName: INVERT_ON_DARK,
   },
   {
     name: "PT Aneka Kaoline Utama",
     logo: "/assets/clients/aneka-kaoline.png",
-    logoOnly: true,
     logoClassName: ON_DARK,
   },
   {
     name: "PT Kaolindo Sakti Perkasa",
     logo: "/assets/clients/kaolindo-sakti-perkasa.png",
-    logoOnly: true,
     logoClassName: INVERT_ON_DARK,
   },
   {
     name: "PT Kaolin Belitung Utama",
     logo: "/assets/clients/kaolin-belitung-utama.png",
-    logoOnly: true,
     logoClassName: INVERT_ON_DARK,
   },
   {
     name: "PT Nippindo Kaolin Abadi",
     logo: "/assets/clients/nippindo-kaolin-abadi.png",
-    logoOnly: true,
     logoClassName: INVERT_ON_DARK,
   },
   {
