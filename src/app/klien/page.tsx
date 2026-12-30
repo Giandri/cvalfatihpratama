@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/reveal";
 import { ArrowLink } from "@/components/ui/arrow-link";
+import { ClientList } from "@/components/ui/client-list";
 import { ClientsMarquee } from "@/components/ui/clients-marquee";
 import { PageContainer } from "@/components/ui/page-container";
 import { PageIntro } from "@/components/ui/page-intro";
@@ -36,20 +37,7 @@ export default function KlienPage() {
       </section>
 
       <Section theme="white">
-        <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-          {clients.map((client, index) => (
-            <Reveal
-              key={client}
-              delay={Math.min(index * 0.015, 0.3)}
-              className="flex gap-4 border-b border-ink/10 pb-3"
-            >
-              <span className="font-mono text-sm tabular-nums text-ink/45">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <span className="text-[15px] leading-relaxed break-words">{client}</span>
-            </Reveal>
-          ))}
-        </ul>
+        <ClientList clients={clients} />
 
         <div className="mt-12">
           <ArrowLink href="/kontak" variant="on-light">

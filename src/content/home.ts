@@ -67,11 +67,6 @@ export const homeCopy = {
     title: "Legalitas & Perizinan",
     cta: "LIHAT DETAIL",
   },
-  gallery: {
-    eyebrow: "GALERI",
-    title: "Galeri Kegiatan Lapangan",
-    cta: "LIHAT SEMUA GALERI",
-  },
   footer: {
     tagline: "Solusi Cerdas untuk Masa Depan Pertambangan",
     contactTitle: "KONTAK",

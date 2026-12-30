@@ -17,7 +17,7 @@ export const experts: Expert[] = [
       "Ketua Tim Penyusun Dokumen Analisis Mengenai Dampak Lingkungan (AMDAL) yang tersertifikasi Kementerian Lingkungan Hidup.",
     shortDescription:
       "S.T., M.K.M., IPM. - Ketua Tim Penyusun AMDAL tersertifikasi Kementerian Lingkungan Hidup.",
-    photo: "",
+    photo: "/assets/experts/ade-kelana-risfriady.jpg",
   },
   {
     name: "OTHMAR YASIN, S.T., CP-ASM",
@@ -26,7 +26,7 @@ export const experts: Expert[] = [
       "Competent Person (BNSP) Kategori Ahli Permodelan & Estimasi Sumberdaya Mineral (CP ASM) pengalaman lebih dari 15 tahun.",
     shortDescription:
       "CP-ASM - Competent Person (BNSP) Ahli Permodelan & Estimasi Sumberdaya Mineral, 15+ tahun.",
-    photo: "",
+    photo: "/assets/experts/othmar-yasin.jpg",
   },
   {
     name: "ZULKIFLI BS, S.T., IPM., CP-ACM",
@@ -35,18 +35,18 @@ export const experts: Expert[] = [
       "Competent Person (BNSP) Kategori Ahli Estimasi Cadangan Mineral (CP ACM) dengan pengalaman lebih dari 15 tahun.",
     shortDescription:
       "IPM., CP-ACM - Competent Person (BNSP) Ahli Estimasi Cadangan Mineral, 15+ tahun.",
-    photo: "",
+    photo: "/assets/experts/zulkifli-bs.jpg",
   },
   {
     name: "MUKRAM BELTO PRATAMA, S.T.",
     description:
       "Mine Engineer dengan sertifikasi POP, ISMKP, POPAL berpengalaman dalam pembuatan RKAB, pengambilan dan pengolahan data drone, manajemen keselamatan tambang selama lebih dari 5 tahun.",
-    photo: "",
+    photo: "/assets/experts/mukram-belto-pratama.jpg",
   },
   {
     name: "EVI KRISTANTINA UTARI, S.T., CP-ASM",
     description:
       "Competent Person (BNSP) Kategori Ahli Permodelan & Estimasi Sumberdaya Mineral (CP ASM) pengalaman lebih dari 15 tahun.",
-    photo: "",
+    photo: "/assets/experts/evi-kristantina-utari.jpg",
   },
 ];

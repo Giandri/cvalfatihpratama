@@ -32,10 +32,9 @@ export function ServiceDrawer({ groups, links }: ServiceDrawerProps) {
             transition={{ duration: reduce ? 0 : 0.5, ease: "easeOut" }}
           >
             <Image
-              src={group.image || "/assets/photos/layanan-dokumen.svg"}
+              src={group.image}
               alt=""
               fill
-              unoptimized
               sizes="(min-width: 1024px) 42vw, 100vw"
               className="object-cover"
             />

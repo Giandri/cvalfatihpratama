@@ -32,11 +32,10 @@ export function Hero() {
         style={reduced ? undefined : { y: bgY, scale: bgScale }}
       >
         <Image
-          src="/assets/photos/hero.svg"
+          src="/assets/photos/hero.jpg"
           alt=""
           fill
           priority
-          unoptimized
           sizes="100vw"
           className="object-cover"
         />

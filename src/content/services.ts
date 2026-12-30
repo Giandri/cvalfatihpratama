@@ -10,7 +10,7 @@ export const services: ServiceGroup[] = [
   {
     id: "dokumen-pertambangan",
     title: "Dokumen Pertambangan",
-    image: "/assets/photos/layanan-dokumen.svg",
+    image: "/assets/photos/layanan-dokumen.jpg",
     items: [
       "Dokumen Eksplorasi",
       "Pelaporan Hasil Eksplorasi",
@@ -28,7 +28,7 @@ export const services: ServiceGroup[] = [
   {
     id: "kegiatan-keteknikan",
     title: "Kegiatan Keteknikan",
-    image: "/assets/photos/layanan-keteknikan.svg",
+    image: "/assets/photos/layanan-keteknikan.jpg",
     items: [
       "Pengeboran Eksplorasi",
       "Pengeboran Geoteknik dan Penyusunan Laporan",
