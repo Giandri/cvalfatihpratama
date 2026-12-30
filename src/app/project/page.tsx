@@ -31,17 +31,17 @@ export default function ProjectPage() {
       </PageIntro>
 
       <Section theme="white">
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 md:gap-4">
           {projects.map((project, index) => (
             <Reveal key={project.id} delay={index * 0.06}>
-              <article className="flex h-full flex-col rounded-2xl bg-stone p-6 text-ink md:p-8">
+              <article className="flex h-full flex-col rounded-xl bg-stone p-4 text-ink md:rounded-2xl md:p-8">
                 <p className="font-mono text-eyebrow uppercase text-ink/55">
                   {project.category}
                 </p>
-                <h2 className="mt-4 text-xl leading-snug tracking-tight md:text-2xl">
+                <h2 className="mt-3 text-base leading-snug tracking-tight md:mt-4 md:text-xl lg:text-2xl">
                   {project.title}
                 </h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink/70">
+                <p className="mt-2 text-sm leading-relaxed text-ink/70 md:mt-3 md:text-[15px]">
                   {project.description}
                 </p>
               </article>
