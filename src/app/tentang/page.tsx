@@ -22,7 +22,7 @@ export default function TentangPage() {
         <div className="max-w-3xl space-y-6">
           {company.about.map((paragraph, index) => (
             <Reveal key={paragraph.slice(0, 24)} delay={index * 0.06}>
-              <p className="text-base leading-relaxed text-ink/80 md:text-[17px]">{paragraph}</p>
+              <p className="text-justify text-base leading-relaxed text-ink/80 md:text-[17px]">{paragraph}</p>
             </Reveal>
           ))}
         </div>
