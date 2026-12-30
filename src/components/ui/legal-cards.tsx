@@ -58,7 +58,7 @@ export function LegalCards({ items }: LegalCardsProps) {
 
       <AnimatePresence>
         {active ? (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center sm:overflow-y-auto sm:p-6">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:overflow-y-auto sm:p-6">
             <motion.div
               ref={ref}
               role="dialog"
@@ -66,7 +66,7 @@ export function LegalCards({ items }: LegalCardsProps) {
               aria-labelledby={`legal-modal-title-${id}`}
               layoutId={`legal-card-${active.id}-${id}`}
               transition={transition}
-              className="relative my-auto flex h-dvh w-full max-w-[960px] flex-col overflow-hidden rounded-none bg-white text-ink shadow-2xl sm:h-auto sm:rounded-3xl"
+              className="relative my-auto flex h-[calc(100dvh-1rem)] w-full max-w-[960px] flex-col overflow-hidden rounded-2xl bg-white text-ink shadow-2xl sm:h-auto sm:rounded-3xl"
             >
               <div className="flex shrink-0 items-center justify-between gap-2 border-b border-ink/10 px-3 py-2 sm:items-start sm:gap-4 sm:p-5">
                 <div className="min-w-0 flex-1">
