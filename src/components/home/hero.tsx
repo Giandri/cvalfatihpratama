@@ -21,6 +21,7 @@ export function Hero() {
   const bleedRight = useMotionValue(0);
   const bleedTop = useMotionValue(0);
   const bleedBottom = useMotionValue(0);
+  const cardHeight = useMotionValue(0);
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
@@ -36,6 +37,7 @@ export function Hero() {
   const bgTop = useTransform([expand, bleedTop], ([e, b]) => -(b as number) * (e as number));
   const bgBottom = useTransform([expand, bleedBottom], ([e, b]) => -(b as number) * (e as number));
   const bgRadius = useTransform(expand, [0, 1], [24, 0]);
+  const dottedHeight = useTransform(cardHeight, (h) => h * 0.52);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -58,11 +60,17 @@ export function Hero() {
       bleedRight.set(Math.max(0, vw - rect.right));
       bleedTop.set(Math.max(0, top));
       bleedBottom.set(Math.max(0, vh - bottom));
+      cardHeight.set(rect.height);
     };
     measure();
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [bleedLeft, bleedRight, bleedTop, bleedBottom]);
+    const observer = new ResizeObserver(measure);
+    if (ref.current) observer.observe(ref.current);
+    return () => {
+      window.removeEventListener("resize", measure);
+      observer.disconnect();
+    };
+  }, [bleedLeft, bleedRight, bleedTop, bleedBottom, cardHeight]);
 
   useEffect(() => {
     if (reduced) return;
@@ -87,11 +95,12 @@ export function Hero() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
         </motion.div>
 
-        {/* Dotted lime responsif terhadap ukuran latar (52% bawah) + digeser ke kanan */}
-        <div
+        {/* Dotted lime ukuran 52% tinggi kartu (tetap), menempel bawah latar + digeser ke kanan */}
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[52%] overflow-hidden"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 overflow-hidden"
           style={{
+            height: dottedHeight,
             maskImage: "linear-gradient(to right, transparent 0%, transparent 22%, black 58%)",
             WebkitMaskImage: "linear-gradient(to right, transparent 0%, transparent 22%, black 58%)",
           }}
@@ -108,7 +117,7 @@ export function Hero() {
             speedMax={1.5}
             speedScale={1}
           />
-        </div>
+        </motion.div>
       </motion.div>
 
       <div className="relative z-10 w-full px-5 pb-12 pt-32 sm:px-8 md:px-12 md:pb-16">
