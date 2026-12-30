@@ -28,6 +28,10 @@ export default function LayananPage() {
       <PageIntro
         eyebrow={homeCopy.expertise.eyebrow}
         title={homeCopy.expertise.title}
+        backgroundImage={{
+          src: "/assets/photos/about.jpg",
+          alt: "Area penimbunan pasir dengan menara di lokasi tambang",
+        }}
       >
         <p>{homeCopy.expertise.body}</p>
       </PageIntro>
