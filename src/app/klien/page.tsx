@@ -18,7 +18,14 @@ export const metadata: Metadata = {
 export default function KlienPage() {
   return (
     <PageContainer>
-      <PageIntro eyebrow="KLIEN" title="Klien Kami">
+      <PageIntro
+        eyebrow="KLIEN"
+        title="Klien Kami"
+        backgroundImage={{
+          src: "/assets/photos/hero.jpg",
+          alt: "Instalasi pengolahan di lokasi tambang",
+        }}
+      >
         <p>{homeCopy.visionMission.stats.clientsLabel}</p>
       </PageIntro>
 
