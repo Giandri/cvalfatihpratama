@@ -17,7 +17,7 @@ export function ServicesSection() {
           />
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="max-w-xl text-base leading-relaxed text-ink/75 md:text-[17px]">
+          <p className="max-w-xl text-justify text-base leading-relaxed text-ink/75 md:text-[17px]">
             {homeCopy.services.body}
           </p>
           <div className="mt-6">

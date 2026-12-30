@@ -37,7 +37,7 @@ export function VisionMissionSection() {
           />
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="max-w-2xl text-base leading-relaxed text-ink/80 md:text-[17px] lg:pt-9">
+          <p className="max-w-2xl text-justify text-base leading-relaxed text-ink/80 md:text-[17px] lg:pt-9">
             {homeCopy.visionMission.body}
           </p>
         </Reveal>

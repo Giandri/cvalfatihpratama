@@ -17,7 +17,7 @@ export function AboutSection() {
             />
           </Reveal>
           <Reveal delay={0.15} className="mt-10 lg:mt-auto lg:pt-24">
-            <p className="max-w-xl text-base leading-relaxed text-ink/75 md:text-[17px]">
+            <p className="max-w-xl text-justify text-base leading-relaxed text-ink/75 md:text-[17px]">
               {homeCopy.about.body}
             </p>
           </Reveal>
