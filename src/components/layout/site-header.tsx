@@ -50,10 +50,8 @@ export function SiteHeader() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "mx-auto flex w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/80 text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl backdrop-saturate-150 transition-[height,max-width,padding] duration-300 ease-out supports-[backdrop-filter]:bg-black/55",
-          compact
-            ? "h-12 max-w-[1180px] px-3.5 sm:px-4 md:h-[52px]"
-            : "h-16 max-w-[1360px] px-4 sm:px-5 md:h-[68px]",
+          "mx-auto flex h-16 w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/80 px-4 text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl backdrop-saturate-150 transition-[max-width] duration-300 ease-out supports-[backdrop-filter]:bg-black/55 sm:px-5 md:h-[68px]",
+          compact ? "max-w-[1180px]" : "max-w-[1360px]",
         )}
       >
         <Link
@@ -68,19 +66,9 @@ export function SiteHeader() {
             height={512}
             unoptimized
             priority
-            className={cn(
-              "shrink-0 transition-[width,height] duration-300 ease-out",
-              compact ? "size-6 md:size-7" : "size-8 md:size-9",
-            )}
+            className="size-8 shrink-0 md:size-9"
           />
-          <span
-            className={cn(
-              "font-medium leading-none tracking-tight transition-[font-size] duration-300 ease-out",
-              compact
-                ? "text-[13px] md:text-sm"
-                : "text-[14px] sm:text-[15px] md:text-base",
-            )}
-          >
+          <span className="text-[14px] font-medium leading-none tracking-tight sm:text-[15px] md:text-base">
             CV Al-Fatih Pratama
           </span>
         </Link>
@@ -105,12 +93,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <div
-            className={cn(
-              "hidden origin-right transition-transform duration-300 ease-out sm:block",
-              compact ? "scale-[0.85]" : "scale-[0.92]",
-            )}
-          >
+          <div className="hidden origin-right scale-[0.92] sm:block">
             <ArrowLink href={navCta.href} variant="on-dark">
               {navCta.label}
             </ArrowLink>
