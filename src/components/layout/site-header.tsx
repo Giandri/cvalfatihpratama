@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { TransitionLink as Link } from "@/components/layout/transition-link";
 import { motion } from "framer-motion";
@@ -35,9 +36,20 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label="CV Al-Fatih Pratama — Beranda"
-          className="shrink-0 text-[15px] font-semibold tracking-tight sm:text-base"
+          className="flex shrink-0 items-center gap-2.5"
         >
-          CV Al-Fatih Pratama
+          <Image
+            src="/assets/brand/logo-icon.png"
+            alt=""
+            width={512}
+            height={512}
+            unoptimized
+            priority
+            className="size-8 shrink-0 md:size-9"
+          />
+          <span className="text-[14px] font-medium leading-none tracking-tight sm:text-[15px] md:text-base">
+            CV Al-Fatih Pratama
+          </span>
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden items-center gap-5 lg:flex xl:gap-8">
