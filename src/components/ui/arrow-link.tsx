@@ -20,6 +20,7 @@ type ArrowLinkProps = {
   children: string;
   variant?: ArrowLinkVariant;
   external?: boolean;
+  active?: boolean;
   className?: string;
 };
 
@@ -28,15 +29,17 @@ export function ArrowLink({
   children,
   variant = "on-light",
   external = false,
+  active = false,
   className,
 }: ArrowLinkProps) {
   const styles = variants[variant];
+  const activeOnDark = active && variant === "on-dark";
   const content = (
     <>
       <span
         className={cn(
           "inline-flex h-11 items-center rounded-[var(--radius-control)] px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] transition-colors",
-          styles.label,
+          activeOnDark ? "bg-mint text-ink hover:bg-mint/85" : styles.label,
         )}
       >
         {children}
@@ -45,7 +48,7 @@ export function ArrowLink({
         aria-hidden="true"
         className={cn(
           "inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] transition-transform duration-300 group-hover:translate-x-1",
-          styles.arrow,
+          activeOnDark ? "bg-white text-ink" : styles.arrow,
         )}
       >
         <ArrowUpRight className="size-4" />
@@ -67,7 +70,7 @@ export function ArrowLink({
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} aria-current={active ? "page" : undefined} className={classes}>
       {content}
     </Link>
   );

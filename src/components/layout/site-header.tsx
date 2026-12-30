@@ -5,12 +5,31 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { TransitionLink as Link } from "@/components/layout/transition-link";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import {
+  Building2,
+  FolderKanban,
+  Images,
+  Menu,
+  Scale,
+  Users,
+  Wrench,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { company } from "@/content/company";
 import { navCta, navItems } from "@/content/nav";
 import { cn } from "@/lib/utils";
+
+const navIcons: Record<string, LucideIcon> = {
+  "/tentang": Building2,
+  "/layanan": Wrench,
+  "/klien": Users,
+  "/project": FolderKanban,
+  "/galeri": Images,
+  "/legalitas": Scale,
+};
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -132,7 +151,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "rounded-full px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint xl:px-3.5 xl:text-xs",
+                    "rounded-full px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.08em] outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint xl:px-3.5 xl:text-[13px]",
                     active
                       ? "bg-white/10 text-mint"
                       : "text-white/75 hover:bg-white/5 hover:text-white",
@@ -146,7 +165,7 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <div className="hidden origin-right scale-[0.92] sm:block">
-              <ArrowLink href={navCta.href} variant="on-dark">
+              <ArrowLink href={navCta.href} variant="on-dark" active={isActive(navCta.href)}>
                 {navCta.label}
               </ArrowLink>
             </div>
@@ -184,6 +203,7 @@ export function SiteHeader() {
               >
                 {navItems.map((item) => {
                   const active = isActive(item.href);
+                  const Icon = navIcons[item.href];
                   return (
                     <Link
                       key={item.href}
@@ -191,12 +211,21 @@ export function SiteHeader() {
                       aria-current={active ? "page" : undefined}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        "flex items-center justify-between rounded-xl px-3 py-3 font-mono text-[13px] font-medium uppercase tracking-[0.1em] transition-colors",
+                        "flex items-center gap-3 rounded-xl px-3.5 py-3 font-mono text-[13px] font-medium uppercase tracking-[0.08em] transition-colors",
                         active
                           ? "bg-white/10 text-mint"
                           : "text-white/80 hover:bg-white/5 hover:text-white",
                       )}
                     >
+                      {Icon ? (
+                        <Icon
+                          aria-hidden="true"
+                          className={cn(
+                            "size-4 shrink-0",
+                            active ? "text-mint" : "text-white/55",
+                          )}
+                        />
+                      ) : null}
                       {item.label}
                     </Link>
                   );
@@ -205,7 +234,10 @@ export function SiteHeader() {
                   href={navCta.href}
                   aria-current={isActive(navCta.href) ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className="mt-3 flex h-11 items-center justify-center rounded-[var(--radius-control)] bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink"
+                  className={cn(
+                    "mt-3 flex h-11 items-center justify-center rounded-[var(--radius-control)] bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink",
+                    isActive(navCta.href) && "ring-2 ring-white/70 ring-offset-2 ring-offset-ink",
+                  )}
                 >
                   {navCta.label}
                 </Link>
