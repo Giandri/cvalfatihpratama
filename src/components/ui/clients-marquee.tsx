@@ -31,7 +31,7 @@ function LogoRow({ ariaHidden = false }: { ariaHidden?: boolean }) {
 
 export function ClientsMarquee() {
   return (
-    <div className="relative overflow-hidden motion-reduce:overflow-x-auto">
+    <div className="relative overflow-hidden rounded-3xl bg-[#0b1b26] px-2 py-5 ring-1 ring-white/10 motion-reduce:overflow-x-auto">
       <div className="animate-marquee flex w-max hover:[animation-play-state:paused] motion-reduce:animate-none">
         <LogoRow />
         <LogoRow ariaHidden />
@@ -44,7 +44,7 @@ export function ClientsMarquee() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-ink via-ink/70 to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[#0b1b26] via-[#0b1b26]/70 to-transparent"
       />
       <div
         aria-hidden="true"
@@ -52,7 +52,7 @@ export function ClientsMarquee() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-ink via-ink/70 to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[#0b1b26] via-[#0b1b26]/70 to-transparent"
       />
     </div>
   );
