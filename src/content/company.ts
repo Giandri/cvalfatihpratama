@@ -5,6 +5,8 @@ export type LegalItem = {
   note?: string;
   /** Teks kartu beranda sesuai desain (Lampiran B.7). */
   cardText: string;
+  /** URL root-relative foto latar kartu legalitas. */
+  image: string;
 };
 
 export type Company = {
@@ -55,6 +57,7 @@ export const company: Company = {
       value: "No. 36, Tanggal 27 Februari 2018",
       note: "Notaris: Ari Wibawa, S.H., M.Kn",
       cardText: "No. 36, 27 Februari 2018 - Notaris Ari Wibawa, S.H., M.Kn",
+      image: "/assets/photos/legalitas.jpg",
     },
     {
       id: "akta-perubahan",
@@ -62,18 +65,21 @@ export const company: Company = {
       value: "No. 01, Tanggal 04 Desember 2025",
       note: "Notaris: Hoiril Masuli, S.H., M.Kn",
       cardText: "No. 01, 04 Desember 2025 - Notaris Hoiril Masuli, S.H., M.Kn",
+      image: "/assets/photos/hero.jpg",
     },
     {
       id: "nib",
       label: "NIB",
       value: "2809210050307",
       cardText: "Nomor Induk Berusaha 2809210050307",
+      image: "/assets/photos/about.jpg",
     },
     {
       id: "npwp",
       label: "NPWP",
       value: "85.840.025.2-304.000",
       cardText: "85.840.025.2-304.000",
+      image: "/assets/photos/layanan-dokumen.jpg",
     },
     {
       id: "siujp",
@@ -81,6 +87,7 @@ export const company: Company = {
       value: "No. 28092100503070001",
       note: "5 Oktober 2022",
       cardText: "No. 28092100503070001 - 5 Oktober 2022",
+      image: "/assets/photos/layanan-keteknikan.jpg",
     },
   ],
   coverQuote:

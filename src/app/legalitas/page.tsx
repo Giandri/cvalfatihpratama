@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/motion/reveal";
 import { ArrowLink } from "@/components/ui/arrow-link";
-import { LegalCard } from "@/components/ui/legal-card";
+import { LegalCards } from "@/components/ui/legal-cards";
 import { PageContainer } from "@/components/ui/page-container";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
@@ -20,13 +19,7 @@ export default function LegalitasPage() {
       <PageIntro eyebrow={homeCopy.legality.eyebrow} title={homeCopy.legality.title} />
 
       <Section theme="white">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {company.legality.map((item, index) => (
-            <Reveal key={item.id} delay={index * 0.06}>
-              <LegalCard item={item} withDetailLink={false} id={item.id} className="h-full" />
-            </Reveal>
-          ))}
-        </div>
+        <LegalCards items={company.legality} />
 
         <div className="mt-12">
           <ArrowLink href="/kontak" variant="on-light">
