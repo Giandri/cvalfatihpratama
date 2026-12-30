@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Faq } from "@/components/kino/faq/faq";
 import { FaqContact, type FaqQuestion } from "@/lib/faq-parts";
@@ -51,51 +51,21 @@ export function FaqSection() {
   const reduce = useReducedMotion();
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState<string[]>([FAQS[0].value]);
-  const [paused, setPaused] = useState(false);
   const [cycleKey, setCycleKey] = useState(0);
-  const [inView, setInView] = useState(false);
-  const remainingRef = useRef(CYCLE_MS);
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const hold = paused || !inView;
 
-  // Hanya jalan saat bagian FAQ terlihat di layar
+  // Timer berjalan terus (tidak pause saat scroll/hover): lanjut ke pertanyaan berikutnya
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.25 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  // Timer: lanjut otomatis ke pertanyaan berikutnya, jeda saat hover/fokus/off-screen
-  useEffect(() => {
-    if (reduce || hold) return;
-
-    let fired = false;
-    const started = performance.now();
-    const wait = remainingRef.current;
+    if (reduce) return;
     const id = window.setTimeout(() => {
-      fired = true;
-      remainingRef.current = CYCLE_MS;
       setActive((current) => {
         const next = (current + 1) % FAQS.length;
         setOpen([FAQS[next].value]);
         return next;
       });
       setCycleKey((key) => key + 1);
-    }, wait);
-
-    return () => {
-      window.clearTimeout(id);
-      if (!fired) {
-        const elapsed = performance.now() - started;
-        remainingRef.current = Math.max(900, remainingRef.current - elapsed);
-      }
-    };
-  }, [active, cycleKey, hold, reduce]);
+    }, CYCLE_MS);
+    return () => window.clearTimeout(id);
+  }, [active, cycleKey, reduce]);
 
   const handleOpenChange = (next: string[]) => {
     // Hanya satu pertanyaan terbuka: yang baru dibuka menggantikan yang lama.
@@ -111,7 +81,6 @@ export function FaqSection() {
     const last = single[single.length - 1];
     const index = FAQS.findIndex((item) => item.value === last);
     if (index >= 0 && index !== active) {
-      remainingRef.current = CYCLE_MS;
       setActive(index);
     }
     setCycleKey((key) => key + 1);
@@ -119,14 +88,7 @@ export function FaqSection() {
 
   return (
     <Section theme="white">
-      <div
-        ref={sectionRef}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-        onFocusCapture={() => setPaused(true)}
-        onBlurCapture={() => setPaused(false)}
-      >
-        <Faq
+      <Faq
           className="min-h-0 bg-transparent [--page-gutter:0px] [--section-padding:0px]"
           eyebrow="FAQ"
           title="Pertanyaan yang sering diajukan"
@@ -138,7 +100,7 @@ export function FaqSection() {
             value: FAQS[active].value,
             key: `${active}-${cycleKey}`,
             durationMs: CYCLE_MS,
-            paused: hold,
+            paused: false,
           }}
           contact={
             <FaqContact
@@ -153,7 +115,6 @@ export function FaqSection() {
             </FaqContact>
           }
         />
-      </div>
     </Section>
   );
 }
