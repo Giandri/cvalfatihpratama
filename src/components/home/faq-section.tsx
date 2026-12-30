@@ -98,8 +98,17 @@ export function FaqSection() {
   }, [active, cycleKey, hold, reduce]);
 
   const handleOpenChange = (next: string[]) => {
-    setOpen(next);
-    const last = next[next.length - 1];
+    // Hanya satu pertanyaan terbuka: yang baru dibuka menggantikan yang lama.
+    let single: string[] = [];
+    if (next.length > open.length) {
+      const newlyOpened = next.find((value) => !open.includes(value));
+      single = newlyOpened ? [newlyOpened] : [];
+    } else if (next.length > 0) {
+      single = [next[next.length - 1]];
+    }
+
+    setOpen(single);
+    const last = single[single.length - 1];
     const index = FAQS.findIndex((item) => item.value === last);
     if (index >= 0 && index !== active) {
       remainingRef.current = CYCLE_MS;
@@ -117,25 +126,6 @@ export function FaqSection() {
         onFocusCapture={() => setPaused(true)}
         onBlurCapture={() => setPaused(false)}
       >
-        <div className="mb-8 flex items-center gap-4">
-          <div
-            aria-hidden="true"
-            className="relative h-[3px] flex-1 overflow-hidden rounded-full bg-ink/10"
-          >
-            <div
-              key={`${active}-${cycleKey}`}
-              className="faq-progress absolute inset-y-0 left-0 w-full origin-left rounded-full bg-mint"
-              style={{
-                animationDuration: `${CYCLE_MS}ms`,
-                animationPlayState: hold ? "paused" : "running",
-              }}
-            />
-          </div>
-          <span className="font-mono text-xs tabular-nums text-ink/60">
-            {String(active + 1).padStart(2, "0")} / {String(FAQS.length).padStart(2, "0")}
-          </span>
-        </div>
-
         <Faq
           className="min-h-0 bg-transparent [--page-gutter:0px] [--section-padding:0px]"
           eyebrow="FAQ"
@@ -144,6 +134,12 @@ export function FaqSection() {
           questions={FAQS}
           value={open}
           onValueChange={handleOpenChange}
+          progress={{
+            value: FAQS[active].value,
+            key: `${active}-${cycleKey}`,
+            durationMs: CYCLE_MS,
+            paused: hold,
+          }}
           contact={
             <FaqContact
               title="Masih ada pertanyaan?"

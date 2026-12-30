@@ -36,6 +36,15 @@ import { cn } from '@/lib/utils'
  *   />
  */
 
+interface FaqProgress {
+  /** `value` pertanyaan yang sedang berjalan timer-nya. */
+  value: string
+  /** Ganti nilai untuk me-restart animasi garis. */
+  key: string | number
+  durationMs: number
+  paused: boolean
+}
+
 interface FaqProps extends FaqSectionProps {
   questions: FaqQuestion[]
   /** The open questions, by their `value`. */
@@ -43,6 +52,8 @@ interface FaqProps extends FaqSectionProps {
   /** The questions open at first: none, unless you give some. */
   defaultValue?: string[]
   onValueChange?: (value: string[]) => void
+  /** Garis loading timer di atas pertanyaan aktif. */
+  progress?: FaqProgress
 }
 
 /** Two digits, so the questions' numbers line up: 01 to 99. */
@@ -58,6 +69,7 @@ function Faq({
   value: valueProp,
   defaultValue,
   onValueChange,
+  progress,
   className,
   ...props
 }: FaqProps) {
@@ -116,8 +128,23 @@ function Faq({
               key={question.value}
               value={question.value}
               data-link-target={question.value}
-              className={linkTargetClassName}
+              className={cn(linkTargetClassName, 'relative')}
             >
+              {progress && progress.value === question.value ? (
+                <span
+                  aria-hidden='true'
+                  className='pointer-events-none absolute inset-x-0 -top-px z-10 h-[3px] overflow-hidden rounded-full'
+                >
+                  <span
+                    key={progress.key}
+                    className='faq-progress block h-full w-full origin-left bg-mint'
+                    style={{
+                      animationDuration: `${progress.durationMs}ms`,
+                      animationPlayState: progress.paused ? 'paused' : 'running',
+                    }}
+                  />
+                </span>
+              ) : null}
               <AccordionTrigger data-link-focus='' className='gap-4 py-5 [&>svg]:mt-1'>
                 <span
                   aria-hidden
