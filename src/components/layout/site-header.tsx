@@ -31,7 +31,7 @@ export function SiteHeader() {
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto flex h-16 w-full max-w-[1360px] items-center justify-between gap-3 rounded-2xl bg-ink px-4 text-white sm:px-5 md:h-[68px]"
+        className="mx-auto flex h-16 w-full max-w-[1360px] items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/80 px-4 text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-black/55 sm:px-5 md:h-[68px]"
       >
         <Link
           href="/"
