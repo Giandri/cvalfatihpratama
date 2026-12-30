@@ -142,6 +142,16 @@
   }
 }
 
+@keyframes liquid-bubble {
+  0%,
+  100% {
+    transform: scale(0.84);
+  }
+  50% {
+    transform: scale(1.16);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

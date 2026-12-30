@@ -53,6 +53,33 @@ const SAFETY_REVEAL_MS = 4200;
 
 const LIQUID_FILTER = "url(#liquid-curtain)";
 
+type Bubble = {
+  id: number;
+  top: string;
+  size: number;
+  duration: number;
+  delay: number;
+};
+
+// Gelembung bulat yang menonjol dari tepi panel (di-merge oleh filter goo)
+const BUBBLES_LEFT: Bubble[] = [
+  { id: 1, top: "7%", size: 74, duration: 3.4, delay: 0 },
+  { id: 2, top: "21%", size: 118, duration: 4.1, delay: 0.6 },
+  { id: 3, top: "38%", size: 58, duration: 3.1, delay: 1.1 },
+  { id: 4, top: "52%", size: 96, duration: 3.8, delay: 0.3 },
+  { id: 5, top: "68%", size: 66, duration: 3.3, delay: 1.4 },
+  { id: 6, top: "82%", size: 110, duration: 4.3, delay: 0.8 },
+];
+
+const BUBBLES_RIGHT: Bubble[] = [
+  { id: 1, top: "10%", size: 88, duration: 3.9, delay: 0.4 },
+  { id: 2, top: "26%", size: 62, duration: 3.2, delay: 1.2 },
+  { id: 3, top: "41%", size: 108, duration: 4.2, delay: 0.2 },
+  { id: 4, top: "57%", size: 70, duration: 3.5, delay: 0.9 },
+  { id: 5, top: "72%", size: 122, duration: 4.4, delay: 0.5 },
+  { id: 6, top: "90%", size: 64, duration: 3.1, delay: 1.5 },
+];
+
 const leftVariants: Variants = {
   on: { x: "0%", transition: { duration: COVER_SECONDS, ease: EASE } },
   off: { x: "-100%", transition: { duration: REVEAL_SECONDS, ease: EASE } },
@@ -189,14 +216,21 @@ export function PageTransition({ children }: { children: ReactNode }) {
               <filter
                 id="liquid-curtain"
                 x="-15%"
-                y="-10%"
+                y="-12%"
                 width="130%"
-                height="120%"
+                height="124%"
                 colorInterpolationFilters="sRGB"
               >
+                <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur" />
+                <feColorMatrix
+                  in="blur"
+                  mode="matrix"
+                  values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
+                  result="goo"
+                />
                 <feTurbulence
                   type="fractalNoise"
-                  baseFrequency="0.005 0.009"
+                  baseFrequency="0.006 0.011"
                   numOctaves="1"
                   seed="7"
                   result="noise"
@@ -204,14 +238,14 @@ export function PageTransition({ children }: { children: ReactNode }) {
                   <animate
                     attributeName="baseFrequency"
                     dur="5s"
-                    values="0.005 0.009;0.007 0.012;0.005 0.009"
+                    values="0.006 0.011;0.008 0.014;0.006 0.011"
                     repeatCount="indefinite"
                   />
                 </feTurbulence>
                 <feDisplacementMap
-                  in="SourceGraphic"
+                  in="goo"
                   in2="noise"
-                  scale="34"
+                  scale="20"
                   xChannelSelector="R"
                   yChannelSelector="G"
                 />
@@ -219,20 +253,53 @@ export function PageTransition({ children }: { children: ReactNode }) {
             </defs>
           </svg>
 
-          <motion.div initial="off" animate={closed ? "on" : "off"} className="h-full w-full">
+          <motion.div
+            initial="off"
+            animate={closed ? "on" : "off"}
+            style={{ filter: LIQUID_FILTER }}
+            className="h-full w-full"
+          >
             <motion.div
               data-panel="left"
               variants={leftVariants}
               onAnimationComplete={handleAnimationComplete}
-              style={{ filter: LIQUID_FILTER }}
               className="absolute -bottom-[8%] -left-[8%] -top-[8%] w-[64%] bg-ink will-change-transform"
-            />
+            >
+              {BUBBLES_LEFT.map((bubble) => (
+                <span
+                  key={bubble.id}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute rounded-full bg-ink"
+                  style={{
+                    top: bubble.top,
+                    right: -bubble.size * 0.45,
+                    width: bubble.size,
+                    height: bubble.size,
+                    animation: `liquid-bubble ${bubble.duration}s ease-in-out ${bubble.delay}s infinite`,
+                  }}
+                />
+              ))}
+            </motion.div>
             <motion.div
               data-panel="right"
               variants={rightVariants}
-              style={{ filter: LIQUID_FILTER }}
               className="absolute -bottom-[8%] -right-[8%] -top-[8%] w-[64%] bg-ink will-change-transform"
-            />
+            >
+              {BUBBLES_RIGHT.map((bubble) => (
+                <span
+                  key={bubble.id}
+                  aria-hidden="true"
+                  className="pointer-events-none absolute rounded-full bg-ink"
+                  style={{
+                    top: bubble.top,
+                    left: -bubble.size * 0.45,
+                    width: bubble.size,
+                    height: bubble.size,
+                    animation: `liquid-bubble ${bubble.duration}s ease-in-out ${bubble.delay}s infinite`,
+                  }}
+                />
+              ))}
+            </motion.div>
           </motion.div>
 
           <motion.div

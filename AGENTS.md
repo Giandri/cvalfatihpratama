@@ -49,7 +49,7 @@ Aturan proyek di bagian ini wajib diikuti agen dan **tidak boleh dihapus tanpa i
 - `docs/reference/` — PDF sumber + ekstrak teks (tidak di-serve).
 - `docs/design-notes.md` — token & keputusan visual yang sudah dicatat.
 - Bila bentrok: `docs/images/` > `PRD.md` > teks PDF. Halaman detail & mobile belum didesain: ikuti pola komponen beranda (Section, SectionHeading, ArrowLink, PageIntro).
-- Link internal wajib `TransitionLink` (`@/components/layout/transition-link`), bukan `next/link` langsung — agar transisi tirai `PageTransition` berjalan: dua panel **sama-sama `ink`** (64% lebar, overlap di tengah) dengan filter liquid halus SVG `#liquid-curtain`, tutup 0.8s → logo `public/assets/brand/logo-icon.png` di tengah (tahan min. 420ms) → buka 0.9s, easing `[0.76,0,0.24,1]`. Layout membungkus semuanya dengan `MotionProvider` → `PageTransition`. Jangan hapus `PageTransition`/`TransitionLink`; rute sama (hash/query), link eksternal, dan reduced motion tidak ditirai.
+- Link internal wajib `TransitionLink` (`@/components/layout/transition-link`), bukan `next/link` langsung — agar transisi tirai `PageTransition` berjalan: dua panel **sama-sama `ink`** (64% lebar, overlap di tengah) dengan filter liquid `#liquid-curtain` (goo: blur + colorMatrix threshold, displacement halus, gelembung bulat menonjol di tepi dalam tiap panel via `@keyframes liquid-bubble`), tutup 0.8s → logo `public/assets/brand/logo-icon.png` di tengah (tahan min. 420ms) → buka 0.9s, easing `[0.76,0,0.24,1]`. Layout membungkus semuanya dengan `MotionProvider` → `PageTransition`. Jangan hapus `PageTransition`/`TransitionLink`; rute sama (hash/query), link eksternal, dan reduced motion tidak ditirai.
 
 ## 2. Alur kerja wajib
 
