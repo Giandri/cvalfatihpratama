@@ -82,6 +82,7 @@
 - [x] T32 — Perbaikan scroll macet setelah navigasi (lenis CSS + `syncScroll` + `lenis.resize()`)
 - [x] T33 — Hero: `DottedGlowBackground` (@aceternity) hanya di bagian bawah kartu hero
 - [x] T34 — Font: `Outfit` (primer) + `IBM Plex Mono` (sekunder)
+- [x] T35 — Pasang & pasang `agentation` (dev-only toolbar di layout)
 
 ---
 
@@ -441,6 +442,9 @@ Semua halaman detail: Server Component, `PageIntro` di atas, section memakai `Se
 - Browser (agent-browser, 1440×900 & 390×844): tanpa overflow horizontal di 8 rute; 1 `<h1>` per halaman; drawer Layanan membuka 11/9 item; carousel legalitas bergeser & tombol nonaktif benar; menu mobile buka/tutup (`Esc`) berfungsi; reduced motion: Lenis nonaktif, konten terlihat, counter final.
 **Sisa:** T26 (uji no-JS & navigasi bolak-balik 5×), T27 (uji 360/768/1024), T28 (audit aksesibilitas penuh), T30 (review & commit akhir).
 **Placeholder yang menunggu pemilik:** logo, foto hero, foto tentang, foto layanan ×2, 5 foto tenaga ahli, PDF publik tanpa lampiran.
+
+### T35 — Agentation toolbar (30 Des 2026)
+- `npm install agentation -D` (v3.1.2) → `<Agentation endpoint="http://localhost:4747" appName="CV Al-Fatih Pratama" />` dirender di `src/app/layout.tsx` hanya saat `process.env.NODE_ENV === "development"` (tidak ikut tampil di build produksi). Endpoint bisa dioverride `NEXT_PUBLIC_AGENTATION_ENDPOINT` (default `http://localhost:4747`, server MCP agentation).
 
 ### T32–T34 — Perbaikan scroll, dotted glow hero, font (30 Des 2026)
 - **T32 Scroll macet setelah navigasi:** Penyebab — `html` ber-`height:100%` + CSS Lenis tidak diimpor sehingga `ResizeObserver` Lenis tidak melihat perubahan tinggi konten; setelah pindah dari `/tentang` ke `/` posisi tidak di-reset (y≈400) dan wheel macet di ±594 (limit basi). Perbaikan: `import "lenis/dist/lenis.css"` di layout, singleton `src/lib/lenis.ts`, `PageTransition.syncScroll()` (reset ke atas untuk push tanpa hash + `lenis.resize()` di rAF; back/forward hanya resize). Bukti (Edge headless CDP): `/tentang` (y=382) → klik logo → `/` y=0, html height auto 6162px, wheel mencapai 5261/5262 (akhir halaman).

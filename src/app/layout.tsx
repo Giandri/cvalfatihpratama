@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Outfit } from "next/font/google";
+import { Agentation } from "agentation";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { MotionProvider } from "@/components/layout/motion-provider";
@@ -64,6 +65,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               {children}
             </main>
             <SiteFooter />
+            {process.env.NODE_ENV === "development" ? (
+              <Agentation
+                endpoint={
+                  process.env.NEXT_PUBLIC_AGENTATION_ENDPOINT ?? "http://localhost:4747"
+                }
+                appName="CV Al-Fatih Pratama"
+              />
+            ) : null}
           </PageTransition>
         </MotionProvider>
       </body>
