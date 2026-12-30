@@ -16,7 +16,14 @@ export const metadata: Metadata = {
 export default function GaleriPage() {
   return (
     <PageContainer>
-      <PageIntro eyebrow="GALERI" title="Galeri Kegiatan Lapangan">
+      <PageIntro
+        eyebrow="GALERI"
+        title="Galeri Kegiatan Lapangan"
+        backgroundImage={{
+          src: "/assets/photos/hero.jpg",
+          alt: "Instalasi pengolahan di lokasi tambang",
+        }}
+      >
         <p>
           Dokumentasi kegiatan lapangan CV Al-Fatih Pratama — pengeboran, survey, pengolahan,
           dan kebersamaan tim di lapangan.
