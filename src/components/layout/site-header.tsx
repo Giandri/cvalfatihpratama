@@ -151,7 +151,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "rounded-full px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.08em] outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint xl:px-3.5 xl:text-[13px]",
+                    "rounded-full px-2.5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint xl:px-3.5 xl:text-[13px]",
                     active
                       ? "bg-white/10 text-mint"
                       : "text-white/75 hover:bg-white/5 hover:text-white",
