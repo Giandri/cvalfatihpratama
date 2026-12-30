@@ -146,58 +146,68 @@ export function LegalCards({ items }: LegalCardsProps) {
         ) : null}
       </AnimatePresence>
 
-      <ul className="mx-auto flex w-full max-w-3xl flex-col gap-3">
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
           <motion.li
             key={item.id}
             id={item.id}
             layoutId={`legal-card-${item.id}-${id}`}
             transition={transition}
-            className="scroll-mt-28 rounded-2xl bg-stone text-ink"
+            className="scroll-mt-28 rounded-2xl bg-ink text-white"
           >
             <button
               type="button"
               onClick={() => setActive(item)}
               aria-label={`Lihat detail ${item.label}`}
-              className="group flex w-full items-center gap-4 rounded-2xl p-4 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue md:gap-5 md:p-5"
+              className="group relative isolate flex h-full min-h-[290px] w-full flex-col justify-end overflow-hidden rounded-2xl p-5 text-left outline-none ring-1 ring-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue md:min-h-[320px] md:p-6"
             >
               <motion.span
                 layoutId={`legal-image-${item.id}-${id}`}
-                className="relative block size-20 shrink-0 overflow-hidden rounded-xl bg-ink md:size-24"
+                className="absolute inset-0 block bg-ink"
               >
                 <Image
                   src={item.image}
                   alt=""
                   fill
-                  sizes="96px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </motion.span>
-              <span className="min-w-0 flex-1">
+
+              {/* Latar gelap + progressive blur di belakang teks */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 block"
+              >
+                <span className="absolute inset-0 block bg-ink/25" />
+                <span className="absolute inset-x-0 bottom-0 block h-[85%] bg-gradient-to-t from-ink via-ink/85 to-transparent" />
+                <span className="absolute inset-0 block backdrop-blur-[2px] [mask-image:linear-gradient(to_top,black_10%,transparent_90%)]" />
+                <span className="absolute inset-0 block backdrop-blur-[6px] [mask-image:linear-gradient(to_top,black_0%,transparent_55%)]" />
+              </span>
+
+              <span className="relative z-10 flex flex-col">
                 <motion.span
                   layoutId={`legal-label-${item.id}-${id}`}
-                  className="block font-mono text-eyebrow font-medium uppercase text-ink/55"
+                  className="block font-mono text-eyebrow font-medium uppercase text-mint"
                 >
                   {item.label}
                 </motion.span>
                 <motion.span
                   layoutId={`legal-title-${item.id}-${id}`}
-                  className="mt-1 block text-base leading-snug tracking-tight break-words md:text-lg"
+                  className="mt-2.5 block text-xl leading-snug tracking-tight break-words md:text-2xl"
                 >
                   {item.cardText}
                 </motion.span>
+                <span className="mt-5 block">
+                  <motion.span
+                    layoutId={`legal-cta-${item.id}-${id}`}
+                    className="inline-flex w-fit items-center gap-1.5 rounded-full bg-mint px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink"
+                  >
+                    Lihat Detail
+                    <ArrowRight aria-hidden="true" className="size-3.5" />
+                  </motion.span>
+                </span>
               </span>
-              <motion.span
-                layoutId={`legal-cta-${item.id}-${id}`}
-                className="hidden shrink-0 items-center gap-1.5 rounded-full bg-mint px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink sm:inline-flex"
-              >
-                Lihat Detail
-                <ArrowRight aria-hidden="true" className="size-3.5" />
-              </motion.span>
-              <ArrowRight
-                aria-hidden="true"
-                className="size-4 shrink-0 text-ink/40 sm:hidden"
-              />
             </button>
           </motion.li>
         ))}
