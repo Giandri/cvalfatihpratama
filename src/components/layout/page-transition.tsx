@@ -46,10 +46,10 @@ export function usePageTransition() {
 
 // Smooth ease-in-out (cubic-bezier easeInOutQuart)
 const EASE = [0.76, 0, 0.24, 1] as const;
-const COVER_SECONDS = 0.55;
-const REVEAL_SECONDS = 0.65;
-const MIN_HOLD_MS = 380; // logo tetap terlihat di tengah sebelum tirai membuka
-const SAFETY_REVEAL_MS = 3200;
+const COVER_SECONDS = 0.8;
+const REVEAL_SECONDS = 0.9;
+const MIN_HOLD_MS = 420; // logo tetap terlihat di tengah sebelum tirai membuka
+const SAFETY_REVEAL_MS = 4200;
 
 const LIQUID_FILTER = "url(#liquid-curtain)";
 
@@ -196,22 +196,22 @@ export function PageTransition({ children }: { children: ReactNode }) {
               >
                 <feTurbulence
                   type="fractalNoise"
-                  baseFrequency="0.008 0.016"
-                  numOctaves="2"
+                  baseFrequency="0.005 0.009"
+                  numOctaves="1"
                   seed="7"
                   result="noise"
                 >
                   <animate
                     attributeName="baseFrequency"
-                    dur="3s"
-                    values="0.008 0.016;0.013 0.026;0.008 0.016"
+                    dur="5s"
+                    values="0.005 0.009;0.007 0.012;0.005 0.009"
                     repeatCount="indefinite"
                   />
                 </feTurbulence>
                 <feDisplacementMap
                   in="SourceGraphic"
                   in2="noise"
-                  scale="56"
+                  scale="34"
                   xChannelSelector="R"
                   yChannelSelector="G"
                 />
@@ -243,9 +243,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
                 ? {
                     opacity: 1,
                     scale: 1,
-                    transition: { delay: 0.24, duration: 0.36, ease: EASE },
+                    transition: { delay: 0.42, duration: 0.45, ease: EASE },
                   }
-                : { opacity: 0, scale: 1.12, transition: { duration: 0.2, ease: "easeIn" } }
+                : { opacity: 0, scale: 1.1, transition: { duration: 0.28, ease: "easeIn" } }
             }
           >
             <Image

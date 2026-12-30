@@ -86,3 +86,4 @@ Pola gerak yang diambil: smooth scroll Lenis, elemen/teks reveal saat scroll, an
 | 30-12-2026 | `agentation` (devDependency) dipasang; `<Agentation endpoint="http://localhost:4747" appName="CV Al-Fatih Pratama" />` dirender hanya di development | Permintaan pemilik; toolbar feedback visual ke MCP agentation lokal |
 | 30-12-2026 | Bagian Visi & Misi beranda direstrukturisasi: paragraf gabungan diganti blok `VISI` (kutipan) + daftar `Misi` 01–05 dua kolom dari `company.vision`/`company.missions` | Feedback pemilik: UX writing paragraf terlalu padat & susah dibaca |
 | 30-12-2026 | Footer bottom bar hanya `© 2026 CV Al-Fatih Pratama` di kiri; header memakai logo transparan + teks brand | Feedback pemilik via Agentation |
+| 30-12-2026 | Transisi diperlambat: cover 0.8s, hold 420ms, reveal 0.9s; liquid ditenangkan: `numOctaves 1`, `baseFrequency 0.005 0.009` (anim 5s), `scale 34` | Feedback pemilik: "lebih pelan, liquid jangan terlalu rame" |
