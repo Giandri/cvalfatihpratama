@@ -21,17 +21,19 @@ export default function KlienPage() {
         <p>{homeCopy.visionMission.stats.clientsLabel}</p>
       </PageIntro>
 
-      <Section theme="ink">
-        <Reveal>
-          <p className="font-mono text-eyebrow uppercase text-white/60">Dipercaya oleh</p>
-          <h2 className="mt-4 max-w-2xl text-h2 text-white">
-            10 perusahaan terbesar dalam daftar klien kami
-          </h2>
-        </Reveal>
-        <div className="mt-10">
+      <section className="overflow-hidden rounded-[var(--radius-card)] bg-white text-ink">
+        <div className="mx-auto w-full max-w-[1320px] px-5 pt-16 sm:px-8 md:px-12 md:pt-20 lg:pt-24">
+          <Reveal>
+            <p className="font-mono text-eyebrow uppercase text-ink/55">Dipercaya oleh</p>
+            <h2 className="mt-4 max-w-2xl text-h2">
+              10 perusahaan terbesar dalam daftar klien kami
+            </h2>
+          </Reveal>
+        </div>
+        <div className="mt-8">
           <ClientsMarquee />
         </div>
-      </Section>
+      </section>
 
       <Section theme="white">
         <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">

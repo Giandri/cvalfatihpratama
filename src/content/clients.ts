@@ -1,67 +1,21 @@
 export type FeaturedClient = {
   name: string;
-  /** URL root-relative logo (kosong = tampil sebagai wordmark teks). */
-  logo?: string;
-  /** Kelas blend/filter agar logo menyatu dengan latar navy (tanpa kartu). */
-  logoClassName?: string;
+  /** URL root-relative logo. */
+  logo: string;
 };
-
-const ON_DARK = "mix-blend-screen brightness-125";
-const INVERT_ON_DARK =
-  "[filter:invert(1)_hue-rotate(180deg)_brightness(1.1)] mix-blend-screen";
 
 /** 10 klien dengan logo resmi yang ditemukan (lihat docs/design-notes.md). */
 export const featuredClients: FeaturedClient[] = [
-  {
-    name: "PT Timah (Persero) Tbk (Mitra Reklamasi)",
-    logo: "/assets/clients/timah.png",
-    logoClassName: "mix-blend-screen brightness-150 saturate-150",
-  },
-  {
-    name: "PT Timah Investasi Mineral",
-    logo: "/assets/clients/timah-investasi-mineral.png",
-    logoClassName: "mix-blend-screen brightness-150 saturate-150",
-  },
-  {
-    name: "PT PP Presisi",
-    logo: "/assets/clients/pp-presisi.png",
-    logoClassName: "mix-blend-screen brightness-150",
-  },
-  {
-    name: "PT Alter Abadi",
-    logo: "/assets/clients/alter-abadi.png",
-    logoClassName: INVERT_ON_DARK,
-  },
-  {
-    name: "PT Aneka Kaoline Utama",
-    logo: "/assets/clients/aneka-kaoline.png",
-    logoClassName: ON_DARK,
-  },
-  {
-    name: "PT Kaolindo Sakti Perkasa",
-    logo: "/assets/clients/kaolindo-sakti-perkasa.png",
-    logoClassName: INVERT_ON_DARK,
-  },
-  {
-    name: "PT Kaolin Belitung Utama",
-    logo: "/assets/clients/kaolin-belitung-utama.png",
-    logoClassName: INVERT_ON_DARK,
-  },
-  {
-    name: "PT Nippindo Kaolin Abadi",
-    logo: "/assets/clients/nippindo-kaolin-abadi.png",
-    logoClassName: INVERT_ON_DARK,
-  },
-  {
-    name: "PT Trimitra Bangka Utama",
-    logo: "/assets/clients/trimitra-bangka-utama.png",
-    logoClassName: "mix-blend-screen brightness-125 saturate-125",
-  },
-  {
-    name: "PT Putera Sarana Shakti",
-    logo: "/assets/clients/putera-sarana-shakti.png",
-    logoClassName: INVERT_ON_DARK,
-  },
+  { name: "PT Timah (Persero) Tbk (Mitra Reklamasi)", logo: "/assets/clients/timah.png" },
+  { name: "PT Timah Investasi Mineral", logo: "/assets/clients/timah-investasi-mineral.png" },
+  { name: "PT PP Presisi", logo: "/assets/clients/pp-presisi.png" },
+  { name: "PT Alter Abadi", logo: "/assets/clients/alter-abadi.png" },
+  { name: "PT Aneka Kaoline Utama", logo: "/assets/clients/aneka-kaoline.png" },
+  { name: "PT Kaolindo Sakti Perkasa", logo: "/assets/clients/kaolindo-sakti-perkasa.png" },
+  { name: "PT Kaolin Belitung Utama", logo: "/assets/clients/kaolin-belitung-utama.png" },
+  { name: "PT Nippindo Kaolin Abadi", logo: "/assets/clients/nippindo-kaolin-abadi.png" },
+  { name: "PT Trimitra Bangka Utama", logo: "/assets/clients/trimitra-bangka-utama.png" },
+  { name: "PT Putera Sarana Shakti", logo: "/assets/clients/putera-sarana-shakti.png" },
 ];
 
 export const clients: string[] = [
