@@ -53,7 +53,7 @@ export const homeCopy = {
     body: "Kami menyediakan dua kelompok layanan utama: penyusunan dokumen pertambangan serta kegiatan keteknikan di lapangan. Didukung tenaga ahli yang kompeten dan bersertifikasi, kami membantu pelaku usaha pertambangan memenuhi kewajiban dokumentasi dan keteknikan sesuai kaidah pertambangan yang baik dan benar.",
     cta: "KONSULTASIKAN KEBUTUHAN ANDA",
     links: [
-      { label: "Tenaga Ahli", href: "/tenaga-ahli" },
+      { label: "Tenaga Ahli", href: "/tentang#tim-ahli" },
       { label: "Klien Kami", href: "/klien" },
     ],
   },
@@ -85,13 +85,13 @@ export const homeCopy = {
         title: "PERUSAHAAN",
         links: [
           { label: "Tentang Kami", href: "/tentang" },
-          { label: "Visi & Misi", href: "/visi-misi" },
+          { label: "Project", href: "/project" },
+          { label: "Galeri", href: "/galeri" },
         ],
       },
       {
         title: "INFORMASI",
         links: [
-          { label: "Tenaga Ahli", href: "/tenaga-ahli" },
           { label: "Legalitas", href: "/legalitas" },
           { label: "Klien Kami", href: "/klien" },
           { label: "Kontak", href: "/kontak" },

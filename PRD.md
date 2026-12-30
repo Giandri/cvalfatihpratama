@@ -61,8 +61,11 @@ Pesan kunci: **"Bring Smart Solutions"** — *"Solusi Cerdas untuk Masa Depan Pe
 | Rute | Isi | Status desain |
 |---|---|---|
 | `/` | Beranda satu halaman gulir: Hero → Tentang Kami → Visi & Misi (+ statistik) → Bidang Keahlian → Layanan Kami → Tenaga Ahli → Legalitas Usaha → Footer | Ada (desktop) |
-| `/tentang` | Tentang Kami (3 paragraf PDF A.2) + tautan ke Visi & Misi dan Legalitas | Belum didesain — pakai pola desain awal |
-| `/visi-misi` | Visi & 5 Misi lengkap (A.3) + statistik 2018 & 64+ | Belum didesain |
+| `/tentang` | Tentang Kami (3 paragraf A.2) + Visi & Misi (`#visi-misi`, A.3) + Tim Ahli 5 profil (`#tim-ahli`, A.6) + tautan ke Layanan & Legalitas | Belum didesain — pakai pola desain awal |
+| `/visi-misi` | Redirect permanen → `/tentang#visi-misi` | Digabung ke `/tentang` |
+| `/project` | Project & lingkup pekerjaan (6 kartu dari A.5) | Baru |
+| `/galeri` | Galeri 20 foto dokumentasi (diekstrak dari PDF hal. fisik 10–13) | Baru |
+| `/tenaga-ahli` | Redirect permanen → `/tentang#tim-ahli` | Digabung ke `/tentang` |
 | `/layanan` | Bidang Keahlian lengkap: Dokumen Pertambangan (11) + Kegiatan Keteknikan (9) (A.5) | Belum didesain |
 | `/tenaga-ahli` | 5 profil tenaga ahli (A.6); label nav "Tim Ahli" | Belum didesain |
 | `/klien` | 64 nama klien (A.7) | Belum didesain |

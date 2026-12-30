@@ -4,10 +4,10 @@ import { absoluteUrl } from "@/lib/site";
 const routes = [
   "/",
   "/tentang",
-  "/visi-misi",
   "/layanan",
-  "/tenaga-ahli",
   "/klien",
+  "/project",
+  "/galeri",
   "/legalitas",
   "/kontak",
 ];

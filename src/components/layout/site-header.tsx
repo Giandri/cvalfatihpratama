@@ -106,7 +106,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-5 lg:flex xl:gap-8">
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-4 lg:flex xl:gap-6">
             {navItems.map((item) => {
               const active = isActive(item.href);
               return (

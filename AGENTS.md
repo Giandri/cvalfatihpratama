@@ -90,7 +90,7 @@ Aturan proyek di bagian ini wajib diikuti agen dan **tidak boleh dihapus tanpa i
 - Alamat & kontak hanya dari PRD §6 (alamat cover, bukan alamat NIB).
 - Teks UI berbahasa Indonesia; "Bring Smart Solutions" dan istilah/sertifikasi teknis tetap apa adanya.
 - Semua gambar bermakna wajib `alt` deskriptif bahasa Indonesia; dekoratif `alt=""`.
-- Rute v1: `/`, `/tentang`, `/visi-misi`, `/layanan`, `/tenaga-ahli`, `/klien`, `/legalitas`, `/kontak`, `not-found`. `/dokumentasi` ditunda (PRD §10 #5).
+- Rute v1: `/`, `/tentang` (termasuk Visi & Misi `#visi-misi` dan Tim Ahli `#tim-ahli`), `/layanan`, `/klien`, `/project`, `/galeri`, `/legalitas`, `/kontak`, `not-found`; `/visi-misi` → redirect `/tentang#visi-misi`, `/tenaga-ahli` → redirect `/tentang#tim-ahli`. `/dokumentasi` digantikan `/galeri`.
 
 ## 5. Batasan desain & gerak
 

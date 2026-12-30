@@ -18,7 +18,7 @@ export function ExpertsSection() {
           />
         </Reveal>
         <Reveal delay={0.1} className="shrink-0">
-          <ArrowLink href="/tenaga-ahli" variant="on-light">
+          <ArrowLink href="/tentang#tim-ahli" variant="on-light">
             {homeCopy.experts.cta}
           </ArrowLink>
         </Reveal>
