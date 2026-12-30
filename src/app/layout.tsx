@@ -23,12 +23,12 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const description = "CV Al-Fatih Pratama — perusahaan jasa pertambangan di Pangkalpinang: pengeboran eksplorasi dan geoteknik serta penyusunan dokumen studi pertambangan.";
+const description = "CV Al-Fatih Pratama - perusahaan jasa pertambangan di Pangkalpinang: pengeboran eksplorasi dan geoteknik serta penyusunan dokumen studi pertambangan.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "CV Al-Fatih Pratama - Mitra Jasa Pertambangan",
+    default: "CV Al-Fatih Pratama",
     template: "CV Al-Fatih Pratama - %s",
   },
   description,
