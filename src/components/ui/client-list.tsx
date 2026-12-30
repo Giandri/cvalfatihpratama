@@ -15,17 +15,19 @@ export function ClientList({ clients, initialCount = 10 }: ClientListProps) {
 
   return (
     <>
-      <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-x-5 gap-y-3 sm:gap-x-10 lg:grid-cols-3">
         {visible.map((client, index) => (
           <Reveal
             key={client}
             delay={Math.min((index % initialCount) * 0.03, 0.24)}
-            className="flex gap-4 border-b border-ink/10 pb-3"
+            className="flex gap-2.5 border-b border-ink/10 pb-3 sm:gap-4"
           >
-            <span className="font-mono text-sm tabular-nums text-ink/45">
+            <span className="font-mono text-xs tabular-nums text-ink/45 sm:text-sm">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="text-[15px] leading-relaxed break-words">{client}</span>
+            <span className="text-sm leading-relaxed break-words sm:text-[15px]">
+              {client}
+            </span>
           </Reveal>
         ))}
       </ul>
