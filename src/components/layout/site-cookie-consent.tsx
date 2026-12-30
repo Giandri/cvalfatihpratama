@@ -28,7 +28,7 @@ export function SiteCookieConsent() {
       consent={consent}
       title="Cookie"
       description="Kami menggunakan cookie agar situs berjalan dengan baik dan, dengan persetujuan Anda, untuk memahami penggunaan situs."
-      className="fixed bottom-0 right-0 z-[80] w-full max-w-sm p-3 sm:p-4 md:p-5"
+      className="fixed bottom-0 left-0 z-[80] w-full max-w-sm p-3 sm:p-4 md:p-5"
     />
   );
 }
