@@ -32,6 +32,10 @@ export default function KontakPage() {
       <PageIntro
         eyebrow={contactCopy.intro.eyebrow}
         title={contactCopy.intro.title}
+        backgroundImage={{
+          src: "/assets/photos/hero.jpg",
+          alt: "Instalasi pengolahan di lokasi tambang",
+        }}
       >
         <p>{contactCopy.intro.body}</p>
       </PageIntro>
