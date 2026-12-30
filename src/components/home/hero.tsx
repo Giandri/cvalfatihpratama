@@ -2,13 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { homeCopy } from "@/content/home";
@@ -29,17 +23,13 @@ export function Hero() {
 
   // Hero melebar full saat load, lalu menyusut ke ukuran kartu saat di-scroll.
   const shrink = useTransform(scrollYProgress, [0, 0.3], [0, 1]);
-  const expand = useTransform([full, shrink], ([f, s]) =>
-    Math.max(0, Math.min(1, (f as number) - (s as number))),
-  );
+  const expand = useTransform([full, shrink], ([f, s]) => Math.max(0, Math.min(1, (f as number) - (s as number))));
   const bgLeft = useTransform([expand, bleedLeft], ([e, b]) => -(b as number) * (e as number));
   const bgRight = useTransform([expand, bleedRight], ([e, b]) => -(b as number) * (e as number));
   const bgTop = useTransform([expand, bleedTop], ([e, b]) => -(b as number) * (e as number));
   const bgBottom = useTransform([expand, bleedBottom], ([e, b]) => -(b as number) * (e as number));
   const bgRadius = useTransform(expand, [0, 1], [24, 0]);
 
-
-  // Dotted hanya tampil saat Hero sudah menyusut ke ukuran kartu (sembunyi saat full-bleed).
   const dottedOpacity = useTransform(expand, [0, 1], [1, 0]);
 
   useEffect(() => {
@@ -82,10 +72,7 @@ export function Hero() {
   }, [reduced, full]);
 
   return (
-    <section
-      ref={ref}
-      className="relative isolate flex min-h-[86svh] items-end text-white md:min-h-[92svh]"
-    >
+    <section ref={ref} className="relative isolate flex min-h-[86svh] items-end text-white md:min-h-[92svh]">
       <motion.div
         className="absolute -z-10 overflow-hidden bg-ink"
         style={{
@@ -94,34 +81,19 @@ export function Hero() {
           top: bgTop,
           bottom: bgBottom,
           borderRadius: bgRadius,
-        }}
-      >
-        <motion.div
-          className="absolute inset-0"
-          style={reduced ? undefined : { y: bgY, scale: bgScale }}
-        >
-          <Image
-            src="/assets/photos/hero.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+        }}>
+        <motion.div className="absolute inset-0" style={reduced ? undefined : { y: bgY, scale: bgScale }}>
+          <Image src="/assets/photos/hero.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
         </motion.div>
 
-        {/* Dotted lime: tinggi tetap 52% kartu, tampil hanya saat Hero di ukuran kartu (tidak saat full) */}
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[52%] overflow-hidden"
           style={{
             height: dottedHeight ?? undefined,
             opacity: dottedOpacity,
-            maskImage: "linear-gradient(to right, transparent 0%, transparent 22%, black 58%)",
-            WebkitMaskImage: "linear-gradient(to right, transparent 0%, transparent 22%, black 58%)",
-          }}
-        >
+          }}>
           <DottedGlowBackground
             className="[mask-image:linear-gradient(to_top,black_18%,transparent_100%)] motion-reduce:hidden"
             opacity={0.9}
@@ -149,20 +121,14 @@ export function Hero() {
                   duration: 0.85,
                   ease: [0.22, 1, 0.36, 1],
                   delay: 0.15 + index * 0.09,
-                }}
-              >
+                }}>
                 {line}
               </motion.span>
             </span>
           ))}
         </h1>
 
-        <motion.div
-          className="mt-8"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.45 }}
-        >
+        <motion.div className="mt-8" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.45 }}>
           <ArrowLink href="/layanan" variant="on-dark">
             {homeCopy.hero.cta}
           </ArrowLink>
