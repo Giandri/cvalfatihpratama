@@ -14,9 +14,9 @@ type LegalCardsProps = {
 };
 
 /**
- * Kartu dokumen legalitas ber-PDF dengan efek expand ala Aceternity
- * expandable-card: klik kartu → modal membesar (shared layout animation)
- * berisi PDF reader (iframe).
+ * Kartu dokumen legalitas ber-PDF: klik kartu → modal PDF reader.
+ * Modal memakai animasi fade/scale (bukan shared layoutId) agar
+ * exit animation tidak tersangkut dan tidak memblokir klik di mobile.
  */
 export function LegalCards({ items }: LegalCardsProps) {
   const [active, setActive] = useState<LegalPdfItem | null>(null);
@@ -36,10 +36,8 @@ export function LegalCards({ items }: LegalCardsProps) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [active]);
 
-  const transition = {
-    duration: reduce ? 0 : 0.4,
-    ease: [0.22, 1, 0.36, 1] as const,
-  };
+  const duration = reduce ? 0 : 0.22;
+  const ease = [0.22, 1, 0.36, 1] as const;
 
   return (
     <>
@@ -49,40 +47,45 @@ export function LegalCards({ items }: LegalCardsProps) {
             key="legal-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={{ opacity: 0, pointerEvents: "none" }}
+            transition={{ duration }}
             onClick={close}
             className="fixed inset-0 z-[90] bg-ink/70 backdrop-blur-sm"
           />
         ) : null}
       </AnimatePresence>
 
-      <AnimatePresence>
-        {active ? (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:overflow-y-auto sm:p-6">
+      {/* Kontainer fixed selalu pointer-events-none; hanya dialog yang menangkap klik */}
+      <div className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center p-2 sm:overflow-y-auto sm:p-6">
+        <AnimatePresence>
+          {active ? (
             <motion.div
+              key={active.id}
               ref={ref}
               role="dialog"
               aria-modal="true"
               aria-labelledby={`legal-modal-title-${id}`}
-              layoutId={`legal-card-${active.id}-${id}`}
-              transition={transition}
-              className="relative my-auto flex h-[calc(100dvh-1rem)] w-full max-w-[960px] flex-col overflow-hidden rounded-2xl bg-white text-ink shadow-2xl sm:h-auto sm:rounded-3xl"
+              initial={reduce ? false : { opacity: 0, scale: 0.96, y: 14 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={
+                reduce
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.96, y: 14, pointerEvents: "none" }
+              }
+              transition={{ duration, ease }}
+              className="pointer-events-auto relative my-auto flex h-[calc(100dvh-1rem)] w-full max-w-[960px] flex-col overflow-hidden rounded-2xl bg-white text-ink shadow-2xl sm:h-auto sm:rounded-3xl"
             >
               <div className="flex shrink-0 items-center justify-between gap-2 border-b border-ink/10 px-3 py-2 sm:items-start sm:gap-4 sm:p-5">
                 <div className="min-w-0 flex-1">
-                  <motion.p
-                    layoutId={`legal-label-${active.id}-${id}`}
-                    className="font-mono text-eyebrow font-medium uppercase text-ink/55"
-                  >
+                  <p className="font-mono text-eyebrow font-medium uppercase text-ink/55">
                     {active.label}
-                  </motion.p>
-                  <motion.h2
+                  </p>
+                  <h2
                     id={`legal-modal-title-${id}`}
-                    layoutId={`legal-title-${active.id}-${id}`}
                     className="mt-0.5 truncate text-base leading-snug tracking-tight sm:mt-1 sm:text-xl sm:break-words sm:whitespace-normal"
                   >
                     {active.cardText}
-                  </motion.h2>
+                  </h2>
                 </div>
                 <div className="flex shrink-0 items-center gap-1.5">
                   <a
@@ -123,27 +126,24 @@ export function LegalCards({ items }: LegalCardsProps) {
                   <FileText aria-hidden="true" className="size-4" />
                   Buka di tab baru
                 </a>
-                <motion.button
-                  layoutId={`legal-cta-${active.id}-${id}`}
+                <button
                   type="button"
                   onClick={close}
                   className="inline-flex h-11 items-center rounded-full bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink transition-colors hover:bg-mint/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
                 >
                   Tutup
-                </motion.button>
+                </button>
               </div>
             </motion.div>
-          </div>
-        ) : null}
-      </AnimatePresence>
+          ) : null}
+        </AnimatePresence>
+      </div>
 
       <ul className="grid gap-4 sm:grid-cols-2">
         {items.map((item) => (
-          <motion.li
+          <li
             key={item.id}
             id={item.id}
-            layoutId={`legal-card-${item.id}-${id}`}
-            transition={transition}
             className="scroll-mt-28 rounded-2xl bg-ink text-white"
           >
             <button
@@ -179,30 +179,21 @@ export function LegalCards({ items }: LegalCardsProps) {
               </span>
 
               <span className="relative z-10 flex flex-col">
-                <motion.span
-                  layoutId={`legal-label-${item.id}-${id}`}
-                  className="block font-mono text-eyebrow font-medium uppercase text-mint"
-                >
+                <span className="block font-mono text-eyebrow font-medium uppercase text-mint">
                   {item.label}
-                </motion.span>
-                <motion.span
-                  layoutId={`legal-title-${item.id}-${id}`}
-                  className="mt-2.5 block text-xl leading-snug tracking-tight break-words md:text-2xl"
-                >
+                </span>
+                <span className="mt-2.5 block text-xl leading-snug tracking-tight break-words md:text-2xl">
                   {item.cardText}
-                </motion.span>
+                </span>
                 <span className="mt-5 block">
-                  <motion.span
-                    layoutId={`legal-cta-${item.id}-${id}`}
-                    className="inline-flex h-11 w-fit items-center gap-2 rounded-full bg-mint px-5 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink sm:h-auto sm:gap-1.5 sm:px-4 sm:py-2 sm:text-[11px]"
-                  >
+                  <span className="inline-flex h-11 w-fit items-center gap-2 rounded-full bg-mint px-5 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink sm:h-auto sm:gap-1.5 sm:px-4 sm:py-2 sm:text-[11px]">
                     Buka PDF
                     <ArrowRight aria-hidden="true" className="size-3.5" />
-                  </motion.span>
+                  </span>
                 </span>
               </span>
             </button>
-          </motion.li>
+          </li>
         ))}
       </ul>
     </>
