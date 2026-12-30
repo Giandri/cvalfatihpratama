@@ -188,6 +188,19 @@
   }
 }
 
+.animate-marquee {
+  animation: marquee-x 42s linear infinite;
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .faq-progress {
   animation-name: faq-progress;
   animation-timing-function: linear;

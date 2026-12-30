@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/motion/reveal";
 import { ArrowLink } from "@/components/ui/arrow-link";
+import { ClientsMarquee } from "@/components/ui/clients-marquee";
 import { PageContainer } from "@/components/ui/page-container";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
@@ -19,6 +20,18 @@ export default function KlienPage() {
       <PageIntro eyebrow="KLIEN" title="Klien Kami">
         <p>{homeCopy.visionMission.stats.clientsLabel}</p>
       </PageIntro>
+
+      <Section theme="ink">
+        <Reveal>
+          <p className="font-mono text-eyebrow uppercase text-white/60">Dipercaya oleh</p>
+          <h2 className="mt-4 max-w-2xl text-h2 text-white">
+            10 perusahaan terbesar dalam daftar klien kami
+          </h2>
+        </Reveal>
+        <div className="mt-10">
+          <ClientsMarquee />
+        </div>
+      </Section>
 
       <Section theme="white">
         <ul className="grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
