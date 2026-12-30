@@ -13,18 +13,31 @@ function LogoRow({ ariaHidden = false }: { ariaHidden?: boolean }) {
           className="flex h-20 items-center gap-3 rounded-2xl bg-stone px-5 text-ink"
         >
           {client.logo ? (
-            <Image
-              src={client.logo}
-              alt=""
-              width={64}
-              height={64}
-              unoptimized
-              className="size-11 shrink-0"
-            />
+            client.logoOnly ? (
+              <Image
+                src={client.logo}
+                alt={ariaHidden ? "" : client.name}
+                width={358}
+                height={96}
+                unoptimized
+                className="h-10 w-auto max-w-[190px] object-contain"
+              />
+            ) : (
+              <Image
+                src={client.logo}
+                alt=""
+                width={64}
+                height={64}
+                unoptimized
+                className="size-11 shrink-0"
+              />
+            )
           ) : null}
-          <span className="font-mono text-sm font-medium whitespace-nowrap uppercase tracking-[0.06em]">
-            {client.name}
-          </span>
+          {client.logoOnly ? null : (
+            <span className="font-mono text-sm font-medium whitespace-nowrap uppercase tracking-[0.06em]">
+              {client.name}
+            </span>
+          )}
         </li>
       ))}
     </ul>

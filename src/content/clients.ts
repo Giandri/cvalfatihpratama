@@ -1,14 +1,16 @@
 export type FeaturedClient = {
   name: string;
-  /** URL root-relative logo ("" = tampil sebagai wordmark teks). */
+  /** URL root-relative logo ("github" = tampil sebagai wordmark teks). */
   logo?: string;
+  /** Logo sudah memuat wordmark; nama tidak ditampilkan lagi di tile. */
+  logoOnly?: boolean;
 };
 
 /** 10 klien utama untuk marquee di halaman Klien (pilihan dapat disesuaikan pemilik). */
 export const featuredClients: FeaturedClient[] = [
-  { name: "PT Timah (Persero) Tbk (Mitra Reklamasi)", logo: "/assets/clients/timah.svg" },
+  { name: "PT Timah (Persero) Tbk (Mitra Reklamasi)", logo: "/assets/clients/timah.png", logoOnly: true },
   { name: "PT Timah Investasi Mineral", logo: "/assets/clients/timah-investasi-mineral.svg" },
-  { name: "PT PP Presisi", logo: "/assets/clients/pp-presisi.svg" },
+  { name: "PT PP Presisi", logo: "/assets/clients/pp-presisi.png" },
   { name: "PT Bangka Tin Industry", logo: "/assets/clients/bangka-tin-industry.svg" },
   { name: "PT Bumi Hero Perkasa", logo: "/assets/clients/bumi-hero-perkasa.svg" },
   { name: "PT Kaolin Belitung Utama", logo: "/assets/clients/kaolin-belitung-utama.svg" },
