@@ -20,7 +20,7 @@ export function SectionHeading({
   return (
     <div className={cn(className)}>
       {eyebrow ? (
-        <p className={cn("text-eyebrow uppercase opacity-80", eyebrowClassName)}>{eyebrow}</p>
+        <p className={cn("font-mono text-eyebrow uppercase opacity-80", eyebrowClassName)}>{eyebrow}</p>
       ) : null}
       <Heading className={cn("mt-4 text-h2 text-balance", titleClassName)}>{title}</Heading>
     </div>

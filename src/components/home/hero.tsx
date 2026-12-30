@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowLink } from "@/components/ui/arrow-link";
+import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { homeCopy } from "@/content/home";
 
 export function Hero() {
@@ -42,7 +43,25 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
       </motion.div>
 
-      <div className="relative w-full px-5 pb-12 pt-32 sm:px-8 md:px-12 md:pb-16">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[52%] overflow-hidden"
+      >
+        <DottedGlowBackground
+          className="[mask-image:linear-gradient(to_top,black_18%,transparent_100%)] motion-reduce:hidden"
+          opacity={0.9}
+          gap={16}
+          radius={1.5}
+          color="rgba(8,222,170,0.55)"
+          glowColor="rgba(8,222,170,0.95)"
+          backgroundOpacity={0}
+          speedMin={0.3}
+          speedMax={1.5}
+          speedScale={1}
+        />
+      </div>
+
+      <div className="relative z-10 w-full px-5 pb-12 pt-32 sm:px-8 md:px-12 md:pb-16">
         <h1 className="max-w-4xl text-hero" data-reveal>
           {homeCopy.hero.titleLines.map((line, index) => (
             <span key={line} className="block overflow-hidden pb-1">

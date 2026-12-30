@@ -35,7 +35,7 @@ export function ArrowLink({
     <>
       <span
         className={cn(
-          "inline-flex h-11 items-center rounded-[var(--radius-control)] px-5 text-[13px] font-medium uppercase tracking-[0.08em] transition-colors",
+          "inline-flex h-11 items-center rounded-[var(--radius-control)] px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] transition-colors",
           styles.label,
         )}
       >

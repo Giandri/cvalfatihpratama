@@ -69,7 +69,9 @@ Aturan proyek di bagian ini wajib diikuti agen dan **tidak boleh dihapus tanpa i
 - TypeScript strict: tanpa `any`, tanpa `@ts-ignore`; tipe konten di `src/content/` sesuai PRD §12. Path alias `@/*` → `src/*`.
 - Path aset di `src/content/*.ts` = URL root-relative `/assets/...` (bukan `public/assets/...`).
 - Dependensi UI/animasi proyek (dipilih pemilik): `framer-motion`, `lenis`, shadcn/ui (radix-ui, lucide-react, class-variance-authority, embla-carousel-react, tw-animate-css, paket `cn`, paket `shadcn`), terpasang lewat `components.json` (`style: radix-nova`). Jangan menambah library lain tanpa izin pemilik (tanpa GSAP, AOS, framer lama, UI kit lain, CMS client, form library).
-- Komponen shadcn hasil CLI di `src/components/ui/` (`button.tsx`, `card.tsx`, `sheet.tsx`, `carousel.tsx`) adalah milik proyek; boleh di-style ulang lewat `className`, jangan dihapus. Import `cn` dari `@/lib/utils`.
+- Komponen shadcn hasil CLI di `src/components/ui/` (`button.tsx`, `card.tsx`, `sheet.tsx`, `carousel.tsx`, `dotted-glow-background.tsx`) adalah milik proyek; boleh di-style ulang lewat `className`, jangan dihapus. Import `cn` dari `@/lib/utils`.
+- Hero memakai `DottedGlowBackground` (registry `@aceternity`, file `src/components/ui/dotted-glow-background.tsx`) hanya di bagian bawah kartu hero (±52% tinggi, mask fade ke atas, `motion-reduce:hidden`). Jangan tampilkan penuh di seluruh hero.
+- Scroll: `lenis/dist/lenis.css` wajib diimpor di layout; `MotionProvider` menyimpan instance Lenis di `src/lib/lenis.ts`; `PageTransition` memanggil `syncScroll` (reset ke atas untuk navigasi push tanpa hash + `lenis.resize()`) setiap pathname berubah. Jangan hapus — tanpa ini scroll macet setelah pindah halaman.
 - Ikon = `lucide-react` (atau inline SVG bila perlu). Gambar = `next/image` dengan `width/height` atau `fill` + `sizes`; file di `public/assets/` (SVG placeholder pakai `unoptimized`). Font = `next/font/google`; tidak ada `<link>` eksternal.
 - Tailwind v4: token di blok `@theme` `src/app/globals.css` (+ variabel shadcn di `:root`). Dilarang hex/ukuran ad-hoc di JSX bila token tersedia; dilarang membuat `tailwind.config.js` gaya v3.
 - Tanpa backend, API route, database, form handler, auth, CMS. Kontak hanya tautan `tel:`, `https://wa.me/...`, `mailto:`, LinkedIn.
@@ -96,7 +98,7 @@ Aturan proyek di bagian ini wajib diikuti agen dan **tidak boleh dihapus tanpa i
 - Patuhi kontras: putih di atas `mint` dilarang (hanya teks `ink` di atas mint); `mint` bukan warna teks di atas putih/paper; `muted` ≥ 4.5:1; teks di atas foto wajib overlay gelap.
 - Peta tema beranda: Hero = foto dalam bingkai paper; Tentang = white; Visi & Misi = mint; Bidang Keahlian = ink; Layanan Kami = white; Tenaga Ahli = white; Legalitas = white; Footer = paper.
 - Header pill `ink` melayang; tombol aksi = label kotak sudut bulat + kotak panah terpisah (`ArrowLink`: `on-light` mint+ink, `on-dark` putih+mint); kartu `stone` untuk Bidang Keahlian & Legalitas; radius kartu 24px.
-- Font default `Inter` via `next/font/google` sampai pemilik menyebut font Figma.
+- Font utama `Outfit` + font sekunder `IBM Plex Mono` via `next/font/google` (variabel `--font-outfit`, `--font-plex-mono`). Label kecil/eyebrow/tombol/nav/meta memakai `font-mono`; heading/body memakai `font-sans` (Outfit).
 - `prefers-reduced-motion: reduce` = semua animasi mati: `MotionProvider` tidak membuat Lenis, `MotionConfig reducedMotion="user"` aktif, `StatCounter` langsung final. Wajib diuji.
 - Konten harus terbaca tanpa JS: jangan set `opacity: 0` di CSS awal; sembunyikan hanya lewat `initial` framer-motion; `<noscript>` di layout memaksa `[data-reveal]` dan turunannya `opacity:1; transform:none`.
 - Tanpa scroll-jacking: jangan `preventDefault` wheel/touch, jangan kunci scroll, pin maksimum 1 layar, scroll selalu bisa mencapai footer.

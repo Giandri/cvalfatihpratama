@@ -49,7 +49,7 @@ export function SiteHeader() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "text-[11px] font-medium uppercase tracking-[0.12em] transition-colors hover:text-white xl:text-xs",
+                  "font-mono text-[11px] font-medium uppercase tracking-[0.1em] transition-colors hover:text-white xl:text-xs",
                   active ? "text-mint" : "text-white/80",
                 )}
               >
@@ -82,7 +82,7 @@ export function SiteHeader() {
               className="w-full max-w-sm border-none bg-ink p-6 text-white data-[side=right]:sm:max-w-sm"
             >
               <SheetHeader className="p-0">
-                <SheetTitle className="text-eyebrow font-normal uppercase tracking-[0.14em] text-white/60">
+                <SheetTitle className="font-mono text-eyebrow font-normal uppercase tracking-[0.1em] text-white/60">
                   Menu
                 </SheetTitle>
               </SheetHeader>
@@ -101,7 +101,7 @@ export function SiteHeader() {
                 <SheetClose asChild>
                   <Link
                     href={navCta.href}
-                    className="mt-8 inline-flex h-12 items-center justify-center rounded-[var(--radius-control)] bg-mint px-5 text-[13px] font-medium uppercase tracking-[0.08em] text-ink"
+                    className="mt-8 inline-flex h-12 items-center justify-center rounded-[var(--radius-control)] bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink"
                   >
                     {navCta.label}
                   </Link>

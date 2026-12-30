@@ -14,11 +14,11 @@ type LegalCardProps = {
 export function LegalCard({ item, withDetailLink = true, className, id }: LegalCardProps) {
   const body = (
     <>
-      <p className="text-eyebrow font-medium uppercase text-ink/70">{item.label}</p>
+      <p className="font-mono text-eyebrow font-medium uppercase text-ink/70">{item.label}</p>
       <p className="mt-4 text-xl leading-snug tracking-tight md:text-2xl">{item.cardText}</p>
       {withDetailLink ? (
         <div className="mt-auto flex items-center justify-between border-t border-black/15 pt-4">
-          <span className="text-eyebrow font-medium uppercase">
+          <span className="font-mono text-eyebrow font-medium uppercase">
             {homeCopy.legality.cta}
           </span>
           <span

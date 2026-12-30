@@ -79,6 +79,9 @@
 - [x] T29 — SEO: metadata, sitemap 8 rute, robots, JSON-LD
 - [ ] T30 — Verifikasi akhir & pemutakhiran dokumen
 - [x] T31 — Transisi antar halaman: `PageTransition` + `TransitionLink` (tirai dua panel, ease-in-out)
+- [x] T32 — Perbaikan scroll macet setelah navigasi (lenis CSS + `syncScroll` + `lenis.resize()`)
+- [x] T33 — Hero: `DottedGlowBackground` (@aceternity) hanya di bagian bawah kartu hero
+- [x] T34 — Font: `Outfit` (primer) + `IBM Plex Mono` (sekunder)
 
 ---
 
@@ -438,6 +441,11 @@ Semua halaman detail: Server Component, `PageIntro` di atas, section memakai `Se
 - Browser (agent-browser, 1440×900 & 390×844): tanpa overflow horizontal di 8 rute; 1 `<h1>` per halaman; drawer Layanan membuka 11/9 item; carousel legalitas bergeser & tombol nonaktif benar; menu mobile buka/tutup (`Esc`) berfungsi; reduced motion: Lenis nonaktif, konten terlihat, counter final.
 **Sisa:** T26 (uji no-JS & navigasi bolak-balik 5×), T27 (uji 360/768/1024), T28 (audit aksesibilitas penuh), T30 (review & commit akhir).
 **Placeholder yang menunggu pemilik:** logo, foto hero, foto tentang, foto layanan ×2, 5 foto tenaga ahli, PDF publik tanpa lampiran.
+
+### T32–T34 — Perbaikan scroll, dotted glow hero, font (30 Des 2026)
+- **T32 Scroll macet setelah navigasi:** Penyebab — `html` ber-`height:100%` + CSS Lenis tidak diimpor sehingga `ResizeObserver` Lenis tidak melihat perubahan tinggi konten; setelah pindah dari `/tentang` ke `/` posisi tidak di-reset (y≈400) dan wheel macet di ±594 (limit basi). Perbaikan: `import "lenis/dist/lenis.css"` di layout, singleton `src/lib/lenis.ts`, `PageTransition.syncScroll()` (reset ke atas untuk push tanpa hash + `lenis.resize()` di rAF; back/forward hanya resize). Bukti (Edge headless CDP): `/tentang` (y=382) → klik logo → `/` y=0, html height auto 6162px, wheel mencapai 5261/5262 (akhir halaman).
+- **T33 Hero dotted glow:** `npx shadcn@latest add @aceternity/dotted-glow-background-demo-2` → `src/components/ui/dotted-glow-background.tsx`; demo dihapus. Hero membungkus komponen di `absolute inset-x-0 bottom-0 z-0 h-[52%]` dengan mask linear fade ke atas, warna dot/glow mint, `motion-reduce:hidden`. Bukti: `section canvas` ada, ukuran 1393×430 (52% tinggi hero 900px), terlihat hanya di bagian bawah pada screenshot.
+- **T34 Font:** `Outfit` (`--font-outfit`, `--font-sans`/`--font-heading`) + `IBM Plex Mono` 400/500 (`--font-plex-mono`, `--font-mono`) via `next/font/google`; label kecil (eyebrow, tombol, nav, footer meta, nomor urut, label legalitas) diberi `font-mono`. Inter dihapus. Bukti: CSS build memuat `--font-outfit`/`--font-plex-mono`; `document.fonts.check` keduanya `true`; computed body/hero = `Outfit`, eyebrow = `IBM Plex Mono`.
 
 ### T31 — Transisi antar halaman (selesai 30 Des 2026, revisi liquid + logo)
 - `src/components/layout/page-transition.tsx`: provider + overlay tirai 2 panel **sama-sama `ink`** (`data-panel="left"` / `"right"`, lebar 64%, `-left/-right-8%`, `-top/-bottom-8%` agar tepi tidak bocor saat didistorsi), efek **liquid** lewat SVG filter `#liquid-curtain` (`feTurbulence fractalNoise baseFrequency 0.008 0.016` dianimasikan SMIL + `feDisplacementMap scale 56`). Alur: `initial="off"` → `"on"` (0.55s) → logo transparan `/assets/brand/logo-icon.png` tampil di tengah (fade/scale, tahan min. 380ms) → `router.push` → `"off"` (0.65s), easing `[0.76, 0, 0.24, 1]`; menangani back/forward dan safety reveal 3.2s; `pointer-events-none`, `aria-hidden`.

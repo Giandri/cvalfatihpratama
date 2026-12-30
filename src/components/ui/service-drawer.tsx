@@ -87,7 +87,7 @@ export function ServiceDrawer({ groups, links }: ServiceDrawerProps) {
                     <ul className="grid gap-x-8 gap-y-1.5 pb-6 text-sm leading-relaxed text-ink/75 sm:grid-cols-2 md:text-[15px]">
                       {group.items.map((item, index) => (
                         <li key={item} className="flex gap-2.5">
-                          <span className="w-5 shrink-0 text-right tabular-nums text-ink/45">
+                          <span className="w-5 shrink-0 text-right font-mono tabular-nums text-ink/45">
                             {index + 1}.
                           </span>
                           <span>{item}</span>

@@ -157,8 +157,10 @@ Pesan kunci: **"Bring Smart Solutions"** — *"Solusi Cerdas untuk Masa Depan Pe
 - Semua teks normal ≥ 4.5:1; teks besar (≥24px) & komponen UI ≥ 3:1.
 
 ### 7.2 Tipografi
-- Font desain: sans grotesque (gaya descycle). Nama font Figma belum diketahui — **default: `Inter`** via `next/font/google` (weight 400/500; heading weight regular/medium, bukan bold). Ganti bila pemilik menyebut font aslinya.
-- Teramati di desain (frame ±1440px): judul hero ±56–64px; judul section ±40–48px; body 16px (line-height 1.5–1.6); eyebrow ±12px uppercase dengan letter-spacing lebar; tombol ±12–13px uppercase letter-spacing lebar.
+- **Font utama (primary): `Outfit`** (Fontshare/Google Fonts via `next/font/google`, variable `--font-outfit`) — heading, paragraf, body, nama, judul kartu.
+- **Font sekunder (secondary): `IBM Plex Mono`** (weight 400/500, variable `--font-plex-mono`) — eyebrow/label kecil, label tombol (`ArrowLink`), nav desktop, judul kolom & baris bawah footer, label kartu legalitas + `LIHAT DETAIL`, nomor urut daftar (misi/layanan/klien/drawer), label 404.
+- Mapping Tailwind (`@theme inline`): `--font-sans: var(--font-outfit)`, `--font-heading: var(--font-outfit)`, `--font-mono: var(--font-plex-mono)`.
+- Heading weight 400–500 (bukan bold). Ukuran: judul hero ±56–64px; judul section ±40–48px; body 16px; eyebrow ±12px uppercase tracking 0.1em; tombol ±13px uppercase.
 - Skala cair `clamp()` di token tipografi (`@theme`): `--text-hero`, `--text-h2`, `--text-body`, `--text-eyebrow`. Body tidak boleh < 16px pada desktop; minimum 14px hanya untuk eyebrow/meta.
 - `next/font/google` saja (tanpa `<link>` eksternal).
 

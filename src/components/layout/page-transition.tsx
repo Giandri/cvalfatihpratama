@@ -12,8 +12,22 @@ import {
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, type Variants } from "framer-motion";
+import { getLenisInstance } from "@/lib/lenis";
 
 type Phase = "idle" | "covering" | "covered" | "revealing";
+
+function syncScroll(resetToTop: boolean) {
+  const lenis = getLenisInstance();
+
+  if (resetToTop && !window.location.hash) {
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }
+
+  requestAnimationFrame(() => {
+    getLenisInstance()?.resize();
+  });
+}
 
 type PageTransitionContextValue = {
   /** Mulai transisi tirai; false = biarkan navigasi bawaan Link berjalan. */
@@ -105,6 +119,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
 
     if (phaseRef.current === "covered") {
       routeReady.current = true;
+      syncScroll(true);
       scheduleReveal();
       return;
     }
@@ -113,6 +128,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
     if (phaseRef.current === "idle" && typeof window !== "undefined" && !prefersReducedMotion()) {
       pendingHref.current = null;
       routeReady.current = true;
+      syncScroll(false);
       updatePhase("covering");
     }
   }, [pathname, scheduleReveal, updatePhase]);

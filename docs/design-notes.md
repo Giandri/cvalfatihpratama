@@ -29,9 +29,9 @@ Kontras (dihitung):
 - Teks di atas foto: wajib overlay gelap (gradien hitam ≥50% di area teks).
 
 ## Tipografi
-- Desain: sans grotesque (gaya descycle), heading weight 400–500 (bukan bold). Nama font Figma belum diketahui.
-- **Default implementasi: `Inter` (next/font/google, weight 400/500)** — ganti bila pemilik menyebut font aslinya.
-- Perkiraan ukuran di frame ±1440px: hero ±56–64px; judul section ±40–48px; body 16px; eyebrow ±12px uppercase letter-spacing lebar; tombol ±12–13px uppercase.
+- **Primer: `Outfit`** (Fontshare/Google Fonts, `--font-outfit`) — heading, body, nama, kartu. **Sekunder: `IBM Plex Mono`** (400/500, `--font-plex-mono`) — eyebrow, label tombol, nav desktop, meta footer, nomor urut, label kartu legalitas.
+- Desain Figma memakai sans grotesque; nama font Figma belum diketahui. Sebelum 30 Des 2026 sempat memakai Inter; diganti atas permintaan pemilik.
+- Perkiraan ukuran di frame ±1440px: hero ±56–64px; judul section ±40–48px; body 16px; eyebrow ±12px uppercase letter-spacing 0.1em; tombol ±13px uppercase.
 
 ## Peta tema & layout beranda (dari desain)
 1. **Navbar** — pill `ink` fixed atas: logo | `TENTANG` `VISI & MISI` `LAYANAN` `TIM AHLI` `KLIEN` `LEGALITAS` | `HUBUNGI KAMI` (putih) + kotak panah mint.
@@ -80,3 +80,6 @@ Pola gerak yang diambil: smooth scroll Lenis, elemen/teks reveal saat scroll, an
 | 30-12-2026 | Implementasi: beranda 7 section + 7 halaman detail + 404 + sitemap/robots; placeholder SVG di `public/assets/photos/`; foto tenaga ahli = fallback inisial | Eksekusi TASKS fase 0–3; lihat bukti di `TASKS.md` Catatan Pelaksanaan |
 | 30-12-2026 | Transisi antar halaman: tirai 2 panel **sama-sama `ink`** + efek **liquid** (SVG `feTurbulence` + `feDisplacementMap` scale 56, animasi `baseFrequency`) + logo transparan `/assets/brand/logo-icon.png` di tengah (tahan min. 380ms); tutup 0.55s, buka 0.65s, ease-in-out `[0.76,0,0.24,1]`; `PageTransition` + `TransitionLink` | Permintaan pemilik (revisi warna sama, liquid, logo) |
 | 30-12-2026 | Logo transparan dibuat dari `src/app/icon.jpeg` → `public/assets/brand/logo-icon.png` (flood-fill latar putih dari tepi, tepi di-feather, resize 512px) | `icon.jpeg` JPEG berlatar putih; permintaan pemilik logo transparan |
+| 30-12-2026 | Font diganti: **Outfit** (primer) + **IBM Plex Mono** (sekunder) via `next/font/google`; Inter dihapus | Permintaan pemilik ("Outfit fontshare, IBM Plex Mono") |
+| 30-12-2026 | Hero memakai `DottedGlowBackground` (@aceternity, shadcn registry) hanya di 52% bawah kartu hero dengan mask fade ke atas, warna mint, `motion-reduce:hidden` | Permintaan pemilik ("hanya tampil di bagian bawahnya saja") |
+| 30-12-2026 | Perbaikan scroll macet setelah navigasi: `lenis/dist/lenis.css` diimpor, singleton Lenis, `syncScroll` di `PageTransition` (reset top untuk push tanpa hash + `resize()`) | Root cause: html `height:100%` + `ResizeObserver` Lenis tidak update; limit basi setelah pindah halaman |

@@ -23,7 +23,7 @@ export default function VisiMisiPage() {
 
       <Section theme="mint">
         <Reveal>
-          <p className="text-eyebrow uppercase opacity-80">VISI</p>
+          <p className="font-mono text-eyebrow uppercase opacity-80">VISI</p>
           <p className="mt-5 max-w-4xl text-h2 text-balance">{company.vision}</p>
         </Reveal>
 
@@ -34,7 +34,7 @@ export default function VisiMisiPage() {
               delay={index * 0.05}
               className="flex gap-5 border-t border-black/25 pt-5"
             >
-              <span className="text-sm tabular-nums text-ink/60">{mission.number}</span>
+              <span className="font-mono text-sm tabular-nums text-ink/60">{mission.number}</span>
               <p className="text-base leading-relaxed md:text-[17px]">{mission.text}</p>
             </Reveal>
           ))}

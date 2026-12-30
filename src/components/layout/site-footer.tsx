@@ -15,7 +15,7 @@ export function SiteFooter() {
 
           {homeCopy.footer.groups.map((group) => (
             <div key={group.title}>
-              <p className="text-eyebrow uppercase text-muted-foreground">{group.title}</p>
+              <p className="font-mono text-eyebrow uppercase text-muted-foreground">{group.title}</p>
               <ul className="mt-5 space-y-2.5 text-sm">
                 {group.links.map((link) => (
                   <li key={link.label}>
@@ -29,7 +29,7 @@ export function SiteFooter() {
           ))}
 
           <div>
-            <p className="text-eyebrow uppercase text-muted-foreground">
+            <p className="font-mono text-eyebrow uppercase text-muted-foreground">
               {homeCopy.footer.contactTitle}
             </p>
             <ul className="mt-5 space-y-2.5 text-sm">
@@ -50,7 +50,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 border-t border-black/10 pt-6 text-xs text-muted-foreground md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-8">
+        <div className="mt-16 flex flex-col gap-2 border-t border-black/10 pt-6 font-mono text-xs text-muted-foreground md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-8">
           <span>{contact.address}</span>
           <a
             href={contact.linkedin}

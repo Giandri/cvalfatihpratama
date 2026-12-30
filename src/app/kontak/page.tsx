@@ -35,7 +35,7 @@ export default function KontakPage() {
         <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
             <div key={item.label} className="border-t border-black/15 pt-5">
-              <p className="text-eyebrow uppercase text-ink/55">{item.label}</p>
+              <p className="font-mono text-eyebrow uppercase text-ink/55">{item.label}</p>
               {item.href ? (
                 <a
                   href={item.href}
