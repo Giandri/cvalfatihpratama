@@ -42,11 +42,11 @@ export default function TentangPage() {
               ))}
             </div>
 
-            <div className="mt-12 flex flex-wrap gap-4">
-              <ArrowLink href="/layanan" variant="on-light">
+            <div className="mt-12 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
+              <ArrowLink href="/layanan" variant="on-light" fullWidthMobile>
                 LAYANAN
               </ArrowLink>
-              <ArrowLink href="/legalitas" variant="on-light">
+              <ArrowLink href="/legalitas" variant="on-light" fullWidthMobile>
                 LEGALITAS
               </ArrowLink>
             </div>
