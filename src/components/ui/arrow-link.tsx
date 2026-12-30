@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/layout/transition-link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 

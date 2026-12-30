@@ -78,3 +78,4 @@ Pola gerak yang diambil: smooth scroll Lenis, elemen/teks reveal saat scroll, an
 | 30-12-2026 | Stack UI/gerak: shadcn/ui (preset `radix-nova`) + `framer-motion` + `lenis`; GSAP batal | Permintaan pemilik saat eksekusi |
 | 30-12-2026 | Font web: `Inter` (weights 400/500/600) via `next/font/google` | Default sampai font Figma disebut |
 | 30-12-2026 | Implementasi: beranda 7 section + 7 halaman detail + 404 + sitemap/robots; placeholder SVG di `public/assets/photos/`; foto tenaga ahli = fallback inisial | Eksekusi TASKS fase 0–3; lihat bukti di `TASKS.md` Catatan Pelaksanaan |
+| 30-12-2026 | Transisi antar halaman: tirai 2 panel (kiri `ink`, kanan `mint`), tutup 0.55s → navigasi → buka 0.65s, ease-in-out `[0.76,0,0.24,1]`; `PageTransition` + `TransitionLink` | Permintaan pemilik; berbasis framer-motion |

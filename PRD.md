@@ -186,7 +186,7 @@ Prinsip: animasi **menjelaskan urutan**, tidak mengunci scroll dan tidak menunda
 ### 8.2 Tabel animasi
 | Section | Animasi | Mobile / reduced-motion |
 |---|---|---|
-| Global | Smooth scroll Lenis; navbar pill slide-down saat load; judul halaman detail masuk (`PageIntro`): fade + slide-up | Lenis & semua transform mati saat `prefers-reduced-motion: reduce` |
+| Global | Smooth scroll Lenis; navbar pill slide-down saat load; judul halaman detail masuk (`PageIntro`): fade + slide-up; **transisi antar halaman**: tirai terbelah dua — panel kiri `ink` + panel kanan `mint` menutup layar 0.55s → navigasi → membuka 0.65s, easing `[0.76, 0, 0.24, 1]` (ease-in-out). Berlaku untuk link internal (`TransitionLink`), tombol back/forward browser, dan tetap lolos bila navigasi gagal (safety 3s) | Reduced motion: navigasi instan tanpa tirai; overlay `pointer-events-none` `aria-hidden` |
 | Hero | Latar zoom-out pelan (scale 1.08→1) + parallax `yPercent` ringan saat scroll; judul reveal per baris (slide-up + fade, stagger 0.07s); tombol muncul setelah judul | Tanpa parallax; konten langsung tampil |
 | Tentang Kami | Judul & paragraf reveal fade-up; foto reveal clip/scale (scale 1.06→1 + clip-path/opacity) | Tampil langsung |
 | Visi & Misi | Judul & paragraf reveal; garis pemisah statistik memanjang (`scaleX` 0→1); angka `2018` dan `64+` hitung naik (1.2s, sekali) | Angka langsung final, garis penuh |

@@ -78,6 +78,7 @@
 - [ ] T28 — QA aksesibilitas
 - [x] T29 — SEO: metadata, sitemap 8 rute, robots, JSON-LD
 - [ ] T30 — Verifikasi akhir & pemutakhiran dokumen
+- [x] T31 — Transisi antar halaman: `PageTransition` + `TransitionLink` (tirai dua panel, ease-in-out)
 
 ---
 
@@ -437,3 +438,9 @@ Semua halaman detail: Server Component, `PageIntro` di atas, section memakai `Se
 - Browser (agent-browser, 1440×900 & 390×844): tanpa overflow horizontal di 8 rute; 1 `<h1>` per halaman; drawer Layanan membuka 11/9 item; carousel legalitas bergeser & tombol nonaktif benar; menu mobile buka/tutup (`Esc`) berfungsi; reduced motion: Lenis nonaktif, konten terlihat, counter final.
 **Sisa:** T26 (uji no-JS & navigasi bolak-balik 5×), T27 (uji 360/768/1024), T28 (audit aksesibilitas penuh), T30 (review & commit akhir).
 **Placeholder yang menunggu pemilik:** logo, foto hero, foto tentang, foto layanan ×2, 5 foto tenaga ahli, PDF publik tanpa lampiran.
+
+### T31 — Transisi antar halaman (selesai 30 Des 2026)
+- `src/components/layout/page-transition.tsx`: provider + overlay tirai 2 panel (`data-panel="left"` `bg-ink`, `data-panel="right"` `bg-mint`), `initial="off"` → `"on"` (0.55s) → `router.push` → `"off"` (0.65s), easing `[0.76, 0, 0.24, 1]`; menangani back/forward (pathname berubah di luar TransitionLink) dan safety reveal 3s; `pointer-events-none`, `aria-hidden`.
+- `src/components/layout/transition-link.tsx`: wrapper `next/link` (forwardRef) yang memulai tirai untuk href internal beda path; klik termodifikasi, link eksternal, rute sama (hash/query), dan reduced motion dibiarkan ke perilaku bawaan.
+- Semua link internal (`ArrowLink`, `SiteHeader`, `SiteFooter`, `LegalCard`, `ServiceDrawer`) memakai `TransitionLink`.
+- Bukti (CDP Chrome headless 1440×900, sampler 50ms): klik nav `/` → `/tentang`: overlay muncul ~50ms, panel menutup hingga `[0, 713]` pada ~550ms, pathname berubah saat tertutup penuh, panel membuka ~656–1206ms, overlay lepas ~1256ms. Back browser: tutup → tahan → buka, selesai ~1.3s. Hash lintas halaman (`/tentang` → `/layanan#kegiatan-keteknikan`): scroll ke anchor terjadi saat tertutup lalu tirai membuka. Reduced motion: navigasi ke `/visi-misi` tanpa overlay sama sekali.

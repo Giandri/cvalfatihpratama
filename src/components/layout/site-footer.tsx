@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TransitionLink as Link } from "@/components/layout/transition-link";
 import { company } from "@/content/company";
 import { homeCopy } from "@/content/home";
 
