@@ -74,7 +74,7 @@ export function ServiceDrawer({ groups, links }: ServiceDrawerProps) {
           <div
             role="tablist"
             aria-label="Kategori layanan"
-            className="grid gap-2 sm:grid-cols-2"
+            className="grid grid-cols-2 gap-2"
           >
             {groups.map((group, index) => {
               const isActive = group.id === activeGroup.id;
@@ -90,26 +90,28 @@ export function ServiceDrawer({ groups, links }: ServiceDrawerProps) {
                   onClick={() => setActiveId(group.id)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={cn(
-                    "flex items-center justify-between gap-3 rounded-2xl px-5 py-4 text-left outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue",
+                    "flex h-full flex-col items-start gap-2 rounded-2xl px-3 py-3 text-left outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-4",
                     isActive
                       ? "bg-ink text-white"
                       : "bg-stone/70 text-ink/65 hover:bg-stone hover:text-ink",
                   )}
                 >
-                  <span className="flex items-baseline gap-2.5">
+                  <span className="flex items-start gap-2 sm:items-baseline sm:gap-2.5">
                     <span
                       className={cn(
-                        "font-mono text-xs tabular-nums",
+                        "pt-0.5 font-mono text-xs tabular-nums sm:pt-0",
                         isActive ? "text-mint" : "text-ink/40",
                       )}
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-base font-medium md:text-lg">{group.title}</span>
+                    <span className="text-sm leading-snug font-medium sm:text-base md:text-lg">
+                      {group.title}
+                    </span>
                   </span>
                   <span
                     className={cn(
-                      "shrink-0 rounded-full px-2.5 py-1 font-mono text-[11px] whitespace-nowrap",
+                      "shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] whitespace-nowrap sm:px-2.5 sm:py-1 sm:text-[11px]",
                       isActive ? "bg-white/10 text-white/80" : "bg-white text-ink/55",
                     )}
                   >
