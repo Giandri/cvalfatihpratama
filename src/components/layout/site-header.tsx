@@ -50,8 +50,8 @@ export function SiteHeader() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "mx-auto flex h-16 w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/80 px-4 text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl backdrop-saturate-150 transition-[max-width] duration-300 ease-out supports-[backdrop-filter]:bg-black/55 sm:px-5 md:h-[68px]",
-          compact ? "max-w-[1180px]" : "max-w-[1360px]",
+          "mx-auto flex h-16 w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/80 px-4 text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl backdrop-saturate-150 transition-[max-width] duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] supports-[backdrop-filter]:bg-black/55 sm:px-5 md:h-[68px]",
+          compact ? "max-w-[1080px]" : "max-w-[1360px]",
         )}
       >
         <Link
