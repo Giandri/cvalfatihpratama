@@ -11,10 +11,7 @@ function LogoRow({ ariaHidden = false }: { ariaHidden?: boolean }) {
       {featuredClients.map((client) => (
         <li
           key={client.name}
-          className={cn(
-            "flex h-20 items-center gap-3 rounded-2xl px-5",
-            client.logoOnDark ? "bg-ink ring-1 ring-white/10" : "bg-stone text-ink",
-          )}
+          className="flex h-20 items-center gap-3 px-1 text-white"
         >
           {client.logo ? (
             client.logoOnly ? (
@@ -24,7 +21,10 @@ function LogoRow({ ariaHidden = false }: { ariaHidden?: boolean }) {
                 width={305}
                 height={96}
                 unoptimized
-                className="h-12 w-auto max-w-[190px] object-contain"
+                className={cn(
+                  "h-12 w-auto max-w-[190px] object-contain",
+                  client.logoClassName,
+                )}
               />
             ) : (
               <Image
@@ -33,12 +33,15 @@ function LogoRow({ ariaHidden = false }: { ariaHidden?: boolean }) {
                 width={131}
                 height={96}
                 unoptimized
-                className="h-10 w-auto max-w-[96px] shrink-0 object-contain"
+                className={cn(
+                  "h-10 w-auto max-w-[96px] shrink-0 object-contain",
+                  client.logoClassName,
+                )}
               />
             )
           ) : null}
           {client.logoOnly ? null : (
-            <span className="font-mono text-sm font-medium whitespace-nowrap uppercase tracking-[0.06em]">
+            <span className="font-mono text-sm font-medium whitespace-nowrap uppercase tracking-[0.06em] text-white/85">
               {client.name}
             </span>
           )}
