@@ -1,0 +1,77 @@
+# Design Notes — Website CV Al-Fatih Pratama
+
+Catatan hidup untuk token visual, status aset, dan keputusan. Perbarui setiap task yang mengubah keputusan visual.
+
+## Status desain Figma
+- **30 Des 2026:** `docs/images/Al fatih pratama- Desktop.png` (2991×12162) = **desain awal beranda desktop** (satu frame panjang dari hero sampai footer).
+- Belum ada: desain halaman detail (`/tentang`, `/visi-misi`, `/layanan`, `/tenaga-ahli`, `/klien`, `/legalitas`, `/kontak`), desain mobile, style guide/token terpisah, frame `Dokumentasi`.
+- Desain awal masih memakai **placeholder descycle**: logo "DEscycle" (navbar & footer) dan foto stok descycle (e-waste hijau di hero, pekerja pabrik di Tentang, gulungan logam di Layanan, e-waste/server/solar di Tenaga Ahli). Semua wajib diganti aset pemilik.
+- Catatan: desain memakai "VISI & MISI" dan "LEGALITAS" sebagai item nav terpisah, tanpa "Dokumentasi"/"Kontak" di menu (Kontak lewat tombol `HUBUNGI KAMI`). Halaman `/dokumentasi` ditunda (§10 #5).
+
+## Token (disampel dari PNG desain)
+
+| Token | Nilai | Pemakaian di desain |
+|---|---|---|
+| `mint` | `#08DEAA` | Section Visi & Misi, tombol aksen, kotak panah |
+| `mint-light` | `#B5F5E6` | Tombol panah nonaktif carousel legalitas |
+| `blue` | `#013098` | Garis bawah baris aktif drawer Layanan |
+| `ink` | `#000000` | Navbar, section Bidang Keahlian, teks utama, kotak panah hitam |
+| `paper` | `#EFEEE9` | Kanvas halaman & latar footer |
+| `white` | `#FFFFFF` | Kartu section |
+| `stone` | `#E1E0DB` | Kartu Bidang Keahlian & kartu Legalitas |
+| `muted` | `#5F5F5F` | Teks sekunder (pengganti abu desain agar lolos kontras) |
+
+Kontras (dihitung):
+- `ink` di atas `mint` ≈ 12.0:1 ✔ · **putih di atas `mint` ≈ 1.7:1 ✘ dilarang**.
+- `mint` di atas putih ≈ 1.7:1 ✘ → mint hanya latar/tombol dengan teks hitam.
+- `blue` di atas putih ≈ 11.2:1 ✔ · `ink` di atas `white`/`paper`/`stone` ✔.
+- `muted #5F5F5F` di atas `paper` ≈ 5.9:1 ✔ (abu desain yang lebih terang gagal AA).
+- Teks di atas foto: wajib overlay gelap (gradien hitam ≥50% di area teks).
+
+## Tipografi
+- Desain: sans grotesque (gaya descycle), heading weight 400–500 (bukan bold). Nama font Figma belum diketahui.
+- **Default implementasi: `Inter` (next/font/google, weight 400/500)** — ganti bila pemilik menyebut font aslinya.
+- Perkiraan ukuran di frame ±1440px: hero ±56–64px; judul section ±40–48px; body 16px; eyebrow ±12px uppercase letter-spacing lebar; tombol ±12–13px uppercase.
+
+## Peta tema & layout beranda (dari desain)
+1. **Navbar** — pill `ink` fixed atas: logo | `TENTANG` `VISI & MISI` `LAYANAN` `TIM AHLI` `KLIEN` `LEGALITAS` | `HUBUNGI KAMI` (putih) + kotak panah mint.
+2. **Hero** — foto penuh (bingkai `paper`, sudut bulat), overlay gelap; judul `Solusi Cerdas untuk Masa Depan Pertambangan`; tombol putih `JELAJAHI LAYANAN` + kotak panah mint.
+3. **Tentang Kami** — kartu `white`; eyebrow + judul kiri; foto kanan; paragraf kiri bawah.
+4. **Visi & Misi** — kartu `mint` (teks hitam); judul kiri; paragraf visi+misi kanan; dua baris statistik bergaris: `2018`, `64+`.
+5. **Bidang Keahlian** — kartu `ink`; judul/paragraf putih; tombol `LIHAT BIDANG KEAHLIAN`; 4 kartu `stone` berikon: Dokumen Pertambangan, Pengeboran Eksplorasi, Pengeboran Geoteknik, Survey & Pemetaan.
+6. **Layanan Kami** — kartu `white`; judul kiri; paragraf + tombol mint `KONSULTASIKAN KEBUTUHAN ANDA` (panah hitam) kanan; bawah: gambar kiri + 4 baris drawer (`Dokumen Pertambangan` aktif bergaris biru, `Kegiatan Keteknikan`, `Tenaga Ahli`, `Klien Kami`).
+7. **Tenaga Ahli** — kartu `white`; judul + tombol mint `KENALI TIM KAMI`; 3 kartu (foto, nama, deskripsi) = 3 tenaga ahli pertama.
+8. **Legalitas Usaha** — kartu `white`; judul `Legalitas & Perizinan` + panah `‹` `›`; carousel kartu `stone` (5 kartu) dengan `LIHAT DETAIL` + kotak panah hitam.
+9. **Footer** — `paper`; tagline besar + 4 kolom (`LAYANAN`, `PERUSAHAAN`, `INFORMASI`, `KONTAK`) + baris bawah (alamat, LinkedIn, Bring Smart Solutions, © 2026).
+
+Tombol aksi = kotak sudut bulat label + kotak panah 44×44 terpisah; radius kartu 24px.
+
+## Catatan referensi descycle (<https://www.descycle.com/>, dilihat 30 Des 2026)
+Pola gerak yang diambil: smooth scroll Lenis, elemen/teks reveal saat scroll, angka statistik berhitung, garis memanjang, drawer dengan gambar berganti, carousel kartu horizontal, hover zoom. Bukan aset/warna/teks.
+
+## Daftar aset
+
+| Aset | Lokasi target | Status 30 Des 2026 |
+|---|---|---|
+| Logo | `public/assets/brand/` | Belum ada (desain memakai logo "DEscycle" — placeholder). Sementara: wordmark teks "CV Al-Fatih Pratama". |
+| Foto hero | `public/assets/photos/hero.*` | Belum ada (desain: foto stok e-waste descycle). Sementara: placeholder berlabel. |
+| Foto Tentang | `public/assets/photos/about.*` | Belum ada (desain: foto stok pekerja pabrik). |
+| Foto Layanan ×2 | `public/assets/photos/layanan-dokumen.*`, `layanan-keteknikan.*` | Belum ada (desain: foto gulungan logam). |
+| Foto 5 tenaga ahli | `public/assets/experts/` | Belum ada (desain: foto stok e-waste/server/solar; PDF ±200–280 px). |
+| PDF unduhan | `public/assets/docs/company-profile-cv-al-fatih.pdf` | **Belum ada & jangan disalin dari PDF lengkap.** Hanya diisi bila pemilik memberi PDF publik tanpa lampiran legal; sampai itu `contact.pdf = null` → tombol unduh tidak dirender. |
+| Foto dokumentasi | — | Tidak dipakai di v1 (halaman `/dokumentasi` ditunda; foto di PDF ±150 ppi). |
+
+## Catatan keputusan
+
+| Tanggal | Keputusan | Alasan |
+|---|---|---|
+| 30-12-2026 | Struktur: beranda one-page scroll + halaman detail | Permintaan pemilik ("kedua duanya") |
+| 30-12-2026 | Animasi: GSAP + Lenis | Mengikuti pola descycle; dependensi minimal |
+| 30-12-2026 | Lampiran legal halaman fisik PDF 15–22 (8 halaman) tidak ditampilkan di web; PDF lengkap tidak masuk `public/` | Data pribadi (NPWP pengurus, pemegang saham, tanda tangan elektronik) |
+| 30-12-2026 | Konten kanonik: Lampiran A (PDF, 64 klien, 11+9 layanan, 5 tenaga ahli) + Lampiran B (copy beranda dari desain) | Hasil ekstraksi PDF & desain awal |
+| 30-12-2026 | Token & layout mengikuti desain awal Figma (mint `#08DEAA`, ink, paper `#EFEEE9`, stone `#E1E0DB`, blue `#013098`) menggantikan palet PDF (teal/lime/orange/navy) | Desain > PRD |
+| 30-12-2026 | Nav mengikuti desain: Tentang, Visi & Misi, Layanan, Tim Ahli, Klien, Legalitas + tombol Hubungi Kami | Desain awal |
+| 30-12-2026 | Rute detail: `/tentang`, `/visi-misi`, `/layanan`, `/tenaga-ahli`, `/klien`, `/legalitas`, `/kontak`; `/dokumentasi` ditunda | Desain awal tidak memuat Dokumentasi |
+| 30-12-2026 | Email footer desain salah ketik → pakai `cvalfatihpratama19@gmail.com` | PDF A.1 |
+| 30-12-2026 | Font default `Inter` | Desain sans grotesque; nama font Figma belum diketahui |
+| 30-12-2026 | Tombol unduh PDF hanya jika PDF publik tersedia (`contact.pdf` bukan null) | Menghindari menyebarkan lampiran legal |

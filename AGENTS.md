@@ -36,3 +36,88 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+# Aturan Proyek — Website Company Profile CV Al-Fatih Pratama
+
+Aturan proyek di bagian ini wajib diikuti agen dan **tidak boleh dihapus tanpa izin pemilik**. Blok `nextjs-*` di atas dikelola `next dev` — jangan diedit manual.
+
+## 1. Sumber kebenaran & urutan membaca
+
+- `PRD.md` — kebutuhan produk, konten kanonik (Lampiran A = data PDF; Lampiran B = copy beranda dari desain awal), token warna, aturan gerak.
+- `TASKS.md` — urutan pengerjaan; kerjakan task pertama yang belum dicentang.
+- `docs/images/` — ekspor desain Figma (acuan visual tertinggi). Saat ini baru beranda desktop (`Al fatih pratama- Desktop.png`).
+- `docs/reference/` — PDF sumber + ekstrak teks (tidak di-serve).
+- `docs/design-notes.md` — token & keputusan visual yang sudah dicatat.
+- Bila bentrok: `docs/images/` > `PRD.md` > teks PDF. Halaman detail & mobile belum didesain: ikuti pola komponen beranda (Section, SectionHeading, ArrowLink, PageIntro).
+
+## 2. Alur kerja wajib
+
+1. Baca PRD + task tujuan + cek `docs/images/` sebelum menulis kode.
+2. Kerjakan satu task per commit; jangan melompati fase tanpa alasan.
+3. Sebelum centang task: `npm run typecheck` dan `npm run build` lulus; untuk perubahan visual cek juga halaman di browser.
+4. Centang kotak di Peta Progres `TASKS.md`; catat keputusan di `docs/design-notes.md`.
+5. Temuan data yang meragukan → jangan diperbaiki sendiri; catat di PRD §10 (default aman sudah tersedia).
+6. Jangan commit bila build gagal; jangan ubah riwayat git / force push.
+
+## 3. Batasan teknis
+
+- Next.js 16.5.3 (App Router) + React 19.3.1 + TypeScript strict + Tailwind v4. Baca `node_modules/next/dist/docs/` sebelum memakai API Next yang belum dipahami.
+- `next.config.ts` sudah memakai `cacheComponents: true`, `partialPrefetching: true`, `experimental.agentFeedback: true`, dan loader `@tailwindcss/turbopack`: jangan diubah/dihapus.
+- Jangan pakai `export const runtime`, `dynamic = "force-dynamic"`, atau API server (cookies/headers/searchParams) — semua halaman statis. Data hanya dari modul `src/content/`.
+- Server Component secara default. `"use client"` hanya untuk komponen yang butuh state/efek/animasi (header, provider gerak, primitif motion, drawer, carousel, section beranimasi). `page.tsx` dan `layout.tsx` tetap Server Component.
+- TypeScript strict: tanpa `any`, tanpa `@ts-ignore`; tipe konten di `src/content/` sesuai PRD §12. Path alias `@/*` → `src/*`.
+- Path aset di `src/content/*.ts` = URL root-relative `/assets/...` (bukan `public/assets/...`).
+- Dependensi baru hanya `gsap` dan `lenis`. Selain itu minta izin pemilik. Jangan memasang framer-motion, three, AOS, react-icons, UI kit, CMS client, atau form library.
+- Ikon = inline SVG. Gambar = `next/image` dengan `width/height` atau `fill` + `sizes`; file di `public/assets/`. Font = `next/font/google`; tidak ada `<link>` eksternal.
+- Tailwind v4: token di blok `@theme` `src/app/globals.css`. Dilarang hex/ukuran ad-hoc di JSX bila token tersedia; dilarang membuat `tailwind.config.js` gaya v3.
+- Tanpa backend, API route, database, form handler, auth, CMS. Kontak hanya tautan `tel:`, `https://wa.me/...`, `mailto:`, LinkedIn.
+- Jangan upgrade/turunkan versi `next`, `react`, `react-dom`, `tailwindcss`; jangan sentuh `package-lock.json` selain lewat `npm install` paket yang diizinkan.
+- Jangan menyalin aset, logo, teks, atau warna milik descycle; hanya pola tata letak & gerak.
+
+## 4. Batasan konten & privasi
+
+- **Dilarang** menampilkan isi 8 halaman lampiran legal PDF (halaman fisik PDF 15–22): NIB + lampiran KBLI, IUJP + lampiran, data teknis izin, susunan pengurus & pemegang saham, NPWP pengurus, klasifikasi bidang usaha, tanda tangan elektronik. Hanya ringkasan Legalitas 5 baris (PRD A.4).
+- PDF lengkap 22 halaman hanya di `docs/reference/`; **jangan menyalinnya ke `public/`**. Tombol unduh PDF hanya dirender bila `company.contact.pdf` berisi PDF publik tanpa lampiran (default `null` → tombol tidak dirender).
+- Dilarang memakai placeholder desain & template: logo "DEscycle", foto stok descycle (e-waste, pekerja pabrik, gulungan logam, server, panel surya), `www.reallygreatsite.com`, "CV ALF-FATIH PRATAMA", "Strictly Confidential, For Recipient Only".
+- Dilarang menyalin aset, logo, atau teks milik descycle; warna diambil dari token desain Figma pemilik (PRD §7.1).
+- Copy beranda = PRD Lampiran B; data halaman detail = PRD Lampiran A. Dilarang mengarang: angka/statistik, testimoni, klaim, logo klien, caption foto, portofolio.
+- Email yang benar: `cvalfatihpratama19@gmail.com` (desain awal salah ketik `cvalfathipratama19@gmail.com` — jangan diikuti).
+- Nama klien dan tenaga ahli ditulis persis PRD Lampiran A (termasuk ejaan yang menunggu konfirmasi). Jangan mengoreksi ejaan tanpa jawaban pemilik.
+- Alamat & kontak hanya dari PRD §6 (alamat cover, bukan alamat NIB).
+- Teks UI berbahasa Indonesia; "Bring Smart Solutions" dan istilah/sertifikasi teknis tetap apa adanya.
+- Semua gambar bermakna wajib `alt` deskriptif bahasa Indonesia; dekoratif `alt=""`.
+- Rute v1: `/`, `/tentang`, `/visi-misi`, `/layanan`, `/tenaga-ahli`, `/klien`, `/legalitas`, `/kontak`, `not-found`. `/dokumentasi` ditunda (PRD §10 #5).
+
+## 5. Batasan desain & gerak
+
+- Acuan visual: desain awal Figma di `docs/images/`; token PRD §7.1 (`mint #08DEAA`, `mint-light #B5F5E6`, `blue #013098`, `ink #000000`, `paper #EFEEE9`, `white`, `stone #E1E0DB`, `muted #5F5F5F`).
+- Patuhi kontras: putih di atas `mint` dilarang (hanya teks `ink` di atas mint); `mint` bukan warna teks di atas putih/paper; `muted` ≥ 4.5:1; teks di atas foto wajib overlay gelap.
+- Peta tema beranda: Hero = foto dalam bingkai paper; Tentang = white; Visi & Misi = mint; Bidang Keahlian = ink; Layanan Kami = white; Tenaga Ahli = white; Legalitas = white; Footer = paper.
+- Header pill `ink` melayang; tombol aksi = label kotak sudut bulat + kotak panah terpisah (`ArrowLink`: `on-light` mint+ink, `on-dark` putih+mint); kartu `stone` untuk Bidang Keahlian & Legalitas; radius kartu 24px.
+- Font default `Inter` via `next/font/google` sampai pemilik menyebut font Figma.
+- `prefers-reduced-motion: reduce` = semua animasi mati (Lenis tidak dibuat, tween/counter/animasi statis). Wajib diuji.
+- Konten harus terbaca tanpa JS: jangan set `opacity: 0` di CSS awal; sembunyikan hanya lewat JS setelah hidrasi lalu animasikan.
+- Tanpa scroll-jacking: jangan `preventDefault` wheel/touch, jangan kunci scroll, pin maksimum 1 layar, scroll selalu bisa mencapai footer.
+- Setiap GSAP/ScrollTrigger wajib dalam `gsap.context()` dan di-`revert()` saat unmount; gunakan `gsap.matchMedia` untuk mematikan scrub berat di mobile.
+- Carousel legalitas: tombol `‹` `›` bisa dioperasikan keyboard, nonaktif saat di ujung (warna `mint-light`), swipe tetap jalan; tanpa JS tetap bisa digulir horizontal.
+- Hover bukan satu-satunya pembawa informasi. Teks harus bisa diseleksi. Animasi tidak boleh menutupi tombol/tautan.
+- Z-index: header di atas konten; tidak ada elemen animasi yang menangkap klik.
+- Tanpa overflow horizontal pada 360px.
+
+## 6. Struktur file (jangan menyimpang tanpa alasan)
+
+- Rute: `src/app/<rute>/page.tsx`; beranda `src/app/page.tsx`; 404 `src/app/not-found.tsx`; `sitemap.ts`, `robots.ts` di `src/app/`.
+- Komponen: `src/components/layout/`, `motion/`, `ui/`, `home/` (nama file sesuai PRD §12).
+- Konten: `src/content/*.ts` (satu-satunya sumber teks; komponen tidak menyimpan teks konten).
+- Util: `src/lib/`.
+- Aset publik: `public/assets/{brand,photos,experts,docs}/`.
+- Referensi (tidak di-serve): `docs/images/`, `docs/reference/`.
+- Jangan menghapus/menimpa file di `docs/` milik pemilik.
+
+## 7. Definisi selesai (sebelum lapor selesai)
+
+- `npm run typecheck` lulus, `npm run build` lulus.
+- Rute yang diubah bisa dibuka tanpa error console; tanpa overflow horizontal 360px.
+- Reduced motion & no-JS dicek bila menyentuh animasi.
+- `TASKS.md` dicentang + catatan keputusan ditulis.
+- Klaim selesai harus menyebut bukti (perintah yang dijalankan + hasil).
