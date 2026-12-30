@@ -25,15 +25,15 @@ export default function GaleriPage() {
       </PageIntro>
 
       <Section theme="white">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 md:gap-4">
           {gallery.map((item, index) => (
             <Reveal key={item.id} delay={Math.min(index * 0.04, 0.3)}>
-              <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-stone">
+              <figure className="relative aspect-[4/3] overflow-hidden rounded-lg bg-stone sm:rounded-2xl">
                 <Image
                   src={item.src}
                   alt={item.alt}
                   fill
-                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 30vw, 32vw"
                   className="object-cover transition-transform duration-500 hover:scale-[1.03]"
                 />
               </figure>
