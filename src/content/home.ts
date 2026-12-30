@@ -14,7 +14,6 @@ export const homeCopy = {
   visionMission: {
     eyebrow: "VISI & MISI",
     title: "Pertambangan yang baik, aman, dan berkelanjutan",
-    body: "Visi kami: menjadi penyedia jasa pertambangan yang terpercaya dan terkemuka dengan menerapkan keselamatan pertambangan pada seluruh kegiatannya. Misi kami: 01 Membangun sumber daya manusia yang tangguh, unggul, dan bermartabat; 02 Mengoptimalkan produk dan jasa dengan keunggulan operasional; 03 Menghasilkan keuntungan yang berkelanjutan bagi para pemegang saham; 04 Memberikan nilai tambah pelayanan kepada pelanggan; 05 Membangun karakter dan kompetensi sumber daya manusia.",
     stats: {
       foundedLabel: "Berdiri sejak 27 Februari 2018 di Pangkalpinang",
       clientsLabel: "Dipercaya oleh 64+ perusahaan pertambangan dan mitra industri",

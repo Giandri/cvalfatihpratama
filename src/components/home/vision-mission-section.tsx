@@ -6,6 +6,7 @@ import { StatCounter } from "@/components/motion/stat-counter";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { clients } from "@/content/clients";
+import { company } from "@/content/company";
 import { homeCopy } from "@/content/home";
 
 const numberClassName = "text-[clamp(3.5rem,9vw,7rem)] leading-[0.9]";
@@ -28,7 +29,7 @@ export function VisionMissionSection() {
 
   return (
     <Section theme="mint">
-      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+      <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
         <Reveal>
           <SectionHeading
             eyebrow={homeCopy.visionMission.eyebrow}
@@ -36,10 +37,31 @@ export function VisionMissionSection() {
             titleClassName="max-w-lg"
           />
         </Reveal>
-        <Reveal delay={0.1}>
-          <p className="max-w-2xl text-justify text-base leading-relaxed text-ink/80 md:text-[17px] lg:pt-9">
-            {homeCopy.visionMission.body}
-          </p>
+
+        <Reveal delay={0.1} className="flex flex-col gap-8">
+          <div>
+            <p className="font-mono text-eyebrow uppercase text-ink/60">Visi</p>
+            <p className="mt-3 max-w-xl text-balance text-xl leading-snug tracking-tight md:text-2xl">
+              {company.vision}
+            </p>
+          </div>
+
+          <div className="border-t border-black/20 pt-6">
+            <p className="font-mono text-eyebrow uppercase text-ink/60">Misi</p>
+            <ol className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              {company.missions.map((mission) => (
+                <li
+                  key={mission.number}
+                  className="flex gap-3.5 border-b border-black/10 pb-3 text-[15px] leading-relaxed md:text-base"
+                >
+                  <span className="pt-1 font-mono text-xs tabular-nums text-ink/55">
+                    {mission.number}
+                  </span>
+                  <span>{mission.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </Reveal>
       </div>
 
@@ -55,11 +77,7 @@ export function VisionMissionSection() {
           <p className="max-w-[240px] text-sm leading-relaxed text-ink/75 md:pt-3 md:text-[15px]">
             {stats.clientsLabel}
           </p>
-          <StatCounter
-            value={clients.length}
-            suffix="+"
-            numberClassName={numberClassName}
-          />
+          <StatCounter value={clients.length} suffix="+" numberClassName={numberClassName} />
         </div>
       </div>
     </Section>
