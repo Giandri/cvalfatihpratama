@@ -39,7 +39,7 @@ export function VisionMissionSection() {
         </Reveal>
 
         <Reveal delay={0.1} className="flex flex-col gap-8">
-          <div>
+          <div className="flex flex-col items-center text-center">
             <p className="font-mono text-eyebrow uppercase text-ink/60">Visi</p>
             <p className="mt-3 max-w-xl text-balance text-center text-xl leading-snug tracking-tight md:text-2xl">
               &ldquo;{company.vision}&rdquo;
