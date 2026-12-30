@@ -50,17 +50,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 border-t border-black/10 pt-6 font-mono text-xs text-muted-foreground md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-x-8">
-          <span>{contact.address}</span>
-          <a
-            href={contact.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-ink"
-          >
-            {homeCopy.footer.bottom.linkedin}
-          </a>
-          <span>{homeCopy.footer.bottom.tagline}</span>
+        <div className="mt-16 flex items-center border-t border-black/10 pt-6 font-mono text-xs text-muted-foreground">
           <span>{homeCopy.footer.bottom.copyright}</span>
         </div>
       </div>

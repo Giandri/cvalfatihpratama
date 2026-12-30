@@ -100,8 +100,6 @@ export const homeCopy = {
       },
     ],
     bottom: {
-      linkedin: "LinkedIn: CV Al-Fatih Pratama",
-      tagline: "Bring Smart Solutions",
       copyright: "© 2026 CV Al-Fatih Pratama",
     },
   },
