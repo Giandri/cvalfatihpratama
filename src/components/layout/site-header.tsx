@@ -102,13 +102,13 @@ export function SiteHeader() {
               priority
               className="size-8 shrink-0 md:size-9"
             />
-            <span className="flex flex-col gap-0.5">
+            <span className="flex flex-col">
               <span className="text-[13px] leading-none font-medium tracking-tight sm:text-sm md:text-[15px]">
                 CV Al-Fatih Pratama
               </span>
               <span
                 aria-label={company.tagline}
-                className="flex w-full items-center justify-between font-sans text-[9px] leading-none font-medium tracking-normal whitespace-nowrap uppercase sm:text-[10px]"
+                className="-mt-px flex w-full items-center justify-between font-sans text-[9px] leading-none font-medium tracking-normal whitespace-nowrap uppercase sm:text-[10px]"
               >
                 {Array.from(company.tagline.toUpperCase()).map((char, index) => (
                   <span
