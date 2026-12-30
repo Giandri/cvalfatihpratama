@@ -22,7 +22,7 @@ export default function TentangPage() {
       <PageIntro
         eyebrow={homeCopy.about.eyebrow}
         title={homeCopy.about.title}
-        image={{
+        backgroundImage={{
           src: "/assets/photos/about.jpg",
           alt: "Area penimbunan pasir dengan menara di lokasi tambang",
         }}
