@@ -86,21 +86,26 @@ export function Hero() {
           <Image src="/assets/photos/hero.jpg" alt="" fill priority sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
         </motion.div>
+      </motion.div>
 
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[52%] overflow-hidden">
-          <DottedGlowBackground
-            className="[mask-image:linear-gradient(to_top,black_18%,transparent_100%)] motion-reduce:hidden"
-            opacity={0.9}
-            gap={8}
-            radius={2}
-            color="rgba(144,203,53,0.6)"
-            glowColor="rgba(144,203,53,0.95)"
-            backgroundOpacity={0}
-            speedMin={0.3}
-            speedMax={1.5}
-            speedScale={1}
-          />
-        </div>
+      {/* Dotted glow tetap di 52% bawah kartu hero; melebar horizontal mengikuti latar */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 z-0 h-[52%] overflow-hidden"
+        style={{ left: bgLeft, right: bgRight, borderRadius: bgRadius }}
+      >
+        <DottedGlowBackground
+          className="[mask-image:linear-gradient(to_top,black_18%,transparent_100%)] motion-reduce:hidden"
+          opacity={0.9}
+          gap={8}
+          radius={2}
+          color="rgba(144,203,53,0.6)"
+          glowColor="rgba(144,203,53,0.95)"
+          backgroundOpacity={0}
+          speedMin={0.3}
+          speedMax={1.5}
+          speedScale={1}
+        />
       </motion.div>
 
       <div className="relative z-10 w-full px-5 pb-12 pt-32 sm:px-8 md:px-12 md:pb-16">
