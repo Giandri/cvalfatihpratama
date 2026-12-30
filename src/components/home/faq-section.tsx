@@ -52,10 +52,11 @@ export function FaqSection() {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState<string[]>([FAQS[0].value]);
   const [cycleKey, setCycleKey] = useState(0);
+  const [paused, setPaused] = useState(false);
 
-  // Timer berjalan terus (tidak pause saat scroll/hover): lanjut ke pertanyaan berikutnya
+  // Timer berjalan terus (tidak pause saat scroll/hover), berhenti saat user klik manual
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || paused) return;
     const id = window.setTimeout(() => {
       setActive((current) => {
         const next = (current + 1) % FAQS.length;
@@ -65,9 +66,11 @@ export function FaqSection() {
       setCycleKey((key) => key + 1);
     }, CYCLE_MS);
     return () => window.clearTimeout(id);
-  }, [active, cycleKey, reduce]);
+  }, [active, cycleKey, paused, reduce]);
 
   const handleOpenChange = (next: string[]) => {
+    // Klik manual → timer & loading line di-pause
+    setPaused(true);
     // Hanya satu pertanyaan terbuka: yang baru dibuka menggantikan yang lama.
     let single: string[] = [];
     if (next.length > open.length) {
@@ -100,7 +103,7 @@ export function FaqSection() {
             value: FAQS[active].value,
             key: `${active}-${cycleKey}`,
             durationMs: CYCLE_MS,
-            paused: false,
+            paused,
           }}
           contact={
             <FaqContact
