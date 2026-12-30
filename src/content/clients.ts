@@ -6,16 +6,16 @@ export type FeaturedClient = {
 
 /** 10 klien utama untuk marquee di halaman Klien (pilihan dapat disesuaikan pemilik). */
 export const featuredClients: FeaturedClient[] = [
-  { name: "PT Timah (Persero) Tbk (Mitra Reklamasi)" },
-  { name: "PT Timah Investasi Mineral" },
-  { name: "PT PP Presisi" },
-  { name: "PT Bangka Tin Industry" },
-  { name: "PT Bumi Hero Perkasa" },
-  { name: "PT Kaolin Belitung Utama" },
-  { name: "PT Prima Zircon Mineral" },
-  { name: "PT Lautan Sarana Mandiri" },
-  { name: "PT Menara Cipta Mulia" },
-  { name: "PT Anugrah Mitra Graha" },
+  { name: "PT Timah (Persero) Tbk (Mitra Reklamasi)", logo: "/assets/clients/timah.svg" },
+  { name: "PT Timah Investasi Mineral", logo: "/assets/clients/timah-investasi-mineral.svg" },
+  { name: "PT PP Presisi", logo: "/assets/clients/pp-presisi.svg" },
+  { name: "PT Bangka Tin Industry", logo: "/assets/clients/bangka-tin-industry.svg" },
+  { name: "PT Bumi Hero Perkasa", logo: "/assets/clients/bumi-hero-perkasa.svg" },
+  { name: "PT Kaolin Belitung Utama", logo: "/assets/clients/kaolin-belitung-utama.svg" },
+  { name: "PT Prima Zircon Mineral", logo: "/assets/clients/prima-zircon-mineral.svg" },
+  { name: "PT Lautan Sarana Mandiri", logo: "/assets/clients/lautan-sarana-mandiri.svg" },
+  { name: "PT Menara Cipta Mulia", logo: "/assets/clients/menara-cipta-mulia.svg" },
+  { name: "PT Anugrah Mitra Graha", logo: "/assets/clients/anugrah-mitra-graha.svg" },
 ];
 
 export const clients: string[] = [

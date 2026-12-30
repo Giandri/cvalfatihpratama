@@ -10,22 +10,21 @@ function LogoRow({ ariaHidden = false }: { ariaHidden?: boolean }) {
       {featuredClients.map((client) => (
         <li
           key={client.name}
-          className="flex h-20 items-center rounded-2xl bg-stone px-6 text-ink"
+          className="flex h-20 items-center gap-3 rounded-2xl bg-stone px-5 text-ink"
         >
           {client.logo ? (
             <Image
               src={client.logo}
-              alt={ariaHidden ? "" : client.name}
-              width={160}
-              height={40}
+              alt=""
+              width={64}
+              height={64}
               unoptimized
-              className="h-9 w-auto object-contain"
+              className="size-11 shrink-0"
             />
-          ) : (
-            <span className="font-mono text-sm font-medium whitespace-nowrap uppercase tracking-[0.06em]">
-              {client.name}
-            </span>
-          )}
+          ) : null}
+          <span className="font-mono text-sm font-medium whitespace-nowrap uppercase tracking-[0.06em]">
+            {client.name}
+          </span>
         </li>
       ))}
     </ul>
