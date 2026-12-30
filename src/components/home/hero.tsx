@@ -25,7 +25,7 @@ export function Hero() {
   return (
     <section
       ref={ref}
-      className="relative isolate flex min-h-[86svh] items-end overflow-hidden rounded-[var(--radius-card)] bg-[#073a2e] text-white md:min-h-[92svh]"
+      className="relative isolate flex min-h-[86svh] items-end overflow-hidden rounded-[var(--radius-card)] bg-ink text-white md:min-h-[92svh]"
     >
       <motion.div
         className="absolute inset-0 -z-10"
@@ -52,8 +52,8 @@ export function Hero() {
           opacity={0.9}
           gap={16}
           radius={1.5}
-          color="rgba(8,222,170,0.55)"
-          glowColor="rgba(8,222,170,0.95)"
+          color="rgba(144,203,53,0.6)"
+          glowColor="rgba(144,203,53,0.95)"
           backgroundOpacity={0}
           speedMin={0.3}
           speedMax={1.5}

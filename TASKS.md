@@ -19,7 +19,7 @@
 - Tanpa backend/API route/form/CMS/auth. Kontak = tautan `tel:`, `wa.me`, `mailto:`, LinkedIn.
 - Wajib `next/font/google` dan `next/image`; tidak ada `<link>` font eksternal atau `<img>` mentah.
 - Token warna/font/radius/teks di `@theme` `src/app/globals.css`; komponen memakai kelas token, bukan hex ad-hoc.
-- Palet desain: `mint #08DEAA`, `mint-light #B5F5E6`, `blue #013098`, `ink #000000`, `paper #EFEEE9`, `white #FFFFFF`, `stone #E1E0DB`, `muted #5F5F5F`. Kontras PRD §7.1 wajib (putih di atas mint dilarang).
+- Palet desain (diselaraskan dengan logo): `mint #90CB35` (lime logo), `mint-light #E3F2CC`, `blue #112530` (navy logo), `ink #112530`, `paper #EFEEE9`, `white #FFFFFF`, `stone #E1E0DB`, `muted #5F5F5F`. Kontras PRD §7.1 wajib (putih di atas mint dilarang).
 - Konten: beranda = copy Lampiran B; detail = data Lampiran A. Dilarang mengarang. Dilarang memakai aset/logo/teks descycle (logo "DEscycle", foto stok). Dilarang menampilkan 8 halaman lampiran legal (halaman fisik PDF 15–22) dan **PDF 22 halaman lengkap dilarang masuk `public/`**.
 - Path aset di data = URL root-relative `/assets/...` (bukan `public/assets/...`).
 - Gerak: `prefers-reduced-motion: reduce` mematikan animasi (`MotionConfig reducedMotion="user"`, Lenis tidak dibuat, counter langsung final); konten terlihat tanpa JS (`<noscript>` memaksa `[data-reveal]` terlihat); tanpa scroll-jacking; tanpa pin > 1 layar; animasi memakai `whileInView` `once: true` / `useInView` dan bersih otomatis saat unmount.

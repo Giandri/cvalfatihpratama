@@ -138,18 +138,18 @@ Pesan kunci: **"Bring Smart Solutions"** — *"Solusi Cerdas untuk Masa Depan Pe
 ### 7.1 Palet (disampel dari `Al fatih pratama- Desktop.png`)
 | Token | Hex | Pemakaian di desain |
 |---|---|---|
-| `mint` | `#08DEAA` | Section Visi & Misi, tombol aksen, kotak panah |
-| `mint-light` | `#B5F5E6` | Tombol panah nonaktif carousel |
-| `blue` | `#013098` | Garis bawah baris aktif drawer Layanan |
-| `ink` | `#000000` | Navbar, section Bidang Keahlian, teks utama, kotak panah hitam |
+| `mint` | `#90CB35` | Lime dari logo: Section Visi & Misi, tombol aksen, kotak panah, nav aktif |
+| `mint-light` | `#E3F2CC` | Tombol panah nonaktif carousel |
+| `blue` | `#112530` | Navy dari logo: garis bawah baris aktif drawer Layanan, focus ring |
+| `ink` | `#112530` | Navy dari logo: teks utama, navbar, section Bidang Keahlian, kotak panah hitam |
 | `paper` | `#EFEEE9` | Kanvas halaman & latar footer |
 | `white` | `#FFFFFF` | Kartu section |
 | `stone` | `#E1E0DB` | Kartu Bidang Keahlian & kartu Legalitas |
 | `muted` | `#5F5F5F` | Teks sekunder (baris bawah footer); pengganti abu desain agar lolos kontras |
 
 **Aturan kontras (wajib):**
-- Di atas `mint`: hanya teks `ink` (≈12:1). **Putih di atas mint dilarang** (≈1.7:1).
-- `mint` jangan untuk teks di atas putih/paper; `mint` hanya latar/tombol dengan teks hitam.
+- Di atas `mint`: hanya teks `ink` (≈8:1). **Putih di atas mint dilarang** (≈1.95:1).
+- `mint` jangan untuk teks di atas putih/paper (≈1.95:1); `mint` hanya latar/tombol dengan teks `ink`.
 - `blue` di atas putih boleh untuk teks (≈11:1) dan garis aksen.
 - `stone`/`white`/`paper`: teks `ink`; teks sekunder pakai `muted` atau lebih gelap (≥4.5:1).
 - `mint-light` dekoratif/tombol nonaktif saja, bukan teks.

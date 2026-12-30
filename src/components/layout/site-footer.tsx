@@ -50,7 +50,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex items-center border-t border-black/10 pt-6 font-mono text-xs text-muted-foreground">
+        <div className="mt-16 flex items-center border-t border-ink/10 pt-6 font-mono text-xs text-muted-foreground">
           <span>{homeCopy.footer.bottom.copyright}</span>
         </div>
       </div>

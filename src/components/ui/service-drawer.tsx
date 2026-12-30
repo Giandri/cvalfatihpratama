@@ -47,7 +47,7 @@ export function ServiceDrawer({ groups, links }: ServiceDrawerProps) {
         {groups.map((group) => {
           const isActive = group.id === activeGroup.id;
           return (
-            <div key={group.id} className="border-b border-black/10 first:border-t">
+            <div key={group.id} className="border-b border-ink/10 first:border-t">
               <h3>
                 <button
                   type="button"
@@ -59,7 +59,7 @@ export function ServiceDrawer({ groups, links }: ServiceDrawerProps) {
                   <span
                     className={cn(
                       "relative inline-block pb-1 text-xl tracking-tight transition-colors md:text-2xl",
-                      isActive ? "text-ink" : "text-black/35 group-hover:text-black/60",
+                      isActive ? "text-ink" : "text-ink/35 group-hover:text-ink/60",
                     )}
                   >
                     {group.title}
@@ -105,7 +105,7 @@ export function ServiceDrawer({ groups, links }: ServiceDrawerProps) {
           <Link
             key={link.href}
             href={link.href}
-            className="group flex items-center justify-between border-b border-black/10 py-5 text-xl tracking-tight text-black/35 transition-colors hover:text-ink md:text-2xl"
+            className="group flex items-center justify-between border-b border-ink/10 py-5 text-xl tracking-tight text-ink/35 transition-colors hover:text-ink md:text-2xl"
           >
             {link.label}
             <ArrowUpRight className="size-5 opacity-0 transition-opacity group-hover:opacity-100" />

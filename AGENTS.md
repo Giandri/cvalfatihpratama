@@ -94,7 +94,7 @@ Aturan proyek di bagian ini wajib diikuti agen dan **tidak boleh dihapus tanpa i
 
 ## 5. Batasan desain & gerak
 
-- Acuan visual: desain awal Figma di `docs/images/`; token PRD §7.1 (`mint #08DEAA`, `mint-light #B5F5E6`, `blue #013098`, `ink #000000`, `paper #EFEEE9`, `white`, `stone #E1E0DB`, `muted #5F5F5F`).
+- Acuan visual: desain awal Figma di `docs/images/`; token PRD §7.1 (diselaraskan dengan logo `src/app/icon.jpeg`): `mint #90CB35` (lime logo), `mint-light #E3F2CC`, `blue #112530` (navy logo), `ink #112530`, `paper #EFEEE9`, `white`, `stone #E1E0DB`, `muted #5F5F5F`.
 - Patuhi kontras: putih di atas `mint` dilarang (hanya teks `ink` di atas mint); `mint` bukan warna teks di atas putih/paper; `muted` ≥ 4.5:1; teks di atas foto wajib overlay gelap.
 - Peta tema beranda: Hero = foto dalam bingkai paper; Tentang = white; Visi & Misi = mint; Bidang Keahlian = ink; Layanan Kami = white; Tenaga Ahli = white; Legalitas = white; Footer = paper.
 - Header pill `ink` melayang; tombol aksi = label kotak sudut bulat + kotak panah terpisah (`ArrowLink`: `on-light` mint+ink, `on-dark` putih+mint); kartu `stone` untuk Bidang Keahlian & Legalitas; radius kartu 24px.

@@ -32,7 +32,7 @@ export default function VisiMisiPage() {
             <Reveal
               key={mission.number}
               delay={index * 0.05}
-              className="flex gap-5 border-t border-black/25 pt-5"
+              className="flex gap-5 border-t border-ink/25 pt-5"
             >
               <span className="font-mono text-sm tabular-nums text-ink/60">{mission.number}</span>
               <p className="text-base leading-relaxed md:text-[17px]">{mission.text}</p>

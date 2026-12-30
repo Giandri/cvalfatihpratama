@@ -26,7 +26,7 @@ export default function KlienPage() {
             <Reveal
               key={client}
               delay={Math.min(index * 0.015, 0.3)}
-              className="flex gap-4 border-b border-black/10 pb-3"
+              className="flex gap-4 border-b border-ink/10 pb-3"
             >
               <span className="font-mono text-sm tabular-nums text-ink/45">
                 {String(index + 1).padStart(2, "0")}

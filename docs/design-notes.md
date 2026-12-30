@@ -12,18 +12,18 @@ Catatan hidup untuk token visual, status aset, dan keputusan. Perbarui setiap ta
 
 | Token | Nilai | Pemakaian di desain |
 |---|---|---|
-| `mint` | `#08DEAA` | Section Visi & Misi, tombol aksen, kotak panah |
-| `mint-light` | `#B5F5E6` | Tombol panah nonaktif carousel legalitas |
-| `blue` | `#013098` | Garis bawah baris aktif drawer Layanan |
-| `ink` | `#000000` | Navbar, section Bidang Keahlian, teks utama, kotak panah hitam |
+| `mint` | `#90CB35` | Lime dari logo (`icon.jpeg`): Section Visi & Misi, tombol aksen, kotak panah |
+| `mint-light` | `#E3F2CC` | Tombol panah nonaktif carousel legalitas |
+| `blue` | `#112530` | Navy dari logo: garis bawah baris aktif drawer Layanan, focus ring |
+| `ink` | `#112530` | Navy dari logo: teks utama, navbar, section Bidang Keahlian, tombol panah |
 | `paper` | `#EFEEE9` | Kanvas halaman & latar footer |
 | `white` | `#FFFFFF` | Kartu section |
 | `stone` | `#E1E0DB` | Kartu Bidang Keahlian & kartu Legalitas |
 | `muted` | `#5F5F5F` | Teks sekunder (pengganti abu desain agar lolos kontras) |
 
 Kontras (dihitung):
-- `ink` di atas `mint` ≈ 12.0:1 ✔ · **putih di atas `mint` ≈ 1.7:1 ✘ dilarang**.
-- `mint` di atas putih ≈ 1.7:1 ✘ → mint hanya latar/tombol dengan teks hitam.
+- `ink` di atas `mint` ≈ 8.1:1 ✔ · **putih di atas `mint` ≈ 1.95:1 ✘ dilarang**.
+- `mint` di atas putih ≈ 1.95:1 ✘ → mint hanya latar/tombol dengan teks `ink`.
 - `blue` di atas putih ≈ 11.2:1 ✔ · `ink` di atas `white`/`paper`/`stone` ✔.
 - `muted #5F5F5F` di atas `paper` ≈ 5.9:1 ✔ (abu desain yang lebih terang gagal AA).
 - Teks di atas foto: wajib overlay gelap (gradien hitam ≥50% di area teks).
@@ -88,3 +88,4 @@ Pola gerak yang diambil: smooth scroll Lenis, elemen/teks reveal saat scroll, an
 | 30-12-2026 | Footer bottom bar hanya `© 2026 CV Al-Fatih Pratama` di kiri; header memakai logo transparan + teks brand | Feedback pemilik via Agentation |
 | 30-12-2026 | Transisi diperlambat: cover 0.8s, hold 420ms, reveal 0.9s; liquid ditenangkan: `numOctaves 1`, `baseFrequency 0.005 0.009` (anim 5s), `scale 34` | Feedback pemilik: "lebih pelan, liquid jangan terlalu rame" |
 | 30-12-2026 | Liquid jadi gelembung bulat menonjol: goo filter (blur + alpha threshold) + 6 gelembung per panel (`liquid-bubble` pulse) di tepi dalam, displacement halus scale 20 | Feedback pemilik: "agak liquid gelembung bulat menonjol reveal" |
+| 30-12-2026 | Palet diselaraskan dengan logo (`icon.jpeg`): `mint` lime `#90CB35`, `mint-light #E3F2CC`, `ink`/`blue` navy `#112530`; header glass navy; dotted glow hero lime; garis `border-ink` | Permintaan pemilik: "sesuaikan warna temanya dengan logo" |

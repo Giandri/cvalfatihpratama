@@ -66,7 +66,7 @@ export default function LayananPage() {
               <Reveal
                 key={item}
                 delay={index * 0.03}
-                className="flex gap-4 border-b border-black/10 pb-4"
+                className="flex gap-4 border-b border-ink/10 pb-4"
               >
                 <span className="font-mono text-sm tabular-nums text-ink/50">
                   {String(index + 1).padStart(2, "0")}

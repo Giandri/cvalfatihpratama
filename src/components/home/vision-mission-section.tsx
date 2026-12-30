@@ -15,7 +15,7 @@ function RowLine() {
   return (
     <motion.span
       aria-hidden="true"
-      className="absolute left-0 top-0 h-px w-full origin-left bg-black/25"
+      className="absolute left-0 top-0 h-px w-full origin-left bg-ink/25"
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, amount: 0.6 }}
@@ -46,13 +46,13 @@ export function VisionMissionSection() {
             </p>
           </div>
 
-          <div className="border-t border-black/20 pt-6">
+          <div className="border-t border-ink/20 pt-6">
             <p className="font-mono text-eyebrow uppercase text-ink/60">Misi</p>
             <ol className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {company.missions.map((mission) => (
                 <li
                   key={mission.number}
-                  className="flex gap-3.5 border-b border-black/10 pb-3 text-[15px] leading-relaxed md:text-base"
+                  className="flex gap-3.5 border-b border-ink/10 pb-3 text-[15px] leading-relaxed md:text-base"
                 >
                   <span className="pt-1 font-mono text-xs tabular-nums text-ink/55">
                     {mission.number}
@@ -65,15 +65,15 @@ export function VisionMissionSection() {
         </Reveal>
       </div>
 
-      <div className="mt-14 border-b border-black/25 md:mt-20">
-        <div className="relative grid gap-4 border-t border-black/25 py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:py-10">
+      <div className="mt-14 border-b border-ink/25 md:mt-20">
+        <div className="relative grid gap-4 border-t border-ink/25 py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:py-10">
           <RowLine />
           <p className="max-w-[240px] text-sm leading-relaxed text-ink/75 md:pt-3 md:text-[15px]">
             {stats.foundedLabel}
           </p>
           <StatCounter value={2018} numberClassName={numberClassName} />
         </div>
-        <div className="relative grid gap-4 border-t border-black/25 py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:py-10">
+        <div className="relative grid gap-4 border-t border-ink/25 py-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:py-10">
           <p className="max-w-[240px] text-sm leading-relaxed text-ink/75 md:pt-3 md:text-[15px]">
             {stats.clientsLabel}
           </p>
