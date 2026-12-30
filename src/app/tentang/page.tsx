@@ -19,7 +19,14 @@ export const metadata: Metadata = {
 export default function TentangPage() {
   return (
     <PageContainer>
-      <PageIntro eyebrow={homeCopy.about.eyebrow} title={homeCopy.about.title} />
+      <PageIntro
+        eyebrow={homeCopy.about.eyebrow}
+        title={homeCopy.about.title}
+        image={{
+          src: "/assets/photos/about.jpg",
+          alt: "Area penimbunan pasir dengan menara di lokasi tambang",
+        }}
+      />
 
       <Section theme="white">
         <div className="max-w-3xl space-y-6">
