@@ -16,7 +16,14 @@ export const metadata: Metadata = {
 export default function ProjectPage() {
   return (
     <PageContainer>
-      <PageIntro eyebrow="PROJECT" title="Project & Lingkup Pekerjaan">
+      <PageIntro
+        eyebrow="PROJECT"
+        title="Project & Lingkup Pekerjaan"
+        backgroundImage={{
+          src: "/assets/photos/layanan-keteknikan.jpg",
+          alt: "Anjungan dan rig bor di lokasi kerja",
+        }}
+      >
         <p>
           Lingkup pekerjaan dokumen pertambangan dan kegiatan keteknikan yang kami tangani
           untuk perusahaan pertambangan dan mitra industri.
