@@ -24,9 +24,13 @@ export function ExpertsSection() {
         </Reveal>
       </div>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-5">
+      <div className="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-14 lg:grid-cols-3 lg:gap-5 [&::-webkit-scrollbar]:hidden">
         {experts.slice(0, 3).map((expert, index) => (
-          <Reveal key={expert.name} delay={index * 0.08}>
+          <Reveal
+            key={expert.name}
+            delay={index * 0.08}
+            className="w-[78vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+          >
             <ExpertCard expert={expert} variant="compact" />
           </Reveal>
         ))}
