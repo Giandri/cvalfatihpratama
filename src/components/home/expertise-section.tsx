@@ -1,7 +1,6 @@
 import { Drill, FileText, Layers, Map, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { ArrowLink } from "@/components/ui/arrow-link";
-import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { homeCopy, type ExpertiseIcon } from "@/content/home";
@@ -16,20 +15,18 @@ const icons: Record<ExpertiseIcon, LucideIcon> = {
 export function ExpertiseSection() {
   return (
     <Section theme="ink" className="relative isolate overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[var(--radius-card)]">
-        <DottedGlowBackground
-          className="[mask-image:linear-gradient(to_top,black_20%,transparent_100%)] motion-reduce:hidden"
-          opacity={0.9}
-          gap={8}
-          radius={2}
-          color="rgba(144,203,53,0.6)"
-          glowColor="rgba(144,203,53,0.95)"
-          backgroundOpacity={0}
-          speedMin={0.3}
-          speedMax={1.5}
-          speedScale={1}
-        />
-      </div>
+      {/* Pola titik statis (CSS, tanpa canvas/JS) agar section tetap ringan */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 rounded-[var(--radius-card)]"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, rgba(144,203,53,0.55) 1.4px, transparent 1.6px)",
+          backgroundSize: "8px 8px",
+          maskImage: "linear-gradient(to top, black 20%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to top, black 20%, transparent 100%)",
+        }}
+      />
 
       <div className="max-w-3xl">
         <Reveal>

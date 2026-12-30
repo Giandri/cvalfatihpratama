@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { animate, motion, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { animate, motion, useMotionValue, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { DottedGlowBackground } from "@/components/ui/dotted-glow-background";
 import { homeCopy } from "@/content/home";
@@ -31,6 +31,14 @@ export function Hero() {
   const bgRadius = useTransform(expand, [0, 1], [24, 0]);
 
   const dottedOpacity = useTransform(expand, [0, 1], [1, 0]);
+  const [dottedActive, setDottedActive] = useState(false);
+  useMotionValueEvent(shrink, "change", (value) => {
+    setDottedActive(value > 0.001);
+  });
+  useEffect(() => {
+    const value = shrink.get();
+    if (value > 0.001) setDottedActive(true);
+  }, [shrink]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -105,6 +113,7 @@ export function Hero() {
             speedMin={0.3}
             speedMax={1.5}
             speedScale={1}
+            paused={!dottedActive}
           />
         </motion.div>
       </motion.div>

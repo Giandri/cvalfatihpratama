@@ -34,6 +34,8 @@ type DottedGlowBackgroundProps = {
   speedMax?: number;
   /** global speed multiplier for all dots */
   speedScale?: number;
+  /** pause the animation loop (for hidden layers) */
+  paused?: boolean;
 };
 
 /**
@@ -59,6 +61,7 @@ export const DottedGlowBackground = ({
   speedMin = 0.4,
   speedMax = 1.3,
   speedScale = 1,
+  paused = false,
 }: DottedGlowBackgroundProps) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -151,75 +154,72 @@ export const DottedGlowBackground = ({
   useEffect(() => {
     const el = canvasRef.current;
     const container = containerRef.current;
-    if (!el || !container) return;
+    if (!el || !container || paused) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = el.getContext("2d");
     if (!ctx) return;
 
     let raf = 0;
     let stopped = false;
-    let isVisible = true;
+    let isVisible = false;
+    let pageVisible = !document.hidden;
+    let lastDraw = 0;
+    let size = { width: 0, height: 0 };
+    let dots: { x: number; y: number; phase: number; speed: number }[] = [];
 
-    const dpr = Math.min(Math.max(1, window.devicePixelRatio || 1), 2);
+    // 1x canvas is plenty for small dots and 4x cheaper than DPR 2 on retina.
+    const dpr = 1;
+
+    const regenDots = () => {
+      dots = [];
+      const { width, height } = size;
+      const cols = Math.ceil(width / gap) + 2;
+      const rows = Math.ceil(height / gap) + 2;
+      const min = Math.min(speedMin, speedMax);
+      const max = Math.max(speedMin, speedMax);
+      const span = Math.max(max - min, 0);
+      for (let i = -1; i < cols; i++) {
+        for (let j = -1; j < rows; j++) {
+          // offset every other row
+          const x = i * gap + (j % 2 === 0 ? 0 : gap * 0.5);
+          const y = j * gap;
+          const phase = Math.random() * Math.PI * 2;
+          const speed = min + Math.random() * span;
+          dots.push({ x, y, phase, speed });
+        }
+      }
+    };
 
     const resize = () => {
-      const { width, height } = container.getBoundingClientRect();
-      el.width = Math.max(1, Math.floor(width * dpr));
-      el.height = Math.max(1, Math.floor(height * dpr));
-      el.style.width = `${Math.floor(width)}px`;
-      el.style.height = `${Math.floor(height)}px`;
+      const rect = container.getBoundingClientRect();
+      size = { width: rect.width, height: rect.height };
+      el.width = Math.max(1, Math.floor(rect.width * dpr));
+      el.height = Math.max(1, Math.floor(rect.height * dpr));
+      el.style.width = `${Math.floor(rect.width)}px`;
+      el.style.height = `${Math.floor(rect.height)}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      regenDots();
     };
 
     const ro = new ResizeObserver(resize);
     ro.observe(container);
     resize();
 
-    // Precompute dot metadata for a medium-sized grid and regenerate on resize
-    let dots: { x: number; y: number; phase: number; speed: number }[] = [];
-
-    const regenDots = () => {
-      dots = [];
-      const { width, height } = container.getBoundingClientRect();
-      const cols = Math.ceil(width / gap) + 2;
-      const rows = Math.ceil(height / gap) + 2;
-      const min = Math.min(speedMin, speedMax);
-      const max = Math.max(speedMin, speedMax);
-      for (let i = -1; i < cols; i++) {
-        for (let j = -1; j < rows; j++) {
-          const x = i * gap + (j % 2 === 0 ? 0 : gap * 0.5); // offset every other row
-          const y = j * gap;
-          // Randomize phase and speed slightly per dot
-          const phase = Math.random() * Math.PI * 2;
-          const span = Math.max(max - min, 0);
-          const speed = min + Math.random() * span; // configurable rad/s
-          dots.push({ x, y, phase, speed });
-        }
-      }
-    };
-
-    const regenThrottled = () => {
-      regenDots();
-    };
-
-    regenDots();
-
-    let last = performance.now();
-
     const draw = (now: number) => {
-      if (stopped) return;
-      if (!isVisible) {
+      raf = 0;
+      if (stopped || !isVisible || !pageVisible) return;
+
+      // Throttle to ~30fps.
+      if (now - lastDraw < 28) {
         raf = requestAnimationFrame(draw);
         return;
       }
-      const dt = (now - last) / 1000; // seconds
-      last = now;
-      const { width, height } = container.getBoundingClientRect();
+      lastDraw = now;
 
+      const { width, height } = size;
       ctx.clearRect(0, 0, el.width, el.height);
-      ctx.globalAlpha = opacity;
 
-      // optional subtle background fade for depth (defaults to 0 = transparent)
       if (backgroundOpacity > 0) {
         const grad = ctx.createRadialGradient(
           width * 0.5,
@@ -234,64 +234,84 @@ export const DottedGlowBackground = ({
           1,
           `rgba(0,0,0,${Math.min(Math.max(backgroundOpacity, 0), 1)})`,
         );
-        ctx.fillStyle = grad as unknown as CanvasGradient;
+        ctx.fillStyle = grad;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // animate dots
-      ctx.save();
-      ctx.fillStyle = resolvedColor;
-
       const time = (now / 1000) * Math.max(speedScale, 0);
+
+      ctx.save();
+
+      // Pass 1: soft halos for bright dots (cheaper than per-dot shadowBlur).
+      ctx.fillStyle = resolvedGlowColor;
       for (let i = 0; i < dots.length; i++) {
         const d = dots[i];
-        // Linear triangle wave 0..1..0 for linear glow/dim
         const mod = (time * d.speed + d.phase) % 2;
-        const lin = mod < 1 ? mod : 2 - mod; // 0..1..0
-        const a = 0.25 + 0.55 * lin; // 0.25..0.8 linearly
-
-        // draw glow when bright
+        const lin = mod < 1 ? mod : 2 - mod;
+        const a = 0.25 + 0.55 * lin;
         if (a > 0.6) {
-          const glow = (a - 0.6) / 0.4; // 0..1
-          ctx.shadowColor = resolvedGlowColor;
-          ctx.shadowBlur = 6 * glow;
-        } else {
-          ctx.shadowColor = "transparent";
-          ctx.shadowBlur = 0;
+          ctx.globalAlpha = (a - 0.6) * 0.8 * opacity;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, radius * 2.2, 0, Math.PI * 2);
+          ctx.fill();
         }
+      }
 
+      // Pass 2: crisp dots.
+      ctx.fillStyle = resolvedColor;
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        const mod = (time * d.speed + d.phase) % 2;
+        const lin = mod < 1 ? mod : 2 - mod;
+        const a = 0.25 + 0.55 * lin;
         ctx.globalAlpha = a * opacity;
         ctx.beginPath();
         ctx.arc(d.x, d.y, radius, 0, Math.PI * 2);
         ctx.fill();
       }
+
       ctx.restore();
 
       raf = requestAnimationFrame(draw);
     };
 
-    const handleResize = () => {
-      resize();
-      regenThrottled();
+    const start = () => {
+      if (!raf && !stopped) {
+        lastDraw = 0;
+        raf = requestAnimationFrame(draw);
+      }
+    };
+
+    const stop = () => {
+      if (raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
+        isVisible = entries[0]?.isIntersecting ?? false;
+        if (isVisible && pageVisible) start();
+        else stop();
       },
-      { threshold: 0.1 },
+      { threshold: 0.01 },
     );
     observer.observe(container);
 
-    window.addEventListener("resize", handleResize);
-    raf = requestAnimationFrame(draw);
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      if (pageVisible && isVisible) start();
+      else stop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       stopped = true;
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", handleResize);
-      observer.disconnect();
+      stop();
       ro.disconnect();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, [
     gap,
@@ -303,6 +323,7 @@ export const DottedGlowBackground = ({
     speedMin,
     speedMax,
     speedScale,
+    paused,
   ]);
 
   return (
