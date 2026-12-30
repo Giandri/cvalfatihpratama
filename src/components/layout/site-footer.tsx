@@ -44,7 +44,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-ink/10 pt-5 font-mono text-xs text-muted-foreground md:mt-16 md:pt-6">
+        <div className="mt-9 flex justify-between flex-wrap items-center gap-x-2 gap-y-1 border-t border-ink/10 pt-5 font-mono text-xs text-muted-foreground md:mt-16 md:pt-6">
           <span>{homeCopy.footer.bottom.copyright}</span>
           <CookieSettingsButton />
         </div>

@@ -54,11 +54,11 @@ export default async function TentangPage() {
             </div>
           </div>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="order-first lg:order-none">
             <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-stone lg:aspect-[5/4]">
               <Image
-                src="/assets/gallery/galeri-07.jpg"
-                alt="Foto bersama tim lapangan di lokasi kerja"
+                src="/assets/photos/layanan-dokumen.jpg"
+                alt="Kegiatan layanan dokumentasi pertambangan di ruang rapat"
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="object-cover"
