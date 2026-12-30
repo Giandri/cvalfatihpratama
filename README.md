@@ -124,8 +124,11 @@ Open `http://localhost:3000` in a browser.
 | Script | What it does |
 | ------ | ------------ |
 | `npm run dev` | Start the Next.js development server on port 3000 |
-| `npm run build` | Create a production build |
-| `npm run start` | Serve the production build |
+| `npm run build` | Build for Cloudflare Workers with OpenNext (runs `build:next`, then bundles `.open-next/worker.js`) |
+| `npm run build:next` | Run the plain Next.js production build (`.next`) |
+| `npm run start` | Serve the plain Next.js build |
+| `npm run preview` | Build and preview the Worker locally with Wrangler |
+| `npm run deploy` | Build and deploy the Worker to Cloudflare |
 | `npm run typecheck` | Run `tsc --noEmit` |
 
 ### Configuration
@@ -191,11 +194,15 @@ There are no API routes or server actions. The contact form composes a text mess
 
 ## Deployment
 
-The site is a static Next.js build and can be deployed to Vercel or any host that supports Next.js 16.
+The site is deployed to Cloudflare Workers with OpenNext. `wrangler.jsonc` and `open-next.config.ts` are committed so Workers Builds does not run auto-migration on every build:
 
-- Set `NEXT_PUBLIC_SITE_URL` to the production origin so metadata, `robots.ts`, and `sitemap.ts` use the correct URL.
-- No API, Redis, or database services are required.
-- Run `npm run build` then `npm run start` (or let the host run the build) after configuring the environment variable.
+- Worker name: `cvalfatihpratama` — must match the Worker name in Cloudflare dashboard. Update the `name` in `wrangler.jsonc` if the Worker is renamed.
+- Build command: `npm run build` (runs `opennextjs-cloudflare build`, which calls `npm run build:next` internally).
+- Deploy command: `npx wrangler deploy` (or `npm run deploy`).
+- Bindings in `wrangler.jsonc`: `ASSETS` for `.open-next/assets` and `IMAGES` for `next/image` optimization. There is **no** `WORKER_SELF_REFERENCE` service binding and no R2 bucket, because every route is static and needs no ISR revalidation — deliberately avoiding Cloudflare error 10143 on first deploy.
+- `public/_headers` adds immutable caching for `/_next/static/*`.
+
+Set `NEXT_PUBLIC_SITE_URL` to the production origin so metadata, `robots.ts`, and `sitemap.ts` use the correct URL. No API, Redis, or database services are required.
 
 ## Notes
 
