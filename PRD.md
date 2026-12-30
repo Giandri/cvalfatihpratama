@@ -178,9 +178,10 @@ Pesan kunci: **"Bring Smart Solutions"** — *"Solusi Cerdas untuk Masa Depan Pe
 Prinsip: animasi **menjelaskan urutan**, tidak mengunci scroll dan tidak menunda bacaan. Semua animasi berjalan di klien setelah hidrasi.
 
 ### 8.1 Teknologi
-- `gsap` + `ScrollTrigger` untuk reveal, stagger, counter, scrub ringan.
-- `lenis` untuk smooth scroll; disinkronkan dengan ticker GSAP + `ScrollTrigger.update`.
-- Tidak ada library animasi lain. Ikon inline SVG.
+- `framer-motion` untuk reveal (`whileInView`), stagger, counter (`animate`/`useInView`), transisi drawer/panel, dan parallax ringan (`useScroll`/`useTransform`); `MotionConfig reducedMotion="user"`.
+- `lenis` (`autoRaf: true`) untuk smooth scroll; tidak dibuat saat `prefers-reduced-motion: reduce`.
+- Komponen UI: **shadcn/ui** (Radix + Tailwind, preset Nova/Radix) — Button, Card, Sheet, Carousel (Embla) — di `src/components/ui/` + ikon `lucide-react`. Komponen hasil generate shadcn jangan dihapus.
+- Tidak ada library animasi lain.
 
 ### 8.2 Tabel animasi
 | Section | Animasi | Mobile / reduced-motion |
@@ -199,7 +200,7 @@ Prinsip: animasi **menjelaskan urutan**, tidak mengunci scroll dan tidak menunda
 1. **Konten terlihat tanpa JS.** Jangan set `opacity: 0` di CSS awal. Sembunyikan sementara hanya oleh JS setelah hidrasi lalu animasikan; bila JS gagal konten tetap terbaca.
 2. **`prefers-reduced-motion: reduce`**: matikan Lenis, tween, scroll-linked, counter (langsung final), dan transform; carousel tetap fungsional. Wajib diuji.
 3. **Tanpa scroll-jacking**: jangan `preventDefault` wheel/touch, jangan kunci scroll, jangan pin > 1 layar; scroll selalu maju normal sampai footer.
-4. **Bersih-bersih**: semua ScrollTrigger dalam `gsap.context()` dan di-`revert()` saat unmount/route change (`cacheComponents` memakai `<Activity>` + StrictMode efek ganda).
+4. **Bersih-bersih**: animasi framer-motion memakai `whileInView` `once: true` + `data-reveal`; tidak ada listener/observer yatim saat unmount/route change (`cacheComponents` memakai `<Activity>` + StrictMode efek ganda). Tanpa JS, `<noscript>` memaksa `[data-reveal]` terlihat (`opacity:1; transform:none`).
 5. **Mobile**: matikan scrub/parallax berat (`gsap.matchMedia`); hanya reveal ringan.
 6. **Hover bukan satu-satunya pembawa informasi**; teks bisa diseleksi; animasi tidak menutupi tombol/tautan.
 7. Durasi acuan: reveal 0.6–0.9s `power2.out`; stagger 0.06–0.08s; counter 1.2s.
@@ -237,8 +238,8 @@ Prinsip: animasi **menjelaskan urutan**, tidak mengunci scroll dan tidak menunda
 ### Performa
 - Semua rute statis (SSG); tanpa data fetch runtime.
 - `next/image` untuk semua gambar (hero `priority`, sisanya lazy); `next/font` untuk font.
-- Animasi hanya di komponen klien yang membutuhkannya; `page.tsx` tetap Server Component.
-- Target: CLS < 0.1, LCP < 2.5s di 4G, JS awal rute beranda wajar (GSAP + ScrollTrigger + Lenis ≈ 100KB gz).
+- Animasi hanya di komponen klien yang membutuhkannya (`MotionProvider`, `Reveal`, section beranimasi, drawer, carousel); `page.tsx` tetap Server Component.
+- Target: CLS < 0.1, LCP < 2.5s di 4G, JS awal rute beranda wajar (framer-motion + Lenis + Embla).
 
 ### Aksesibilitas (WCAG 2.2 AA)
 - Skip-link; landmark `<header> <nav> <main> <footer>`; satu `<h1>` per halaman; urutan heading benar.
@@ -280,12 +281,16 @@ src/
   components/
     layout/site-header.tsx, site-footer.tsx, motion-provider.tsx
     motion/reveal.tsx, stat-counter.tsx
-    ui/section.tsx, section-heading.tsx, arrow-link.tsx, page-intro.tsx, service-drawer.tsx, expert-card.tsx, legal-card.tsx, legal-carousel.tsx
+    ui/  # shadcn: button.tsx, card.tsx, sheet.tsx, carousel.tsx (generate CLI)
+         # proyek: section.tsx, section-heading.tsx, arrow-link.tsx, page-intro.tsx,
+         #         page-container.tsx, service-drawer.tsx, expert-card.tsx,
+         #         legal-card.tsx, legal-carousel.tsx
     home/hero.tsx, about-section.tsx, vision-mission-section.tsx, expertise-section.tsx, services-section.tsx, experts-section.tsx, legality-section.tsx
   content/
     company.ts, services.ts, experts.ts, clients.ts, home.ts, nav.ts
   lib/
-    gsap.ts, site.ts
+    utils.ts (cn dari paket "cn"), site.ts
+components.json           # konfigurasi shadcn/ui (radix-nova)
 public/assets/
   brand/, photos/, experts/, docs/
 docs/
@@ -296,7 +301,7 @@ docs/
 Tipe data:
 ```ts
 // company.ts
-export type LegalItem = { id: string; label: string; value: string; note?: string };
+export type LegalItem = { id: string; label: string; value: string; note?: string; cardText: string };
 export type Company = {
   name: string; shortName: string; tagline: string; founded: string; // "2018-02-27"
   about: string[]; vision: string; missions: { number: string; text: string }[];
@@ -307,7 +312,7 @@ export type Company = {
 // services.ts
 export type ServiceGroup = { id: string; title: string; image: string; items: string[] }; // image: URL "/assets/..." atau ""
 // experts.ts
-export type Expert = { name: string; description: string; shortDescription?: string; photo: string };
+export type Expert = { name: string; cardName?: string; description: string; shortDescription?: string; photo: string };
 // home.ts
 export const homeCopy: Record<string, string>; // seluruh string Lampiran B
 // clients.ts

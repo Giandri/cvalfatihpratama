@@ -4,9 +4,9 @@
 
 **Goal:** Website company profile CV Al-Fatih Pratama — beranda satu halaman gulir beranimasi sesuai desain Figma awal (`docs/images/Al fatih pratama- Desktop.png`) + halaman detail — memakai data kanonik PDF, Next.js 16 statis.
 
-**Arsitektur:** Next.js App Router statis (semua rute SSG). Konten di `src/content/*.ts` (Lampiran A = data, Lampiran B = copy beranda); komponen presentasional di `src/components/`; animasi GSAP ScrollTrigger + Lenis hanya di komponen klien yang membutuhkannya.
+**Arsitektur:** Next.js App Router statis (semua rute SSG). Konten di `src/content/*.ts` (Lampiran A = data, Lampiran B = copy beranda); komponen presentasional di `src/components/`; UI memakai shadcn/ui (Radix) + lucide-react; animasi framer-motion + Lenis hanya di komponen klien lewat `MotionProvider`, `Reveal`, dan section beranimasi.
 
-**Tech stack:** Next.js 16.5.3, React 19.3.1, TypeScript strict, Tailwind CSS v4 (`@tailwindcss/turbopack`), `gsap`, `lenis`, `next/font/google` (default `Inter`), `next/image`.
+**Tech stack:** Next.js 16.5.3, React 19.3.1, TypeScript strict, Tailwind CSS v4 (`@tailwindcss/turbopack`), shadcn/ui (preset `radix-nova`: radix-ui, lucide-react, class-variance-authority, embla-carousel-react, tw-animate-css, `cn`, `shadcn`), `framer-motion`, `lenis`, `next/font/google` (Inter), `next/image`.
 
 **Spec:** `PRD.md` (konten kanonik Lampiran A & B; token & gerak §7–§8; batasan legal §9; konfirmasi pemilik §10).
 
@@ -14,14 +14,15 @@
 
 - Versi terkunci: `next@16.5.3`, `react@19.3.1`, `react-dom@19.3.1`, `tailwindcss@4.3.3`. Jangan upgrade/turunkan.
 - Baca `node_modules/next/dist/docs/` sebelum memakai API Next yang belum familiar. `next.config.ts` sudah berisi `cacheComponents: true`, `partialPrefetching: true`, `experimental.agentFeedback: true`, aturan loader CSS turbopack — **jangan diubah**.
-- Dependensi baru hanya `gsap` dan `lenis`. Tanpa framer-motion, three, react-icons, AOS, UI kit.
+- Dependensi hanya stack yang sudah terpasang: `framer-motion`, `lenis`, shadcn/ui (`radix-ui`, `lucide-react`, `class-variance-authority`, `embla-carousel-react`, `tw-animate-css`, `cn`, `shadcn`). Tanpa GSAP, AOS, framer lama, UI kit lain, form library.
+- Komponen shadcn (`src/components/ui/button.tsx`, `card.tsx`, `sheet.tsx`, `carousel.tsx`) jangan dihapus; `cn` diimpor dari `@/lib/utils`.
 - Tanpa backend/API route/form/CMS/auth. Kontak = tautan `tel:`, `wa.me`, `mailto:`, LinkedIn.
 - Wajib `next/font/google` dan `next/image`; tidak ada `<link>` font eksternal atau `<img>` mentah.
 - Token warna/font/radius/teks di `@theme` `src/app/globals.css`; komponen memakai kelas token, bukan hex ad-hoc.
 - Palet desain: `mint #08DEAA`, `mint-light #B5F5E6`, `blue #013098`, `ink #000000`, `paper #EFEEE9`, `white #FFFFFF`, `stone #E1E0DB`, `muted #5F5F5F`. Kontras PRD §7.1 wajib (putih di atas mint dilarang).
 - Konten: beranda = copy Lampiran B; detail = data Lampiran A. Dilarang mengarang. Dilarang memakai aset/logo/teks descycle (logo "DEscycle", foto stok). Dilarang menampilkan 8 halaman lampiran legal (halaman fisik PDF 15–22) dan **PDF 22 halaman lengkap dilarang masuk `public/`**.
 - Path aset di data = URL root-relative `/assets/...` (bukan `public/assets/...`).
-- Gerak: `prefers-reduced-motion: reduce` mematikan semua animasi; konten terlihat tanpa JS; tanpa scroll-jacking; tanpa pin > 1 layar; `gsap.context()` di-revert saat unmount.
+- Gerak: `prefers-reduced-motion: reduce` mematikan animasi (`MotionConfig reducedMotion="user"`, Lenis tidak dibuat, counter langsung final); konten terlihat tanpa JS (`<noscript>` memaksa `[data-reveal]` terlihat); tanpa scroll-jacking; tanpa pin > 1 layar; animasi memakai `whileInView` `once: true` / `useInView` dan bersih otomatis saat unmount.
 - Bahasa UI Indonesia. Slogan "Bring Smart Solutions" dan istilah teknis tetap Inggris.
 - Rute v1: `/`, `/tentang`, `/visi-misi`, `/layanan`, `/tenaga-ahli`, `/klien`, `/legalitas`, `/kontak`, `not-found`. `/dokumentasi` ditunda (PRD §10 #5).
 - Definisi selesai tiap task: `npm run typecheck` lulus + `npm run build` lulus (kecuali task yang menyatakan lain).
@@ -39,43 +40,43 @@
 ## Peta Progres
 
 **Fase 0 — Persiapan & data**
-- [ ] T1 — Inventaris desain & aset (`docs/design-notes.md`, `public/assets/`)
-- [ ] T2 — Isi konten kanonik (`src/content/*.ts`)
-- [ ] T3 — Pasang `gsap` + `lenis`, skrip `typecheck`
+- [x] T1 — Inventaris desain & aset (`docs/design-notes.md`, `public/assets/`)
+- [x] T2 — Isi konten kanonik (`src/content/*.ts`)
+- [x] T3 — Pasang dependensi UI & gerak (shadcn/ui, `framer-motion`, `lenis`), skrip `typecheck`
 
 **Fase 1 — Fondasi**
-- [ ] T4 — Token & base style (`src/app/globals.css`)
-- [ ] T5 — Lapisan gerak: `src/lib/gsap.ts` + `MotionProvider`
-- [ ] T6 — Primitif gerak: `Reveal`, `StatCounter`
-- [ ] T7 — Primitif UI: `Section`, `SectionHeading`, `ArrowLink`, `PageIntro`
-- [ ] T8 — `SiteHeader` (pill nav + menu mobile) & `SiteFooter`
-- [ ] T9 — Root layout: font, `lang="id"`, metadata, skip-link, provider, shell
-- [ ] T10 — `ServiceDrawer` (Layanan Kami)
+- [x] T4 — Token & base style (`src/app/globals.css`)
+- [x] T5 — Lapisan gerak: `MotionProvider` (Lenis + `MotionConfig`)
+- [x] T6 — Primitif gerak: `Reveal`, `StatCounter`
+- [x] T7 — Primitif UI: `Section`, `SectionHeading`, `ArrowLink`, `PageIntro`
+- [x] T8 — `SiteHeader` (pill nav + menu mobile) & `SiteFooter`
+- [x] T9 — Root layout: font, `lang="id"`, metadata, skip-link, provider, shell
+- [x] T10 — `ServiceDrawer` (Layanan Kami)
 
 **Fase 2 — Beranda**
-- [ ] T11 — Hero + `src/app/page.tsx`
-- [ ] T12 — Tentang Kami
-- [ ] T13 — Visi & Misi + statistik
-- [ ] T14 — Bidang Keahlian (4 kartu)
-- [ ] T15 — Layanan Kami (drawer + gambar)
-- [ ] T16 — Tenaga Ahli (3 kartu)
-- [ ] T17 — Legalitas Usaha (carousel kartu)
-- [ ] T18 — Rakit & verifikasi beranda
+- [x] T11 — Hero + `src/app/page.tsx`
+- [x] T12 — Tentang Kami
+- [x] T13 — Visi & Misi + statistik
+- [x] T14 — Bidang Keahlian (4 kartu)
+- [x] T15 — Layanan Kami (drawer + gambar)
+- [x] T16 — Tenaga Ahli (3 kartu)
+- [x] T17 — Legalitas Usaha (carousel kartu)
+- [x] T18 — Rakit & verifikasi beranda
 
 **Fase 3 — Halaman detail**
-- [ ] T19 — `/tentang`
-- [ ] T20 — `/visi-misi`
-- [ ] T21 — `/layanan`
-- [ ] T22 — `/tenaga-ahli`
-- [ ] T23 — `/klien`
-- [ ] T24 — `/legalitas`
-- [ ] T25 — `/kontak` + `not-found.tsx`
+- [x] T19 — `/tentang`
+- [x] T20 — `/visi-misi`
+- [x] T21 — `/layanan`
+- [x] T22 — `/tenaga-ahli`
+- [x] T23 — `/klien`
+- [x] T24 — `/legalitas`
+- [x] T25 — `/kontak` + `not-found.tsx`
 
 **Fase 4 — QA & penyelesaian**
 - [ ] T26 — QA gerak & reduced motion
 - [ ] T27 — QA responsif & tipografi 360/768/1024/1440
 - [ ] T28 — QA aksesibilitas
-- [ ] T29 — SEO: metadata, sitemap 8 rute, robots, JSON-LD
+- [x] T29 — SEO: metadata, sitemap 8 rute, robots, JSON-LD
 - [ ] T30 — Verifikasi akhir & pemutakhiran dokumen
 
 ---
@@ -106,14 +107,16 @@
 
 **Selesai jika:** `npx tsc --noEmit` lulus; hitungan benar (2 grup 11+9, 5 tenaga ahli, 64 klien, 5 misi, 5 legalitas); tidak ada string "DEscycle" / "reallygreatsite".
 
-### T3 — Pasang dependensi & skrip
-**Files:** `package.json`, `package-lock.json`.
+### T3 — Pasang dependensi UI & gerak (ruling: shadcn/ui + framer-motion)
+**Files:** `package.json`, `package-lock.json`, `components.json`, `src/lib/utils.ts`, `src/components/ui/*`.
 **Depends on:** —
 
-1. `npm install gsap lenis` (hanya dua paket ini).
-2. Tambah skrip `"typecheck": "tsc --noEmit"` di `package.json`.
+1. `npx shadcn@latest init -y -b radix -p nova --no-monorepo` (membuat `components.json`, `src/lib/utils.ts`, variabel CSS di `globals.css`; menambah paket shadcn/ui).
+2. `npx shadcn@latest add button card sheet carousel -y`.
+3. `npm install framer-motion lenis`.
+4. Tambah skrip `"typecheck": "tsc --noEmit"` di `package.json`.
 
-**Selesai jika:** `npm run typecheck` lulus; dependencies hanya bertambah `gsap` dan `lenis`.
+**Selesai jika:** `npm run typecheck` lulus; `components.json` + 4 komponen shadcn ada; dependencies hanya bertambah paket stack di atas (tanpa GSAP).
 
 ---
 
@@ -130,27 +133,25 @@
 
 **Selesai jika:** tidak ada hex hard-coded di luar `@theme`; `npm run build` lulus.
 
-### T5 — Lapisan gerak
-**Files:** buat `src/lib/gsap.ts`, `src/components/layout/motion-provider.tsx`.
+### T5 — Lapisan gerak (MotionProvider)
+**Files:** buat `src/components/layout/motion-provider.tsx`.
 **Depends on:** T3.
 
-1. `src/lib/gsap.ts` (`"use client"`): impor `gsap` + `ScrollTrigger` (`gsap/ScrollTrigger`); daftarkan plugin sekali; ekspor `{ gsap, ScrollTrigger }`.
-2. `MotionProvider` (`"use client"`, props `{ children: React.ReactNode }`):
-   - Di `useEffect`: jika `window.matchMedia("(prefers-reduced-motion: reduce)").matches` → jangan buat Lenis.
-   - Selain itu: `new Lenis({ autoRaf: false })`, `lenis.on("scroll", ScrollTrigger.update)`, `gsap.ticker.add((t) => lenis.raf(t * 1000))`, `gsap.ticker.lagSmoothing(0)`.
-   - Cleanup: lepas fungsi ticker dari `gsap.ticker`, `lenis.destroy()`. Provider tidak membuat ScrollTrigger; tiap komponen membuat & merevert `gsap.context()` sendiri.
-   - Jangan `preventDefault` scroll; jangan matikan scrollbar.
+1. `MotionProvider` (`"use client"`, props `{ children: React.ReactNode }`, dibungkus `<MotionConfig reducedMotion="user">`).
+2. Di `useEffect`: jika `window.matchMedia("(prefers-reduced-motion: reduce)").matches` → jangan buat Lenis.
+3. Selain itu: `new Lenis({ autoRaf: true })`; cleanup `lenis.destroy()`.
+4. Jangan `preventDefault` scroll; jangan matikan scrollbar.
 
-**Selesai jika:** dengan reduced motion tidak ada Lenis; navigasi bolak-balik tidak menumpuk ticker/instance Lenis.
+**Selesai jika:** dengan reduced motion tidak ada Lenis (`<html>` tanpa kelas `lenis`); navigasi bolak-balik tidak menumpuk instance Lenis.
 
 ### T6 — Primitif gerak
 **Files:** buat `src/components/motion/reveal.tsx`, `stat-counter.tsx`.
 **Depends on:** T5.
 
-1. `Reveal({ children, className, delay = 0 })` (`"use client"`): konten **dirender terlihat di server** (tanpa `opacity: 0` di markup/CSS awal). Di `useEffect` + `gsap.context`: bila reduced motion → return; set `autoAlpha: 0, y: 24`; `ScrollTrigger` `start: "top 85%", once: true` → tween ke `autoAlpha: 1, y: 0`, 0.7s `power2.out`, `delay`. Revert context saat cleanup.
-2. `StatCounter({ value, label, prefix = "", suffix = "" })`: angka final tampil di markup; jika bukan reduced motion → animasi 0 → value (1.2s, `snap: { value: 1 }`) saat masuk viewport sekali; `aria-label` berisi teks final (mis. "64+"); revert saat cleanup.
+1. `Reveal({ children, className, delay = 0, y = 24 })` (`"use client"`): `motion.div` dengan `data-reveal`, `initial={{ opacity: 0, y }}`, `whileInView={{ opacity: 1, y: 0 }}`, `viewport={{ once: true, amount: 0.2, margin: "0px 0px -8% 0px" }}`, 0.7s ease `[0.22,1,0.36,1]`; konten terbaca tanpa JS lewat `<noscript>` di layout.
+2. `StatCounter({ value, label?, suffix = "" })`: angka final tampil di markup; jika bukan reduced motion → `animate(0, value, { duration: 1.2, onUpdate })` saat `useInView` (`once: true`) pertama kali; `aria-label` berisi teks final (mis. "64+"); `useReducedMotion()` dari framer-motion.
 
-**Selesai jika:** tanpa JS kedua komponen menampilkan konten; reduced motion langsung final; `ScrollTrigger.getAll().length` kembali setelah unmount.
+**Selesai jika:** tanpa JS kedua komponen menampilkan konten; reduced motion langsung final.
 
 ### T7 — Primitif UI
 **Files:** buat `src/components/ui/section.tsx`, `section-heading.tsx`, `arrow-link.tsx`, `page-intro.tsx`.
@@ -371,7 +372,7 @@ Semua halaman detail: Server Component, `PageIntro` di atas, section memakai `Se
 
 1. Emulasi `prefers-reduced-motion: reduce` di DevTools, jelajahi semua rute: tidak ada Lenis/transform/counter berjalan; semua konten tampil; carousel legalitas tetap bisa digeser.
 2. Nonaktifkan JS (blokir bundle): semua teks konten tetap terbaca (tidak ada `opacity: 0` permanen).
-3. Navigasi bolak-balik beranda ↔ detail 5×: `ScrollTrigger.getAll().length` stabil (cek di console dev); animasi tidak ganda; tidak ada error console.
+3. Navigasi bolak-balik beranda ↔ detail 5×: tidak ada error console, tidak ada elemen `[data-reveal]` yang tertinggal `opacity: 0` di viewport.
 4. Gulir cepat sampai footer selalu mulus; tidak ada scroll-jacking; tidak ada pin > 1 layar.
 5. Emulasi sentuh/mobile: parallax/scrub berat mati.
 
@@ -422,3 +423,17 @@ Semua halaman detail: Server Component, `PageIntro` di atas, section memakai `Se
 5. Commit pekerjaan (termasuk `TASKS.md` dan `AGENTS.md` bila berubah) tanpa mengubah blok terkelola Next.js.
 
 **Selesai jika:** semua kotak PRD §13 terbukti; working tree bersih setelah commit.
+
+---
+
+## Catatan Pelaksanaan (30 Des 2026)
+
+**Ruling — ganti stack gerak/UI ke shadcn/ui + framer-motion:** pemilik meminta shadcn/ui dan framer motion. GSAP dibatalkan; diganti `framer-motion` (`lenis` tetap untuk smooth scroll). Konsekuensi: `MotionProvider` = `MotionConfig reducedMotion="user"` + Lenis `autoRaf`; `Reveal`/`StatCounter`/drawer/carousel memakai framer-motion; `src/lib/gsap.ts` tidak dibuat. Biaya bila salah: kecil (belum ada kode GSAP).
+**Ruling — preset shadcn `radix-nova`:** CLI menambah paket `cn` (dipakai komponen hasil generate) dan `shadcn` (import `shadcn/tailwind.css`); dipertahankan karena dipakai. `src/lib/utils.ts` = re-export `cn`.
+**Ruling — halaman detail T19–T25 ikut dibuat:** dieksekusi sekaligus (bukan folder kosong) agar semua tautan berfungsi; memakai pola komponen beranda.
+**Bukti verifikasi:**
+- `npm run typecheck` → lulus. `npm run build` → lulus; 13 halaman statis (8 rute + 404 + robots + sitemap).
+- `next start -p 3105`: semua rute 200, rute tak dikenal 404, `/sitemap.xml` & `/robots.txt` 200.
+- Browser (agent-browser, 1440×900 & 390×844): tanpa overflow horizontal di 8 rute; 1 `<h1>` per halaman; drawer Layanan membuka 11/9 item; carousel legalitas bergeser & tombol nonaktif benar; menu mobile buka/tutup (`Esc`) berfungsi; reduced motion: Lenis nonaktif, konten terlihat, counter final.
+**Sisa:** T26 (uji no-JS & navigasi bolak-balik 5×), T27 (uji 360/768/1024), T28 (audit aksesibilitas penuh), T30 (review & commit akhir).
+**Placeholder yang menunggu pemilik:** logo, foto hero, foto tentang, foto layanan ×2, 5 foto tenaga ahli, PDF publik tanpa lampiran.

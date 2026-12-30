@@ -1,0 +1,74 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type ArrowLinkVariant = "on-light" | "on-dark";
+
+const variants: Record<ArrowLinkVariant, { label: string; arrow: string }> = {
+  "on-light": {
+    label: "bg-mint text-ink hover:bg-mint/85",
+    arrow: "bg-ink text-white",
+  },
+  "on-dark": {
+    label: "bg-white text-ink hover:bg-white/90",
+    arrow: "bg-mint text-ink",
+  },
+};
+
+type ArrowLinkProps = {
+  href: string;
+  children: string;
+  variant?: ArrowLinkVariant;
+  external?: boolean;
+  className?: string;
+};
+
+export function ArrowLink({
+  href,
+  children,
+  variant = "on-light",
+  external = false,
+  className,
+}: ArrowLinkProps) {
+  const styles = variants[variant];
+  const content = (
+    <>
+      <span
+        className={cn(
+          "inline-flex h-11 items-center rounded-[var(--radius-control)] px-5 text-[13px] font-medium uppercase tracking-[0.08em] transition-colors",
+          styles.label,
+        )}
+      >
+        {children}
+      </span>
+      <span
+        aria-hidden="true"
+        className={cn(
+          "inline-flex size-11 items-center justify-center rounded-[var(--radius-control)] transition-transform duration-300 group-hover:translate-x-1",
+          styles.arrow,
+        )}
+      >
+        <ArrowUpRight className="size-4" />
+      </span>
+    </>
+  );
+
+  const classes = cn(
+    "group inline-flex w-fit items-center gap-1.5 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue",
+    className,
+  );
+
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={classes}>
+      {content}
+    </Link>
+  );
+}

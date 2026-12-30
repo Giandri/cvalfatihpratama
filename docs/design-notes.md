@@ -75,3 +75,6 @@ Pola gerak yang diambil: smooth scroll Lenis, elemen/teks reveal saat scroll, an
 | 30-12-2026 | Email footer desain salah ketik → pakai `cvalfatihpratama19@gmail.com` | PDF A.1 |
 | 30-12-2026 | Font default `Inter` | Desain sans grotesque; nama font Figma belum diketahui |
 | 30-12-2026 | Tombol unduh PDF hanya jika PDF publik tersedia (`contact.pdf` bukan null) | Menghindari menyebarkan lampiran legal |
+| 30-12-2026 | Stack UI/gerak: shadcn/ui (preset `radix-nova`) + `framer-motion` + `lenis`; GSAP batal | Permintaan pemilik saat eksekusi |
+| 30-12-2026 | Font web: `Inter` (weights 400/500/600) via `next/font/google` | Default sampai font Figma disebut |
+| 30-12-2026 | Implementasi: beranda 7 section + 7 halaman detail + 404 + sitemap/robots; placeholder SVG di `public/assets/photos/`; foto tenaga ahli = fallback inisial | Eksekusi TASKS fase 0–3; lihat bukti di `TASKS.md` Catatan Pelaksanaan |

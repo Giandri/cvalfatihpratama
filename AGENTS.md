@@ -67,9 +67,10 @@ Aturan proyek di bagian ini wajib diikuti agen dan **tidak boleh dihapus tanpa i
 - Server Component secara default. `"use client"` hanya untuk komponen yang butuh state/efek/animasi (header, provider gerak, primitif motion, drawer, carousel, section beranimasi). `page.tsx` dan `layout.tsx` tetap Server Component.
 - TypeScript strict: tanpa `any`, tanpa `@ts-ignore`; tipe konten di `src/content/` sesuai PRD §12. Path alias `@/*` → `src/*`.
 - Path aset di `src/content/*.ts` = URL root-relative `/assets/...` (bukan `public/assets/...`).
-- Dependensi baru hanya `gsap` dan `lenis`. Selain itu minta izin pemilik. Jangan memasang framer-motion, three, AOS, react-icons, UI kit, CMS client, atau form library.
-- Ikon = inline SVG. Gambar = `next/image` dengan `width/height` atau `fill` + `sizes`; file di `public/assets/`. Font = `next/font/google`; tidak ada `<link>` eksternal.
-- Tailwind v4: token di blok `@theme` `src/app/globals.css`. Dilarang hex/ukuran ad-hoc di JSX bila token tersedia; dilarang membuat `tailwind.config.js` gaya v3.
+- Dependensi UI/animasi proyek (dipilih pemilik): `framer-motion`, `lenis`, shadcn/ui (radix-ui, lucide-react, class-variance-authority, embla-carousel-react, tw-animate-css, paket `cn`, paket `shadcn`), terpasang lewat `components.json` (`style: radix-nova`). Jangan menambah library lain tanpa izin pemilik (tanpa GSAP, AOS, framer lama, UI kit lain, CMS client, form library).
+- Komponen shadcn hasil CLI di `src/components/ui/` (`button.tsx`, `card.tsx`, `sheet.tsx`, `carousel.tsx`) adalah milik proyek; boleh di-style ulang lewat `className`, jangan dihapus. Import `cn` dari `@/lib/utils`.
+- Ikon = `lucide-react` (atau inline SVG bila perlu). Gambar = `next/image` dengan `width/height` atau `fill` + `sizes`; file di `public/assets/` (SVG placeholder pakai `unoptimized`). Font = `next/font/google`; tidak ada `<link>` eksternal.
+- Tailwind v4: token di blok `@theme` `src/app/globals.css` (+ variabel shadcn di `:root`). Dilarang hex/ukuran ad-hoc di JSX bila token tersedia; dilarang membuat `tailwind.config.js` gaya v3.
 - Tanpa backend, API route, database, form handler, auth, CMS. Kontak hanya tautan `tel:`, `https://wa.me/...`, `mailto:`, LinkedIn.
 - Jangan upgrade/turunkan versi `next`, `react`, `react-dom`, `tailwindcss`; jangan sentuh `package-lock.json` selain lewat `npm install` paket yang diizinkan.
 - Jangan menyalin aset, logo, teks, atau warna milik descycle; hanya pola tata letak & gerak.
@@ -95,10 +96,10 @@ Aturan proyek di bagian ini wajib diikuti agen dan **tidak boleh dihapus tanpa i
 - Peta tema beranda: Hero = foto dalam bingkai paper; Tentang = white; Visi & Misi = mint; Bidang Keahlian = ink; Layanan Kami = white; Tenaga Ahli = white; Legalitas = white; Footer = paper.
 - Header pill `ink` melayang; tombol aksi = label kotak sudut bulat + kotak panah terpisah (`ArrowLink`: `on-light` mint+ink, `on-dark` putih+mint); kartu `stone` untuk Bidang Keahlian & Legalitas; radius kartu 24px.
 - Font default `Inter` via `next/font/google` sampai pemilik menyebut font Figma.
-- `prefers-reduced-motion: reduce` = semua animasi mati (Lenis tidak dibuat, tween/counter/animasi statis). Wajib diuji.
-- Konten harus terbaca tanpa JS: jangan set `opacity: 0` di CSS awal; sembunyikan hanya lewat JS setelah hidrasi lalu animasikan.
+- `prefers-reduced-motion: reduce` = semua animasi mati: `MotionProvider` tidak membuat Lenis, `MotionConfig reducedMotion="user"` aktif, `StatCounter` langsung final. Wajib diuji.
+- Konten harus terbaca tanpa JS: jangan set `opacity: 0` di CSS awal; sembunyikan hanya lewat `initial` framer-motion; `<noscript>` di layout memaksa `[data-reveal]` dan turunannya `opacity:1; transform:none`.
 - Tanpa scroll-jacking: jangan `preventDefault` wheel/touch, jangan kunci scroll, pin maksimum 1 layar, scroll selalu bisa mencapai footer.
-- Setiap GSAP/ScrollTrigger wajib dalam `gsap.context()` dan di-`revert()` saat unmount; gunakan `gsap.matchMedia` untuk mematikan scrub berat di mobile.
+- Animasi framer-motion memakai `whileInView` `once: true` (komponen `Reveal`) atau `useInView`; jangan bikin animasi yang bergantung pada GSAP/ScrollTrigger (tidak dipakai di proyek ini). Hindari cabang `useReducedMotion()` yang mengubah markup awal (risiko hydration mismatch) — andalkan `MotionConfig reducedMotion="user"`; `useReducedMotion` hanya untuk efek setelah mount.
 - Carousel legalitas: tombol `‹` `›` bisa dioperasikan keyboard, nonaktif saat di ujung (warna `mint-light`), swipe tetap jalan; tanpa JS tetap bisa digulir horizontal.
 - Hover bukan satu-satunya pembawa informasi. Teks harus bisa diseleksi. Animasi tidak boleh menutupi tombol/tautan.
 - Z-index: header di atas konten; tidak ada elemen animasi yang menangkap klik.
