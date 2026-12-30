@@ -88,7 +88,7 @@ export function LegalCards({ items }: LegalCardsProps) {
                   type="button"
                   aria-label="Tutup pembaca PDF"
                   onClick={close}
-                  className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition-colors hover:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-ink/5 text-ink transition-colors hover:bg-ink/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
                 >
                   <X className="size-4" />
                 </button>
@@ -107,7 +107,7 @@ export function LegalCards({ items }: LegalCardsProps) {
                   href={active.pdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-eyebrow font-medium uppercase tracking-[0.08em] text-ink underline decoration-ink/40 underline-offset-4 transition-colors hover:decoration-ink"
+                  className="inline-flex h-11 items-center gap-2 rounded-full border border-ink/10 bg-white px-4 font-mono text-eyebrow font-medium uppercase tracking-[0.08em] text-ink transition-colors hover:bg-ink/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue"
                 >
                   <FileText aria-hidden="true" className="size-4" />
                   Buka di tab baru
@@ -151,7 +151,7 @@ export function LegalCards({ items }: LegalCardsProps) {
                 />
               </span>
 
-              <span className="absolute top-4 right-4 z-20 inline-flex items-center gap-1 rounded-full bg-ink/70 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-white backdrop-blur-sm">
+              <span className="absolute top-4 right-4 z-20 inline-flex items-center gap-1 rounded-full bg-ink/70 px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-white backdrop-blur-sm sm:px-2.5 sm:py-1 sm:text-[10px]">
                 <FileText aria-hidden="true" className="size-3" />
                 PDF
               </span>
@@ -183,7 +183,7 @@ export function LegalCards({ items }: LegalCardsProps) {
                 <span className="mt-5 block">
                   <motion.span
                     layoutId={`legal-cta-${item.id}-${id}`}
-                    className="inline-flex w-fit items-center gap-1.5 rounded-full bg-mint px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-ink"
+                    className="inline-flex h-11 w-fit items-center gap-2 rounded-full bg-mint px-5 font-mono text-xs font-medium uppercase tracking-[0.06em] text-ink sm:h-auto sm:gap-1.5 sm:px-4 sm:py-2 sm:text-[11px]"
                   >
                     Buka PDF
                     <ArrowRight aria-hidden="true" className="size-3.5" />
