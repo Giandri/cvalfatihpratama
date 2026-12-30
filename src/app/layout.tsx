@@ -39,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[data-reveal],[data-reveal] *{opacity:1!important;transform:none!important}`}</style>
         </noscript>
+        <link rel="preload" as="image" href="/assets/brand/logo-icon.png" />
         <a
           href="#konten"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"

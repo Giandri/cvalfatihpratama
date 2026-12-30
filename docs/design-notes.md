@@ -53,7 +53,7 @@ Pola gerak yang diambil: smooth scroll Lenis, elemen/teks reveal saat scroll, an
 
 | Aset | Lokasi target | Status 30 Des 2026 |
 |---|---|---|
-| Logo | `public/assets/brand/` | Belum ada (desain memakai logo "DEscycle" — placeholder). Sementara: wordmark teks "CV Al-Fatih Pratama". |
+| Logo | `public/assets/brand/logo-icon.png` | **Ada (30 Des 2026):** PNG 512×512 transparan, cutout latar putih dari `src/app/icon.jpeg`. Dipakai di transisi halaman (preload di layout). Header masih wordmark teks. |
 | Foto hero | `public/assets/photos/hero.*` | Belum ada (desain: foto stok e-waste descycle). Sementara: placeholder berlabel. |
 | Foto Tentang | `public/assets/photos/about.*` | Belum ada (desain: foto stok pekerja pabrik). |
 | Foto Layanan ×2 | `public/assets/photos/layanan-dokumen.*`, `layanan-keteknikan.*` | Belum ada (desain: foto gulungan logam). |
@@ -78,4 +78,5 @@ Pola gerak yang diambil: smooth scroll Lenis, elemen/teks reveal saat scroll, an
 | 30-12-2026 | Stack UI/gerak: shadcn/ui (preset `radix-nova`) + `framer-motion` + `lenis`; GSAP batal | Permintaan pemilik saat eksekusi |
 | 30-12-2026 | Font web: `Inter` (weights 400/500/600) via `next/font/google` | Default sampai font Figma disebut |
 | 30-12-2026 | Implementasi: beranda 7 section + 7 halaman detail + 404 + sitemap/robots; placeholder SVG di `public/assets/photos/`; foto tenaga ahli = fallback inisial | Eksekusi TASKS fase 0–3; lihat bukti di `TASKS.md` Catatan Pelaksanaan |
-| 30-12-2026 | Transisi antar halaman: tirai 2 panel (kiri `ink`, kanan `mint`), tutup 0.55s → navigasi → buka 0.65s, ease-in-out `[0.76,0,0.24,1]`; `PageTransition` + `TransitionLink` | Permintaan pemilik; berbasis framer-motion |
+| 30-12-2026 | Transisi antar halaman: tirai 2 panel **sama-sama `ink`** + efek **liquid** (SVG `feTurbulence` + `feDisplacementMap` scale 56, animasi `baseFrequency`) + logo transparan `/assets/brand/logo-icon.png` di tengah (tahan min. 380ms); tutup 0.55s, buka 0.65s, ease-in-out `[0.76,0,0.24,1]`; `PageTransition` + `TransitionLink` | Permintaan pemilik (revisi warna sama, liquid, logo) |
+| 30-12-2026 | Logo transparan dibuat dari `src/app/icon.jpeg` → `public/assets/brand/logo-icon.png` (flood-fill latar putih dari tepi, tepi di-feather, resize 512px) | `icon.jpeg` JPEG berlatar putih; permintaan pemilik logo transparan |

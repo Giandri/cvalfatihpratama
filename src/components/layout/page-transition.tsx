@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, type Variants } from "framer-motion";
 
@@ -33,7 +34,10 @@ export function usePageTransition() {
 const EASE = [0.76, 0, 0.24, 1] as const;
 const COVER_SECONDS = 0.55;
 const REVEAL_SECONDS = 0.65;
-const SAFETY_REVEAL_MS = 3000;
+const MIN_HOLD_MS = 380; // logo tetap terlihat di tengah sebelum tirai membuka
+const SAFETY_REVEAL_MS = 3200;
+
+const LIQUID_FILTER = "url(#liquid-curtain)";
 
 const leftVariants: Variants = {
   on: { x: "0%", transition: { duration: COVER_SECONDS, ease: EASE } },
@@ -55,7 +59,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const phaseRef = useRef<Phase>("idle");
   const pendingHref = useRef<string | null>(null);
-  const awaitingPathname = useRef(false);
+  const routeReady = useRef(false);
+  const coveredAt = useRef(0);
+  const revealTimer = useRef<number | null>(null);
   const prevPathname = useRef(pathname);
 
   const updatePhase = useCallback((next: Phase) => {
@@ -63,90 +69,92 @@ export function PageTransition({ children }: { children: ReactNode }) {
     setPhase(next);
   }, []);
 
+  const clearRevealTimer = useCallback(() => {
+    if (revealTimer.current !== null) {
+      window.clearTimeout(revealTimer.current);
+      revealTimer.current = null;
+    }
+  }, []);
+
+  const scheduleReveal = useCallback(() => {
+    if (!routeReady.current || phaseRef.current !== "covered") return;
+    clearRevealTimer();
+    const wait = Math.max(0, MIN_HOLD_MS - (performance.now() - coveredAt.current));
+    revealTimer.current = window.setTimeout(() => {
+      revealTimer.current = null;
+      if (phaseRef.current === "covered") updatePhase("revealing");
+    }, wait);
+  }, [clearRevealTimer, updatePhase]);
+
   const start = useCallback(
     (href: string) => {
       if (phaseRef.current !== "idle") return false;
       if (typeof window === "undefined" || prefersReducedMotion()) return false;
       pendingHref.current = href;
+      routeReady.current = false;
       updatePhase("covering");
       return true;
     },
     [updatePhase],
   );
 
-  // Navigasi selesai (pathname berubah)
+  // Pathname berubah → rute siap dibuka
   useEffect(() => {
     if (prevPathname.current === pathname) return;
     prevPathname.current = pathname;
 
     if (phaseRef.current === "covered") {
-      awaitingPathname.current = false;
-      const raf = requestAnimationFrame(() => {
-        if (phaseRef.current === "covered") updatePhase("revealing");
-      });
-      return () => cancelAnimationFrame(raf);
+      routeReady.current = true;
+      scheduleReveal();
+      return;
     }
 
     // Navigasi di luar TransitionLink (mis. tombol back/forward browser)
     if (phaseRef.current === "idle" && typeof window !== "undefined" && !prefersReducedMotion()) {
       pendingHref.current = null;
-      awaitingPathname.current = false;
+      routeReady.current = true;
       updatePhase("covering");
     }
-  }, [pathname, updatePhase]);
+  }, [pathname, scheduleReveal, updatePhase]);
 
-  // Saat tertutup penuh: tunggu navigasi selesai, atau buka kembali (back/forward / fallback)
+  // Safety saat tertutup penuh (fallback bila navigasi tidak selesai)
   useEffect(() => {
     if (phase !== "covered") return;
-
-    let raf1 = 0;
-    let raf2 = 0;
-
-    if (!awaitingPathname.current) {
-      raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => {
-          if (phaseRef.current === "covered") updatePhase("revealing");
-        });
-      });
-    }
-
     const safety = window.setTimeout(() => {
       if (phaseRef.current === "covered") {
-        awaitingPathname.current = false;
+        clearRevealTimer();
         updatePhase("revealing");
       }
     }, SAFETY_REVEAL_MS);
-
     return () => {
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
       window.clearTimeout(safety);
+      clearRevealTimer();
     };
-  }, [phase, updatePhase]);
+  }, [phase, clearRevealTimer, updatePhase]);
 
   const handleAnimationComplete = useCallback(
     (definition: string) => {
       if (definition === "on" && phaseRef.current === "covering") {
         const href = pendingHref.current;
         pendingHref.current = null;
+        coveredAt.current = performance.now();
+        routeReady.current = !href;
+        updatePhase("covered");
 
         if (href) {
-          awaitingPathname.current = true;
-          updatePhase("covered");
           router.push(href);
         } else {
-          awaitingPathname.current = false;
-          updatePhase("covered");
+          scheduleReveal();
         }
         return;
       }
 
       if (definition === "off" && phaseRef.current === "revealing") {
-        awaitingPathname.current = false;
+        routeReady.current = false;
         updatePhase("idle");
       }
     },
-    [router, updatePhase],
+    [router, scheduleReveal, updatePhase],
   );
 
   const closed = phase === "covering" || phase === "covered";
@@ -160,17 +168,78 @@ export function PageTransition({ children }: { children: ReactNode }) {
           data-page-transition
           className="pointer-events-none fixed inset-0 z-[90] overflow-hidden"
         >
+          <svg aria-hidden="true" focusable="false" className="pointer-events-none absolute size-0">
+            <defs>
+              <filter
+                id="liquid-curtain"
+                x="-15%"
+                y="-10%"
+                width="130%"
+                height="120%"
+                colorInterpolationFilters="sRGB"
+              >
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.008 0.016"
+                  numOctaves="2"
+                  seed="7"
+                  result="noise"
+                >
+                  <animate
+                    attributeName="baseFrequency"
+                    dur="3s"
+                    values="0.008 0.016;0.013 0.026;0.008 0.016"
+                    repeatCount="indefinite"
+                  />
+                </feTurbulence>
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="noise"
+                  scale="56"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            </defs>
+          </svg>
+
           <motion.div initial="off" animate={closed ? "on" : "off"} className="h-full w-full">
             <motion.div
               data-panel="left"
               variants={leftVariants}
               onAnimationComplete={handleAnimationComplete}
-              className="absolute inset-y-0 left-0 w-1/2 bg-ink will-change-transform"
+              style={{ filter: LIQUID_FILTER }}
+              className="absolute -bottom-[8%] -left-[8%] -top-[8%] w-[64%] bg-ink will-change-transform"
             />
             <motion.div
               data-panel="right"
               variants={rightVariants}
-              className="absolute inset-y-0 right-0 w-1/2 bg-mint will-change-transform"
+              style={{ filter: LIQUID_FILTER }}
+              className="absolute -bottom-[8%] -right-[8%] -top-[8%] w-[64%] bg-ink will-change-transform"
+            />
+          </motion.div>
+
+          <motion.div
+            className="absolute inset-0 flex items-center justify-center"
+            initial={{ opacity: 0, scale: 0.82 }}
+            animate={
+              closed
+                ? {
+                    opacity: 1,
+                    scale: 1,
+                    transition: { delay: 0.24, duration: 0.36, ease: EASE },
+                  }
+                : { opacity: 0, scale: 1.12, transition: { duration: 0.2, ease: "easeIn" } }
+            }
+          >
+            <Image
+              src="/assets/brand/logo-icon.png"
+              alt=""
+              width={512}
+              height={512}
+              unoptimized
+              priority
+              className="size-20 drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)] sm:size-24"
             />
           </motion.div>
         </div>
