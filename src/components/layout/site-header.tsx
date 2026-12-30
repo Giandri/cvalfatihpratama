@@ -123,7 +123,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-4 lg:flex xl:gap-6">
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
             {navItems.map((item) => {
               const active = isActive(item.href);
               return (
@@ -132,8 +132,10 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "font-mono text-[11px] font-medium uppercase tracking-[0.1em] transition-colors hover:text-white xl:text-xs",
-                    active ? "text-mint" : "text-white/80",
+                    "rounded-full px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.1em] outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint xl:px-3.5 xl:text-xs",
+                    active
+                      ? "bg-white/10 text-mint"
+                      : "text-white/75 hover:bg-white/5 hover:text-white",
                   )}
                 >
                   {item.label}
@@ -178,7 +180,7 @@ export function SiteHeader() {
             >
               <nav
                 aria-label="Navigasi mobile"
-                className="border-t border-white/10 px-4 pb-4 pt-1 sm:px-5"
+                className="space-y-1 border-t border-white/10 px-3 pb-4 pt-2 sm:px-4"
               >
                 {navItems.map((item) => {
                   const active = isActive(item.href);
@@ -189,8 +191,10 @@ export function SiteHeader() {
                       aria-current={active ? "page" : undefined}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        "flex items-center justify-between border-b border-white/10 py-3.5 font-mono text-[13px] font-medium uppercase tracking-[0.1em] transition-colors hover:text-white",
-                        active ? "text-mint" : "text-white/80",
+                        "flex items-center justify-between rounded-xl px-3 py-3 font-mono text-[13px] font-medium uppercase tracking-[0.1em] transition-colors",
+                        active
+                          ? "bg-white/10 text-mint"
+                          : "text-white/80 hover:bg-white/5 hover:text-white",
                       )}
                     >
                       {item.label}
@@ -199,8 +203,9 @@ export function SiteHeader() {
                 })}
                 <Link
                   href={navCta.href}
+                  aria-current={isActive(navCta.href) ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className="mt-4 flex h-11 items-center justify-center rounded-[var(--radius-control)] bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink"
+                  className="mt-3 flex h-11 items-center justify-center rounded-[var(--radius-control)] bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink"
                 >
                   {navCta.label}
                 </Link>
