@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Reveal } from "@/components/motion/reveal";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { ExpertCard } from "@/components/ui/expert-card";
@@ -29,23 +30,39 @@ export default function TentangPage() {
       />
 
       <Section theme="white">
-        <div className="max-w-3xl space-y-6">
-          {company.about.map((paragraph, index) => (
-            <Reveal key={paragraph.slice(0, 24)} delay={index * 0.06}>
-              <p className="text-justify text-base leading-relaxed text-ink/80 md:text-[17px]">
-                {paragraph}
-              </p>
-            </Reveal>
-          ))}
-        </div>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14">
+          <div>
+            <div className="space-y-6">
+              {company.about.map((paragraph, index) => (
+                <Reveal key={paragraph.slice(0, 24)} delay={index * 0.06}>
+                  <p className="text-justify text-base leading-relaxed text-ink/80 md:text-[17px]">
+                    {paragraph}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
 
-        <div className="mt-12 flex flex-wrap gap-4">
-          <ArrowLink href="/layanan" variant="on-light">
-            LAYANAN
-          </ArrowLink>
-          <ArrowLink href="/legalitas" variant="on-light">
-            LEGALITAS
-          </ArrowLink>
+            <div className="mt-12 flex flex-wrap gap-4">
+              <ArrowLink href="/layanan" variant="on-light">
+                LAYANAN
+              </ArrowLink>
+              <ArrowLink href="/legalitas" variant="on-light">
+                LEGALITAS
+              </ArrowLink>
+            </div>
+          </div>
+
+          <Reveal delay={0.1}>
+            <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-stone lg:aspect-[5/4]">
+              <Image
+                src="/assets/gallery/galeri-07.jpg"
+                alt="Foto bersama tim lapangan di lokasi kerja"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </figure>
+          </Reveal>
         </div>
       </Section>
 
