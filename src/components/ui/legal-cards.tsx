@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, FileText, X } from "lucide-react";
 import { useOutsideClick } from "@/hooks/use-outside-click";
 import type { LegalItem } from "@/content/company";
 
@@ -132,14 +132,27 @@ export function LegalCards({ items }: LegalCardsProps) {
                   </dl>
                 </div>
 
-                <motion.button
-                  layoutId={`legal-cta-${active.id}-${id}`}
-                  type="button"
-                  onClick={close}
-                  className="mt-5 inline-flex h-11 items-center gap-1.5 rounded-full bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink transition-colors hover:bg-mint/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
-                >
-                  Tutup
-                </motion.button>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  {active.pdf ? (
+                    <a
+                      href={active.pdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:bg-ink/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
+                    >
+                      <FileText aria-hidden="true" className="size-4" />
+                      Buka PDF
+                    </a>
+                  ) : null}
+                  <motion.button
+                    layoutId={`legal-cta-${active.id}-${id}`}
+                    type="button"
+                    onClick={close}
+                    className="inline-flex h-11 items-center gap-1.5 rounded-full bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink transition-colors hover:bg-mint/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue"
+                  >
+                    Tutup
+                  </motion.button>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -173,6 +186,13 @@ export function LegalCards({ items }: LegalCardsProps) {
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </motion.span>
+
+              {item.pdf ? (
+                <span className="absolute top-4 right-4 z-20 inline-flex items-center gap-1 rounded-full bg-ink/70 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-white backdrop-blur-sm">
+                  <FileText aria-hidden="true" className="size-3" />
+                  PDF
+                </span>
+              ) : null}
 
               {/* Latar gelap + progressive blur di belakang teks */}
               <span

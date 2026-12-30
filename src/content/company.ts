@@ -7,6 +7,8 @@ export type LegalItem = {
   cardText: string;
   /** URL root-relative foto latar kartu legalitas. */
   image: string;
+  /** URL root-relative PDF dokumen perizinan (opsional). */
+  pdf?: string;
 };
 
 export type Company = {
@@ -73,6 +75,7 @@ export const company: Company = {
       value: "2809210050307",
       cardText: "Nomor Induk Berusaha 2809210050307",
       image: "/assets/photos/about.jpg",
+      pdf: "/assets/docs/nib.pdf",
     },
     {
       id: "npwp",
@@ -88,6 +91,7 @@ export const company: Company = {
       note: "5 Oktober 2022",
       cardText: "No. 28092100503070001 - 5 Oktober 2022",
       image: "/assets/photos/layanan-keteknikan.jpg",
+      pdf: "/assets/docs/siujp.pdf",
     },
   ],
   coverQuote:
