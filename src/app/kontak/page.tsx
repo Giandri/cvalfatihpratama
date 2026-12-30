@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { ArrowLink } from "@/components/ui/arrow-link";
+import { Reveal } from "@/components/motion/reveal";
+import { ContactForm } from "@/components/ui/contact-form";
 import { PageContainer } from "@/components/ui/page-container";
 import { PageIntro } from "@/components/ui/page-intro";
 import { Section } from "@/components/ui/section";
 import { company } from "@/content/company";
+import { contactCopy } from "@/content/contact";
 
 export const metadata: Metadata = {
   title: "Kontak",
@@ -32,38 +34,48 @@ export default function KontakPage() {
       </PageIntro>
 
       <Section theme="white">
-        <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => (
-            <div key={item.label} className="border-t border-ink/15 pt-5">
-              <p className="font-mono text-eyebrow uppercase text-ink/55">{item.label}</p>
-              {item.href ? (
-                <a
-                  href={item.href}
-                  target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="mt-3 block text-lg leading-snug tracking-tight underline-offset-4 hover:underline md:text-xl"
-                >
-                  {item.value}
-                </a>
-              ) : (
-                <p className="mt-3 text-lg leading-snug tracking-tight md:text-xl">{item.value}</p>
-              )}
-            </div>
-          ))}
-        </div>
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          <div>
+            <Reveal>
+              <p className="font-mono text-eyebrow uppercase text-ink/55">
+                {contactCopy.eyebrow}
+              </p>
+              <h2 className="mt-3 text-h2">{contactCopy.title}</h2>
+              <p className="mt-5 max-w-md text-base leading-relaxed text-ink/75 md:text-[17px]">
+                {contactCopy.body}
+              </p>
+            </Reveal>
 
-        <div className="mt-12 flex flex-wrap gap-4">
-          <ArrowLink href={contact.whatsapp} variant="on-light" external>
-            WHATSAPP
-          </ArrowLink>
-          <ArrowLink href={`mailto:${contact.email}`} variant="on-light">
-            EMAIL
-          </ArrowLink>
-          {contact.pdf ? (
-            <ArrowLink href={contact.pdf} variant="on-light" external>
-              UNDUH COMPANY PROFILE (PDF)
-            </ArrowLink>
-          ) : null}
+            <div className="mt-8">
+              {items.map((item, index) => (
+                <Reveal
+                  key={item.label}
+                  delay={Math.min(index * 0.04, 0.2)}
+                  className="border-t border-ink/15 py-4"
+                >
+                  <p className="font-mono text-eyebrow uppercase text-ink/55">{item.label}</p>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target={item.href.startsWith("http") ? "_blank" : undefined}
+                      rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="mt-2 block text-base leading-snug tracking-tight underline-offset-4 hover:underline md:text-lg"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <p className="mt-2 text-base leading-snug tracking-tight md:text-lg">
+                      {item.value}
+                    </p>
+                  )}
+                </Reveal>
+              ))}
+            </div>
+          </div>
+
+          <Reveal delay={0.1}>
+            <ContactForm />
+          </Reveal>
         </div>
       </Section>
     </PageContainer>
