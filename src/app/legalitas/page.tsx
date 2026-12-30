@@ -21,7 +21,14 @@ export default function LegalitasPage() {
 
   return (
     <PageContainer>
-      <PageIntro eyebrow={homeCopy.legality.eyebrow} title={homeCopy.legality.title} />
+      <PageIntro
+        eyebrow={homeCopy.legality.eyebrow}
+        title={homeCopy.legality.title}
+        backgroundImage={{
+          src: "/assets/photos/legalitas.jpg",
+          alt: "Armada truk di lokasi operasional pertambangan",
+        }}
+      />
 
       <Section theme="white">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
