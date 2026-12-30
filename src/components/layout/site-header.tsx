@@ -4,17 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { TransitionLink as Link } from "@/components/layout/transition-link";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { Menu } from "lucide-react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
 import { ArrowLink } from "@/components/ui/arrow-link";
 import { navCta, navItems } from "@/content/nav";
 import { cn } from "@/lib/utils";
@@ -24,125 +16,181 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
   const lastScrollY = useRef(0);
+  const openRef = useRef(open);
+  openRef.current = open;
   const { scrollY } = useScroll();
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const last = lastScrollY.current;
-    if (y > 80 && y > last + 3) {
-      setCompact(true);
-    } else if (y < last - 3 || y <= 80) {
-      setCompact(false);
+    if (!openRef.current) {
+      if (y > 80 && y > last + 3) {
+        setCompact(true);
+      } else if (y < last - 3 || y <= 80) {
+        setCompact(false);
+      }
     }
     lastScrollY.current = y;
   });
 
   useEffect(() => {
     setCompact(false);
+    setOpen(false);
     lastScrollY.current = 0;
   }, [pathname]);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
+
+  const toggleMenu = () => {
+    const next = !open;
+    setOpen(next);
+    if (next) {
+      setCompact(false);
+    } else if (scrollY.get() > 80) {
+      setCompact(true);
+    }
+  };
+
   return (
-    <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-4">
+    <header ref={headerRef} className="fixed inset-x-0 top-3 z-50 px-3 sm:top-4 sm:px-4">
       <motion.div
         initial={{ y: -24, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
-          "mx-auto flex h-16 w-full items-center justify-between gap-3 rounded-2xl border border-white/10 bg-ink/85 px-4 text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl backdrop-saturate-150 transition-[max-width] duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] supports-[backdrop-filter]:bg-ink/65 sm:px-5 md:h-[68px]",
+          "mx-auto w-full overflow-hidden rounded-2xl border border-white/10 bg-ink/85 text-white shadow-[0_12px_40px_-12px_rgba(0,0,0,0.5)] backdrop-blur-xl backdrop-saturate-150 transition-[max-width] duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] supports-[backdrop-filter]:bg-ink/65",
           compact ? "max-w-[1080px]" : "max-w-[1360px]",
         )}
       >
-        <Link
-          href="/"
-          aria-label="CV Al-Fatih Pratama — Beranda"
-          className="flex shrink-0 items-center gap-2.5"
-        >
-          <Image
-            src="/assets/brand/logo-icon.png"
-            alt=""
-            width={512}
-            height={512}
-            unoptimized
-            priority
-            className="size-8 shrink-0 md:size-9"
-          />
-          <span className="text-[14px] font-medium leading-none tracking-tight sm:text-[15px] md:text-base">
-            CV Al-Fatih Pratama
-          </span>
-        </Link>
+        <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-5 md:h-[68px]">
+          <Link
+            href="/"
+            aria-label="CV Al-Fatih Pratama — Beranda"
+            className="flex shrink-0 items-center gap-2.5"
+          >
+            <Image
+              src="/assets/brand/logo-icon.png"
+              alt=""
+              width={512}
+              height={512}
+              unoptimized
+              priority
+              className="size-8 shrink-0 md:size-9"
+            />
+            <span className="text-[14px] font-medium leading-none tracking-tight sm:text-[15px] md:text-base">
+              CV Al-Fatih Pratama
+            </span>
+          </Link>
 
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-5 lg:flex xl:gap-8">
-          {navItems.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "font-mono text-[11px] font-medium uppercase tracking-[0.1em] transition-colors hover:text-white xl:text-xs",
-                  active ? "text-mint" : "text-white/80",
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-5 lg:flex xl:gap-8">
+            {navItems.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "font-mono text-[11px] font-medium uppercase tracking-[0.1em] transition-colors hover:text-white xl:text-xs",
+                    active ? "text-mint" : "text-white/80",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-        <div className="flex items-center gap-2">
-          <div className="hidden origin-right scale-[0.92] sm:block">
-            <ArrowLink href={navCta.href} variant="on-dark">
-              {navCta.label}
-            </ArrowLink>
-          </div>
+          <div className="flex items-center gap-2">
+            <div className="hidden origin-right scale-[0.92] sm:block">
+              <ArrowLink href={navCta.href} variant="on-dark">
+                {navCta.label}
+              </ArrowLink>
+            </div>
 
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="Buka menu"
-                className="size-10 rounded-[10px] text-white hover:bg-white/10 hover:text-white lg:hidden"
-              >
-                <Menu className="size-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="w-full max-w-sm border-none bg-ink p-6 text-white data-[side=right]:sm:max-w-sm"
+            <Button
+              ref={menuButtonRef}
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label={open ? "Tutup menu" : "Buka menu"}
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              onClick={toggleMenu}
+              className="size-10 rounded-[10px] text-white hover:bg-white/10 hover:text-white lg:hidden"
             >
-              <SheetHeader className="p-0">
-                <SheetTitle className="font-mono text-eyebrow font-normal uppercase tracking-[0.1em] text-white/60">
-                  Menu
-                </SheetTitle>
-              </SheetHeader>
-              <nav aria-label="Navigasi mobile" className="mt-4 flex flex-col">
-                {navItems.map((item) => (
-                  <SheetClose asChild key={item.href}>
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </Button>
+          </div>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {open ? (
+            <motion.div
+              key="mobile-nav"
+              id="mobile-nav"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden lg:hidden"
+            >
+              <nav
+                aria-label="Navigasi mobile"
+                className="border-t border-white/10 px-4 pb-4 pt-1 sm:px-5"
+              >
+                {navItems.map((item) => {
+                  const active = isActive(item.href);
+                  return (
                     <Link
+                      key={item.href}
                       href={item.href}
-                      aria-current={isActive(item.href) ? "page" : undefined}
-                      className="border-b border-white/10 py-4 text-2xl tracking-tight text-white/85 transition-colors hover:text-white aria-[current=page]:text-mint"
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                      className={cn(
+                        "flex items-center justify-between border-b border-white/10 py-3.5 font-mono text-[13px] font-medium uppercase tracking-[0.1em] transition-colors hover:text-white",
+                        active ? "text-mint" : "text-white/80",
+                      )}
                     >
                       {item.label}
                     </Link>
-                  </SheetClose>
-                ))}
-                <SheetClose asChild>
-                  <Link
-                    href={navCta.href}
-                    className="mt-8 inline-flex h-12 items-center justify-center rounded-[var(--radius-control)] bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink"
-                  >
-                    {navCta.label}
-                  </Link>
-                </SheetClose>
+                  );
+                })}
+                <Link
+                  href={navCta.href}
+                  onClick={() => setOpen(false)}
+                  className="mt-4 flex h-11 items-center justify-center rounded-[var(--radius-control)] bg-mint px-5 font-mono text-[13px] font-medium uppercase tracking-[0.06em] text-ink"
+                >
+                  {navCta.label}
+                </Link>
               </nav>
-            </SheetContent>
-          </Sheet>
-        </div>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </motion.div>
     </header>
   );
