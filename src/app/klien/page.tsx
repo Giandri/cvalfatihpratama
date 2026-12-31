@@ -11,8 +11,7 @@ import { getClientsContent } from "@/lib/content-cache";
 
 export const metadata: Metadata = {
   title: "Klien",
-  description:
-    "Dipercaya oleh 64+ perusahaan pertambangan dan mitra industri di Indonesia.",
+  description: "Dipercaya oleh 75+ perusahaan pertambangan dan mitra industri di Indonesia.",
 };
 
 export default async function KlienPage() {
@@ -26,8 +25,7 @@ export default async function KlienPage() {
         backgroundImage={{
           src: "/assets/photos/hero.jpg",
           alt: "Instalasi pengolahan di lokasi tambang",
-        }}
-      >
+        }}>
         <p>{homeCopy.visionMission.stats.clientsLabel}</p>
       </PageIntro>
 
@@ -35,9 +33,7 @@ export default async function KlienPage() {
         <div className="mx-auto w-full max-w-[1320px] px-5 pt-16 sm:px-8 md:px-12 md:pt-20 lg:pt-24">
           <Reveal>
             <p className="font-mono text-eyebrow uppercase text-ink/55">Dipercaya oleh</p>
-            <h2 className="mt-4 max-w-2xl text-h2">
-              10 perusahaan terbesar dalam daftar klien kami
-            </h2>
+            <h2 className="mt-4 max-w-2xl text-h2">10 perusahaan terbesar dalam daftar klien kami</h2>
           </Reveal>
         </div>
         <div className="mt-8">

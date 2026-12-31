@@ -29,14 +29,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "CV Al-Fatih Pratama",
-    template: "CV Al-Fatih Pratama - %s",
+    template: "CV Al-Fatih Pratama",
   },
   description,
   openGraph: {
     type: "website",
     locale: "id_ID",
     siteName: "CV Al-Fatih Pratama",
-    title: "CV Al-Fatih Pratama - Mitra Jasa Pertambangan",
+    title: "CV Al-Fatih Pratama",
     description,
   },
 };

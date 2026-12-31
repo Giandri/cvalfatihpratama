@@ -43,8 +43,7 @@ export const company: Company = {
     "CV Al-Fatih Pratama sangat mendukung program pemerintah dalam penerapan kaidah pertambangan yang baik dan benar sebagaimana diamanatkan dalam KEPMEN ESDM No. 182 K/30/MEM/2018 serta penerapan Sistem Manajemen Keselamatan Pertambangan.",
     "Dengan landasan itu CV Al-Fatih Pratama hadir dengan didukung tenaga ahli yang kompeten dan bersertifikasi guna membantu para pelaku usaha pertambangan dalam pemenuhan kewajiban dokumentasi pertambangan maupun keteknikan.",
   ],
-  vision:
-    "Menjadi penyedia jasa pertambangan yang terpercaya dan terkemuka dengan menerapkan keselamatan pertambangan pada seluruh kegiatannya.",
+  vision: "Menjadi penyedia jasa pertambangan yang terpercaya dan terkemuka dengan menerapkan keselamatan pertambangan pada seluruh kegiatannya.",
   missions: [
     { number: "01", text: "Membangun sumber daya manusia yang tangguh, unggul, dan bermartabat." },
     { number: "02", text: "Mengoptimalkan produk dan jasa dengan keunggulan operasional." },
@@ -80,8 +79,8 @@ export const company: Company = {
     {
       id: "npwp",
       label: "NPWP",
-      value: "85.840.025.2-304.000",
-      cardText: "85.840.025.2-304.000",
+      value: "0858400252304000",
+      cardText: "0858400252304000",
       image: "/assets/photos/layanan-dokumen.jpg",
     },
     {
@@ -94,12 +93,10 @@ export const company: Company = {
       pdf: "/assets/docs/siujp.pdf",
     },
   ],
-  coverQuote:
-    "Solusi Cerdas untuk Masa Depan Pertambangan: Konsultasi Handal, Efisiensi Maksimal, dan Keberlanjutan Optimal bagi Pertumbuhan Bisnis dan Lingkungan Anda.",
+  coverQuote: "Solusi Cerdas untuk Masa Depan Pertambangan: Konsultasi Handal, Efisiensi Maksimal, dan Keberlanjutan Optimal bagi Pertumbuhan Bisnis dan Lingkungan Anda.",
   closing: {
     title: "SIAP MENJAWAB TANTANGAN",
-    quote:
-      "Percayakan kebutuhan Anda pada kami, mitra profesional tepercaya yang berkomitmen memberikan solusi terbaik untuk kesuksesan Anda.",
+    quote: "Percayakan kebutuhan Anda pada kami, mitra profesional tepercaya yang berkomitmen memberikan solusi terbaik untuk kesuksesan Anda.",
   },
   contact: {
     address: "Greenland, Ruko Emeral Square E.S. 23, Selindung, Pangkalpinang",

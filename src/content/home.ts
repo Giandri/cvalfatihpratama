@@ -7,8 +7,7 @@ export const homeCopy = {
   },
   about: {
     eyebrow: "TENTANG KAMI",
-    title:
-      "Mitra terpercaya untuk pengeboran eksplorasi, geoteknik, dan dokumen pertambangan.",
+    title: "Mitra terpercaya untuk pengeboran eksplorasi, geoteknik, dan dokumen pertambangan.",
     body: "Didirikan pada 27 Februari 2018, CV Al-Fatih Pratama adalah perusahaan jasa pertambangan yang berfokus pada pengeboran eksplorasi dan geoteknik serta penyusunan dokumen studi pertambangan. Kami mendukung penerapan kaidah pertambangan yang baik dan benar sesuai KEPMEN ESDM No. 182 K/30/MEM/2018 serta SMKP. Didukung tenaga ahli kompeten dan bersertifikasi, kami siap membantu pelaku usaha pertambangan memenuhi kewajiban dokumentasi dan keteknikan.",
   },
   visionMission: {
@@ -16,7 +15,7 @@ export const homeCopy = {
     title: "Pertambangan yang baik, aman, dan berkelanjutan",
     stats: {
       foundedLabel: "Berdiri sejak 27 Februari 2018 di Pangkalpinang",
-      clientsLabel: "Dipercaya oleh 64+ perusahaan pertambangan dan mitra industri",
+      clientsLabel: "Dipercaya oleh 75+ perusahaan pertambangan dan mitra industri",
     },
   },
   expertise: {
@@ -99,7 +98,7 @@ export const homeCopy = {
       },
     ],
     bottom: {
-      copyright: "© 2026 CV Al-Fatih Pratama",
+      copyright: "©2026 CV Al-Fatih Pratama",
     },
   },
 } as const;

@@ -12,9 +12,8 @@ import { company } from "@/content/company";
 import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "CV Al-Fatih Pratama — Mitra Jasa Pertambangan" },
-  description:
-    "Mitra terpercaya untuk pengeboran eksplorasi, geoteknik, dan dokumen pertambangan. Didukung tenaga ahli kompeten dan bersertifikasi.",
+  title: { absolute: "CV Al-Fatih Pratama" },
+  description: "Mitra terpercaya untuk pengeboran eksplorasi, geoteknik, dan dokumen pertambangan. Didukung tenaga ahli kompeten dan bersertifikasi.",
 };
 
 const jsonLd = {
@@ -37,10 +36,7 @@ const jsonLd = {
 export default function HomePage() {
   return (
     <PageContainer>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Hero />
       <AboutSection />
       <VisionMissionSection />
